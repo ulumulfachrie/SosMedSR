@@ -1,1 +1,1130 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#000000" />
+  <title>Seni Religius SosMed</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+    :root {
+      color-scheme: dark;
+    }
+    html, body {
+      background-color: #000000;
+      color: #f5f5f5;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #000000;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #262626;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #404040;
+    }
+    .fade-in {
+      animation: fadeIn 0.25s ease-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .social-logo-wrap {
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .social-logo-wrap:hover {
+      transform: scale(1.08);
+    }
+    @keyframes ytPulse {
+      0%, 100% { transform: scale(1); filter: drop-shadow(0 0 2px rgba(244,63,94,0.45)); }
+      50% { transform: scale(1.1); filter: drop-shadow(0 0 8px rgba(244,63,94,0.85)); }
+    }
+    @keyframes fbFloat {
+      0%, 100% { transform: translateY(0); filter: drop-shadow(0 0 2px rgba(59,130,246,0.45)); }
+      50% { transform: translateY(-2px); filter: drop-shadow(0 0 7px rgba(59,130,246,0.8)); }
+    }
+    @keyframes igGlow {
+      0%, 100% { transform: rotate(0deg) scale(1); filter: drop-shadow(0 0 2px rgba(236,72,153,0.45)); }
+      50% { transform: rotate(6deg) scale(1.08); filter: drop-shadow(0 0 9px rgba(192,132,252,0.85)); }
+    }
+    @keyframes thSway {
+      0%, 100% { transform: rotate(-4deg) scale(1); filter: drop-shadow(0 0 2px rgba(168,85,247,0.5)); }
+      50% { transform: rotate(4deg) scale(1.07); filter: drop-shadow(0 0 8px rgba(192,132,252,0.9)); }
+    }
+    @keyframes ttBeat {
+      0%, 100% { transform: scale(1) translateY(0); filter: drop-shadow(-1px 0 0 rgba(34,211,238,0.85)) drop-shadow(1px 0 0 rgba(244,63,94,0.85)); }
+      25% { transform: scale(1.09) translateY(-1.5px); filter: drop-shadow(-2px 0 0 rgba(34,211,238,1)) drop-shadow(2px 0 0 rgba(244,63,94,1)); }
+      50% { transform: scale(1.02) translateY(0.5px); filter: drop-shadow(-1px 0 0 rgba(34,211,238,0.85)) drop-shadow(1px 0 0 rgba(244,63,94,0.85)); }
+    }
+    @keyframes xShimmer {
+      0%, 100% { transform: scale(1); opacity: 0.92; filter: drop-shadow(0 0 2px rgba(255,255,255,0.35)); }
+      50% { transform: scale(1.09); opacity: 1; filter: drop-shadow(0 0 8px rgba(216,180,254,0.75)); }
+    }
+    .anim-youtube { animation: ytPulse 2.4s ease-in-out infinite; }
+    .anim-facebook { animation: fbFloat 2.8s ease-in-out infinite; }
+    .anim-instagram { animation: igGlow 3.2s ease-in-out infinite; }
+    .anim-threads { animation: thSway 3s ease-in-out infinite; }
+    .anim-tiktok { animation: ttBeat 2.1s ease-in-out infinite; }
+    .anim-x { animation: xShimmer 2.6s ease-in-out infinite; }
+  </style>
+</head>
+<body class="bg-black text-neutral-100 min-h-screen antialiased">
 
+  <!-- Header -->
+  <header class="bg-black/95 backdrop-blur border-b border-purple-900/50 sticky top-0 z-20">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-4 sm:py-5 relative flex flex-col items-center justify-center text-center gap-2.5">
+      <div class="flex flex-col items-center max-w-xl">
+        <div class="font-bold text-lg sm:text-2xl tracking-tight bg-gradient-to-r from-white via-purple-200 to-purple-400 bg-clip-text text-transparent">
+          Seni Religius SosMed
+        </div>
+        <div class="text-[11px] sm:text-xs text-purple-200/70 mt-0.5 tracking-wide">
+          Portal Resmi Kredensial Tahunan SosMed Seni Religius
+        </div>
+      </div>
+
+      <div id="headerUserWrap" class="hidden items-center justify-center gap-2 sm:absolute sm:right-6 sm:top-1/2 sm:-translate-y-1/2">
+        <span id="headerUserBadge" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-purple-950/70 border border-purple-800/70 text-purple-200 text-[11px] font-medium max-w-[200px] truncate"></span>
+        <button type="button" id="logoutBtn" class="px-3 py-1 rounded-lg border border-purple-900/70 bg-neutral-950 text-[11px] font-medium text-purple-200 hover:bg-purple-950/60 transition shrink-0">
+          Keluar
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-4 sm:px-6 py-6 sm:py-8">
+
+    <!-- VIEW 1: Gate Login -->
+    <section id="loginView" class="max-w-md mx-auto fade-in">
+      <div class="bg-neutral-950 rounded-2xl border border-purple-900/60 shadow-[0_0_40px_-15px_rgba(168,85,247,0.35)] overflow-hidden">
+        <div class="px-6 py-4 border-b border-neutral-800 bg-black/60">
+          <div class="grid grid-cols-2 gap-1.5 p-1 rounded-xl bg-neutral-900 border border-neutral-800">
+            <button type="button" id="modePengurusBtn" class="py-2 rounded-lg text-xs font-semibold bg-purple-600 text-white transition">
+              Pengurus
+            </button>
+            <button type="button" id="modeAdminBtn" class="py-2 rounded-lg text-xs font-semibold text-neutral-400 hover:text-white transition">
+              Admin
+            </button>
+          </div>
+        </div>
+
+        <!-- Form Pengurus -->
+        <form id="loginForm" class="p-6 space-y-4" novalidate>
+          <div>
+            <label for="namaPengurus" class="block text-sm font-medium text-neutral-300 mb-1">Nama Lengkap <span class="text-rose-500">*</span></label>
+            <input type="text" id="namaPengurus" placeholder="Nama Lengkap Kamu" class="w-full px-3.5 py-2.5 rounded-xl border border-neutral-800 bg-black text-white placeholder-neutral-600 text-sm focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-purple-500 transition" required />
+          </div>
+
+          <div>
+            <div class="flex items-center justify-between mb-1">
+              <label for="niaPengurus" class="block text-sm font-medium text-neutral-300">Nomor Induk Anggota <span class="text-rose-500">*</span></label>
+              <span class="text-[11px] text-neutral-500">13 karakter huruf/angka</span>
+            </div>
+            <input type="text" id="niaPengurus" maxlength="20" placeholder="NIA.SR.07.XVI.077" class="w-full px-3.5 py-2.5 rounded-xl border border-neutral-800 bg-black text-white placeholder-neutral-600 text-sm uppercase tracking-wide focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-purple-500 transition" required />
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label for="divisiPengurus" class="block text-sm font-medium text-neutral-300 mb-1">Jabatan <span class="text-rose-500">*</span></label>
+              <input type="text" id="divisiPengurus" placeholder="Kabid 3 / HuMas" class="w-full px-3.5 py-2.5 rounded-xl border border-neutral-800 bg-black text-white placeholder-neutral-600 text-sm focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-purple-500 transition" required />
+            </div>
+            <div>
+              <label for="periodePengurus" class="block text-sm font-medium text-neutral-300 mb-1">Periode <span class="text-rose-500">*</span></label>
+              <select id="periodePengurus" class="w-full px-3.5 py-2.5 rounded-xl border border-neutral-800 bg-black text-white text-sm focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-purple-500 transition">
+                <option value="2026/2027">2026/2027</option>
+                <option value="2027/2028">2027/2028</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label for="kontakPengurus" class="block text-sm font-medium text-neutral-300 mb-1">Email / WhatsApp <span class="text-rose-500">*</span></label>
+            <input type="text" id="kontakPengurus" placeholder="email@gmail.com / 08123456789012" class="w-full px-3.5 py-2.5 rounded-xl border border-neutral-800 bg-black text-white placeholder-neutral-600 text-sm focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-purple-500 transition" required />
+          </div>
+
+          <div>
+            <div class="flex items-center justify-between mb-1">
+              <label for="kodeAkses" class="block text-sm font-medium text-neutral-300">Kode Akses <span class="text-rose-500">*</span></label>
+              <span class="text-[11px] text-neutral-500">6 digit angka</span>
+            </div>
+            <div class="flex gap-2">
+              <input type="password" id="kodeAkses" inputmode="numeric" maxlength="6" pattern="\d{6}" placeholder="6 digit angka dari Email / WA" class="flex-1 min-w-0 px-3.5 py-2.5 rounded-xl border border-neutral-800 bg-black text-white placeholder-neutral-600 text-sm tracking-widest focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-purple-500 transition" required />
+              <button type="button" id="sendCodeBtn" class="px-3.5 py-2.5 rounded-xl border border-neutral-700 bg-neutral-900 text-neutral-200 text-xs font-semibold hover:bg-neutral-800 transition shrink-0">
+                Kirim Kode
+              </button>
+            </div>
+            <p id="sendCodeHint" class="hidden text-[11px] text-emerald-400 mt-1.5"></p>
+          </div>
+
+          <div id="loginError" class="hidden text-xs text-rose-400 bg-rose-950/50 border border-rose-800/70 rounded-xl px-3.5 py-2.5"></div>
+
+          <button type="submit" id="pengurusSubmitBtn" class="w-full px-4 py-2.5 rounded-xl bg-purple-600 text-white text-sm font-semibold hover:bg-purple-700 shadow-sm transition disabled:opacity-60">
+            Masuk ke Portal
+          </button>
+        </form>
+
+        <!-- Form Admin -->
+        <form id="adminLoginForm" class="hidden p-6 space-y-4" novalidate>
+          <div>
+            <label for="adminWa" class="block text-sm font-medium text-neutral-300 mb-1">Nomor WhatsApp <span class="text-rose-500">*</span></label>
+            <input type="tel" id="adminWa" inputmode="numeric" placeholder="081234567890" class="w-full px-3.5 py-2.5 rounded-xl border border-neutral-800 bg-black text-white placeholder-neutral-600 text-sm focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-purple-500 transition" required />
+          </div>
+
+          <div>
+            <div class="flex items-center justify-between mb-1">
+              <label for="adminPin" class="block text-sm font-medium text-neutral-300">PIN <span class="text-rose-500">*</span></label>
+              <span class="text-[11px] text-neutral-500">12 digit angka</span>
+            </div>
+            <input type="password" id="adminPin" inputmode="numeric" maxlength="12" pattern="\d{12}" placeholder="Masukkan 12 digit angka" class="w-full px-3.5 py-2.5 rounded-xl border border-neutral-800 bg-black text-white placeholder-neutral-600 text-sm tracking-widest focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-purple-500 transition" required />
+          </div>
+
+          <div id="adminLoginError" class="hidden text-xs text-rose-400 bg-rose-950/50 border border-rose-800/70 rounded-xl px-3.5 py-2.5"></div>
+
+          <button type="submit" id="adminSubmitBtn" class="w-full px-4 py-2.5 rounded-xl bg-purple-600 text-white text-sm font-semibold hover:bg-purple-700 shadow-sm transition disabled:opacity-60">
+            Masuk
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <!-- VIEW 2: Main Portal -->
+    <section id="portalView" class="hidden fade-in space-y-5">
+
+      <div class="bg-neutral-950 rounded-2xl border border-neutral-800 p-5">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+          <div>
+            <h1 class="text-lg sm:text-xl font-bold text-white">Daftar Akun Sosmed Seni Religius</h1>
+            <p class="text-xs sm:text-sm text-neutral-400 mt-0.5">
+              Klik <strong>Lihat Password</strong> untuk mengambil akses, lalu klik <strong>Konfirmasi Sudah Masuk</strong> setelah login berhasil.
+            </p>
+          </div>
+          <div class="bg-black border border-neutral-800 rounded-xl px-4 py-2.5 shrink-0">
+            <div class="flex items-center justify-between gap-4 text-xs mb-1.5">
+              <span class="text-neutral-400 font-medium">Progres Login</span>
+              <span id="progressCount" class="font-bold text-purple-400">0 / 6 akun</span>
+            </div>
+            <div class="w-40 h-2 bg-neutral-800 rounded-full overflow-hidden">
+              <div id="portalProgressBar" class="h-full bg-emerald-500 rounded-full transition-all duration-300" style="width: 0%"></div>
+            </div>
+          </div>
+        </div>
+
+        <div id="portalTabs" class="hidden gap-2 mt-4 pt-4 border-t border-neutral-800">
+          <button type="button" data-tab="akun" class="tab-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-purple-600 text-white transition">
+            Akun Sosmed
+          </button>
+          <button type="button" data-tab="otomatisasi" class="tab-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-neutral-900 text-neutral-300 border border-neutral-800 hover:bg-neutral-800 transition">
+            Cara Deteksi Login Nyata (Gmail + Telegram)
+          </button>
+        </div>
+      </div>
+
+      <!-- Tab: Akun Sosmed -->
+      <div id="tabAkun" class="grid grid-cols-1 lg:grid-cols-3 gap-5 items-start">
+        <div id="accountList" class="lg:col-span-3 space-y-3"></div>
+
+        <!-- Admin Sidebar -->
+        <aside id="telegramAside" class="hidden space-y-4 lg:sticky lg:top-20">
+          <div class="bg-neutral-950 border border-sky-900/70 rounded-2xl p-4">
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <div class="flex items-center gap-2">
+                <span class="w-7 h-7 rounded-full bg-sky-500 text-white flex items-center justify-center text-[11px] font-bold shrink-0">TG</span>
+                <div>
+                  <div class="text-xs font-bold text-white">Notifikasi Telegram Admin</div>
+                  <div class="text-[11px] text-neutral-400">Riwayat aktivitas dari Google Sheet</div>
+                </div>
+              </div>
+              <span id="logBadge" class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-sky-950/60 border border-sky-800/70 text-sky-300">0 pesan</span>
+            </div>
+            <div id="telegramFeed" class="space-y-2.5 max-h-[300px] overflow-y-auto pr-1">
+              <div class="bg-black border border-dashed border-neutral-800 rounded-xl p-4 text-center text-xs text-neutral-400">
+                Belum ada aktivitas tercatat.
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-neutral-950 border border-purple-900/60 rounded-2xl p-4 space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <div>
+                <div class="text-xs font-bold text-white">Arsip Pengurus (Google Sheet)</div>
+                <div class="text-[11px] text-neutral-400">Otomatis diarsipkan &amp; akses dicabut</div>
+              </div>
+              <button type="button" id="rotateCodeBtn" class="px-2.5 py-1 rounded-lg bg-purple-950/70 border border-purple-700/70 text-[10px] font-semibold text-purple-200 hover:bg-purple-900/60 transition shrink-0">
+                Arsipkan &amp; Acak
+              </button>
+            </div>
+            <div id="pengurusAccessList" class="space-y-2 max-h-[240px] overflow-y-auto pr-1"></div>
+          </div>
+        </aside>
+      </div>
+
+      <!-- Tab: Cara Deteksi Login Nyata (Khusus Admin) -->
+      <div id="tabOtomatisasi" class="hidden bg-neutral-950 rounded-2xl border border-neutral-800 p-5 sm:p-6 space-y-4">
+        <div>
+          <h2 class="text-base sm:text-lg font-bold text-white">Bagaimana Memastikan Mereka Benar-Benar Masuk?</h2>
+          <p class="text-sm text-neutral-400 mt-1">
+            Apps Script tidak bisa langsung membaca aktivitas login di aplikasi Instagram/TikTok. Untuk hasil paling akurat, kombinasikan dua mekanisme berikut:
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="p-4 rounded-xl border border-purple-800/60 bg-purple-950/30 space-y-1.5">
+            <div class="text-xs font-bold text-purple-400 uppercase tracking-wide">1. Konfirmasi dari Portal Web</div>
+            <p class="text-sm text-neutral-300">Setiap kali pengurus menekan <strong>Lihat Password</strong>, <strong>Salin OTP</strong>, dan <strong>Konfirmasi Sudah Masuk</strong>, backend langsung mencatat ke Google Sheet dan mengirim pesan Telegram.</p>
+          </div>
+          <div class="p-4 rounded-xl border border-emerald-800/60 bg-emerald-950/30 space-y-1.5">
+            <div class="text-xs font-bold text-emerald-400 uppercase tracking-wide">2. Deteksi Otomatis via Gmail Admin</div>
+            <p class="text-sm text-neutral-300">Arahkan email pemulihan semua sosmed ke Gmail Anda. Jalankan Trigger Apps Script tiap 5 menit untuk mencari email <em>"Login baru / New login"</em> via <code>GmailApp.search()</code> lalu teruskan otomatis ke Telegram.</p>
+          </div>
+        </div>
+      </div>
+
+    </section>
+  </main>
+
+  <!-- Modal Konfirmasi Sudah Masuk -->
+  <div id="confirmModal" class="fixed inset-0 bg-black/80 backdrop-blur-[1px] z-40 hidden items-center justify-center p-4">
+    <div class="bg-neutral-950 rounded-2xl border border-neutral-800 shadow-2xl max-w-md w-full p-5 sm:p-6 fade-in">
+      <h3 class="text-lg font-bold text-white">Konfirmasi Login Berhasil</h3>
+      <p id="confirmModalDesc" class="text-sm text-neutral-400 mt-1"></p>
+
+      <div class="mt-4">
+        <label for="deviceNote" class="block text-xs font-medium text-neutral-300 mb-1">Perangkat yang digunakan (Opsional)</label>
+        <input type="text" id="deviceNote" placeholder="iPhone 13 - HP Divisi Media" class="w-full px-3.5 py-2.5 rounded-xl border border-neutral-800 bg-black text-white placeholder-neutral-600 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 transition" />
+      </div>
+
+      <div class="mt-5 flex items-center justify-end gap-2.5">
+        <button type="button" id="cancelConfirmBtn" class="px-4 py-2 rounded-xl border border-neutral-700 text-sm font-medium text-neutral-300 hover:bg-neutral-900 transition">
+          Batal
+        </button>
+        <button type="button" id="submitConfirmBtn" class="px-4 py-2 rounded-xl bg-emerald-600 text-white text-sm font-semibold hover:bg-emerald-700 transition">
+          Ya, Sudah Berhasil Masuk
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Ubah Password & 2FA (Khusus Admin) -->
+  <div id="editPwdModal" class="fixed inset-0 bg-black/80 backdrop-blur-[1px] z-40 hidden items-center justify-center p-4">
+    <div class="bg-neutral-950 rounded-2xl border border-neutral-800 shadow-2xl max-w-md w-full p-5 sm:p-6 fade-in">
+      <h3 class="text-lg font-bold text-white">Ubah Password &amp; 2FA</h3>
+      <p id="editPwdModalDesc" class="text-sm text-neutral-400 mt-1"></p>
+
+      <div class="mt-4 space-y-3">
+        <div>
+          <div class="flex items-center justify-between mb-1">
+            <label for="newPwdInput" class="block text-xs font-medium text-neutral-300">Password Baru <span class="text-rose-500">*</span></label>
+            <button type="button" id="genPwdBtn" class="text-[11px] font-semibold text-purple-400 hover:text-purple-300 transition">
+              Buat Acak
+            </button>
+          </div>
+          <input type="text" id="newPwdInput" placeholder="Masukkan password terbaru" class="w-full px-3.5 py-2.5 rounded-xl border border-neutral-800 bg-black text-white placeholder-neutral-600 text-sm focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-purple-500 transition" />
+        </div>
+        <div>
+          <label for="newTotpInput" class="block text-xs font-medium text-neutral-300 mb-1">Secret Key Google Authenticator (Base32)</label>
+          <input type="text" id="newTotpInput" placeholder="Secret Base32 dari pengaturan 2FA" class="w-full px-3.5 py-2.5 rounded-xl border border-neutral-800 bg-black text-white placeholder-neutral-600 text-xs uppercase tracking-wider font-mono focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-purple-500 transition" />
+        </div>
+        <div id="editPwdError" class="hidden text-xs text-rose-400 bg-rose-950/50 border border-rose-800/70 rounded-xl px-3 py-2"></div>
+        <p class="text-[11px] text-neutral-500">Perubahan disimpan langsung ke Google Sheet privat dan langsung tampil saat Pengurus membuka portal.</p>
+      </div>
+
+      <div class="mt-5 flex items-center justify-end gap-2.5">
+        <button type="button" id="cancelEditPwdBtn" class="px-4 py-2 rounded-xl border border-neutral-700 text-sm font-medium text-neutral-300 hover:bg-neutral-900 transition">
+          Batal
+        </button>
+        <button type="button" id="saveEditPwdBtn" class="px-4 py-2 rounded-xl bg-purple-600 text-white text-sm font-semibold hover:bg-purple-700 transition">
+          Simpan Perubahan
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 bg-neutral-900 border border-neutral-700 text-white text-xs font-medium px-4 py-2.5 rounded-full shadow-lg opacity-0 pointer-events-none transition-opacity duration-200 z-50"></div>
+
+  <script>
+    // Ganti dengan URL Web App Google Apps Script (/exec) setelah deploy backend
+    const API_URL = 'https://script.google.com/macros/s/AKfycbzzkHoWTXWEYH1kM87a-eIbwM6Zz8g_A-nmh9XpPWIVw_bNzAUWkzBVaxmrtLrpcgCabg/exec';
+
+    const PLATFORM_META = {
+      youtube: { badge: 'YT', badgeClass: 'bg-rose-950/70 border border-rose-800/60 text-rose-400', defaultUser: 'youtube.com/@senireligius' },
+      facebook: { badge: 'FB', badgeClass: 'bg-blue-950/70 border border-blue-800/60 text-blue-400', defaultUser: 'fb.com/sruinmlg' },
+      instagram: { badge: 'IG', badgeClass: 'bg-pink-950/70 border border-pink-800/60 text-pink-400', defaultUser: '@senireligius' },
+      threads: { badge: 'TH', badgeClass: 'bg-purple-950/70 border border-purple-800/60 text-purple-300', defaultUser: '@senireligius' },
+      tiktok: { badge: 'TT', badgeClass: 'bg-neutral-900 border border-neutral-700 text-white', defaultUser: '@senireligius' },
+      x: { badge: 'X', badgeClass: 'bg-neutral-900 border border-neutral-700 text-neutral-200', defaultUser: '@sruinmlg' }
+    };
+    const PLATFORM_ORDER = ['youtube', 'facebook', 'instagram', 'threads', 'tiktok', 'x'];
+
+    const SOCIAL_LOGOS = {
+      youtube: `<svg class="w-5 h-5 anim-youtube" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.5 6.2a3.02 3.02 0 0 0-2.12-2.14C19.5 3.55 12 3.55 12 3.55s-7.5 0-9.38.51A3.02 3.02 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3.02 3.02 0 0 0 2.12 2.14c1.88.51 9.38.51 9.38.51s7.5 0 9.38-.51a3.02 3.02 0 0 0 2.12-2.14A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8ZM9.55 15.57V8.43L15.82 12l-6.27 3.57Z"/></svg>`,
+      facebook: `<svg class="w-5 h-5 anim-facebook" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M24 12.07C24 5.4 18.63 0 12 0S0 5.4 0 12.07c0 6.02 4.39 11.01 10.13 11.93v-8.44H7.08v-3.49h3.05V9.41c0-3.02 1.79-4.69 4.53-4.69 1.31 0 2.69.24 2.69.24v2.97h-1.52c-1.49 0-1.96.93-1.96 1.89v2.26h3.33l-.53 3.49h-2.8V24C19.61 23.08 24 18.09 24 12.07Z"/></svg>`,
+      instagram: `<svg class="w-5 h-5 anim-instagram" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>`,
+      threads: `<svg class="w-5 h-5 anim-threads" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12a7 7 0 1 0-2.6 5.45"/><path d="M16 12a4 4 0 1 1-4-4c2.4 0 4 1.5 4 4v1.2a1.8 1.8 0 0 0 3.6 0V12"/></svg>`,
+      tiktok: `<svg class="w-5 h-5 anim-tiktok" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V9.01a6.27 6.27 0 0 0-.79-.05 6.34 6.34 0 0 0-6.34 6.34 6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.33-6.34V8.69a8.18 8.18 0 0 0 4.78 1.52V6.75a4.85 4.85 0 0 1-1.01-.06Z"/></svg>`,
+      x: `<svg class="w-4 h-4 anim-x" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>`
+    };
+
+    let currentUser = null;
+    let sessionToken = null;
+    let accounts = [];
+    let telegramLogs = [];
+    let pengurusAccessList = [];
+    let pendingConfirmId = null;
+    let pendingEditId = null;
+    const totpCache = {};
+    let totpInterval = null;
+
+    function isApiConfigured() {
+      return API_URL && /^https:\/\/script\.google\.com\/macros\/s\//.test(API_URL);
+    }
+
+    async function apiCall(action, payload = {}) {
+      if (!isApiConfigured()) {
+        throw new Error('API_URL belum diatur. Isi variabel API_URL dengan URL Web App Google Apps Script (/exec).');
+      }
+      const res = await fetch(API_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({ action, token: sessionToken, ...payload })
+      });
+      if (!res.ok) {
+        throw new Error(`Koneksi server gagal (HTTP ${res.status}).`);
+      }
+      const data = await res.json();
+      if (!data.ok) {
+        throw new Error(data.message || 'Permintaan ditolak oleh server.');
+      }
+      return data;
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.remove('opacity-0');
+      setTimeout(() => toast.classList.add('opacity-0'), 2400);
+    }
+
+    function copyText(text, okMsg) {
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(() => showToast(okMsg)).catch(() => fallbackCopy(text, okMsg));
+      } else {
+        fallbackCopy(text, okMsg);
+      }
+    }
+
+    function fallbackCopy(text, okMsg) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast(okMsg);
+      } catch (e) {
+        showToast('Gagal menyalin otomatis.');
+      }
+      document.body.removeChild(ta);
+    }
+
+    // Google Authenticator (RFC 6238 TOTP 6-digit / 30 detik)
+    function base32ToBytes(base32) {
+      const alphabet = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ234567';
+      const cleaned = String(base32 || '').toUpperCase().replace(/[^A-Z2-7]/g, '');
+      let bits = '';
+      for (const ch of cleaned) {
+        const val = alphabet.indexOf(ch);
+        if (val >= 0) bits += val.toString(2).padStart(5, '0');
+      }
+      const bytes = new Uint8Array(Math.floor(bits.length / 8));
+      for (let i = 0; i < bytes.length; i++) {
+        bytes[i] = parseInt(bits.slice(i * 8, i * 8 + 8), 2);
+      }
+      return bytes;
+    }
+
+    async function computeTOTP(secret) {
+      const keyBytes = base32ToBytes(secret);
+      if (!keyBytes.length) return '------';
+      const epoch = Math.floor(Date.now() / 1000);
+      const counter = Math.floor(epoch / 30);
+      const counterBuf = new ArrayBuffer(8);
+      const view = new DataView(counterBuf);
+      view.setUint32(4, counter, false);
+
+      try {
+        if (window.crypto && window.crypto.subtle) {
+          const cryptoKey = await window.crypto.subtle.importKey(
+            'raw', keyBytes, { name: 'HMAC', hash: 'SHA-1' }, false, ['sign']
+          );
+          const sig = new Uint8Array(await window.crypto.subtle.sign('HMAC', cryptoKey, counterBuf));
+          const offset = sig[sig.length - 1] & 0x0f;
+          const code = (
+            ((sig[offset] & 0x7f) << 24) |
+            ((sig[offset + 1] & 0xff) << 16) |
+            ((sig[offset + 2] & 0xff) << 8) |
+            (sig[offset + 3] & 0xff)
+          ) % 1000000;
+          return String(code).padStart(6, '0');
+        }
+      } catch (e) {}
+
+      return '------';
+    }
+
+    function formatOtpDisplay(code) {
+      return code && code.length === 6 ? `${code.slice(0, 3)} ${code.slice(3)}` : '--- ---';
+    }
+
+    async function refreshTotpUI() {
+      const epoch = Math.floor(Date.now() / 1000);
+      const remaining = 30 - (epoch % 30);
+      const pct = Math.round((remaining / 30) * 100);
+      const isUrgent = remaining <= 7;
+
+      for (const acc of accounts) {
+        const code = acc.totpSecret ? await computeTOTP(acc.totpSecret) : '------';
+        totpCache[acc.id] = code;
+        const codeEl = document.getElementById(`otp-code-${acc.id}`);
+        const timerEl = document.getElementById(`otp-timer-${acc.id}`);
+        const barEl = document.getElementById(`otp-bar-${acc.id}`);
+        if (codeEl) codeEl.textContent = formatOtpDisplay(code);
+        if (timerEl) {
+          timerEl.textContent = `${remaining}d`;
+          timerEl.className = `text-[11px] font-semibold tabular-nums ${isUrgent ? 'text-rose-400' : 'text-purple-300'}`;
+        }
+        if (barEl) {
+          barEl.style.width = `${pct}%`;
+          barEl.className = `h-full rounded-full transition-all duration-300 ${isUrgent ? 'bg-rose-500' : 'bg-purple-500'}`;
+        }
+      }
+    }
+
+    function startTotpLoop() {
+      if (totpInterval) clearInterval(totpInterval);
+      refreshTotpUI();
+      totpInterval = setInterval(refreshTotpUI, 1000);
+    }
+
+    function stopTotpLoop() {
+      if (totpInterval) {
+        clearInterval(totpInterval);
+        totpInterval = null;
+      }
+    }
+
+    function renderTelegramFeed() {
+      const feed = document.getElementById('telegramFeed');
+      document.getElementById('logBadge').textContent = `${telegramLogs.length} pesan`;
+
+      if (!telegramLogs.length) {
+        feed.innerHTML = `
+          <div class="bg-black border border-dashed border-neutral-800 rounded-xl p-4 text-center text-xs text-neutral-400">
+            Belum ada aktivitas tercatat.
+          </div>
+        `;
+        return;
+      }
+
+      feed.innerHTML = telegramLogs.map(log => {
+        const map = {
+          masuk: { title: 'Konfirmasi BERHASIL Masuk', accent: 'border-emerald-800/70' },
+          hapus_akses: { title: 'Akses Pengurus Dihapus (Admin)', accent: 'border-rose-700/80' },
+          otp: { title: 'Kode OTP 2FA Disalin', accent: 'border-purple-600/80' },
+          ubah: { title: 'Password &amp; 2FA Diperbarui (Admin)', accent: 'border-purple-700/80' },
+          salin: { title: 'Password Disalin', accent: 'border-sky-800/70' },
+          lihat: { title: 'Password Dilihat', accent: 'border-amber-800/70' }
+        };
+        const meta = map[log.aksi] || { title: escapeHtml(log.aksi || 'Aktivitas'), accent: 'border-neutral-800' };
+
+        return `
+          <div class="bg-black rounded-xl border ${meta.accent} p-3 text-xs space-y-1 fade-in">
+            <div class="font-bold text-white">${meta.title}</div>
+            <div class="text-neutral-300 leading-relaxed">
+              <b>Sosmed:</b> ${escapeHtml(log.platform || '-')}<br/>
+              <b>Pengurus:</b> ${escapeHtml(log.nama || '-')} (${escapeHtml(log.jabatan || '-')})<br/>
+              <b>NIA:</b> ${escapeHtml(log.nia || '-')}<br/>
+              <b>Kontak:</b> ${escapeHtml(log.kontak || '-')}${log.catatan ? `<br/><b>Catatan:</b> ${escapeHtml(log.catatan)}` : ''}
+            </div>
+            <div class="text-right text-[10px] text-neutral-500 pt-0.5">${escapeHtml(log.timestamp || '')}</div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderPengurusAccessList() {
+      const wrap = document.getElementById('pengurusAccessList');
+      if (!wrap) return;
+      if (!pengurusAccessList.length) {
+        wrap.innerHTML = `<div class="text-xs text-neutral-500 text-center py-2">Belum ada data arsip.</div>`;
+        return;
+      }
+
+      wrap.innerHTML = pengurusAccessList.map(p => {
+        const isActive = p.status === 'aktif';
+        return `
+          <div class="bg-black rounded-xl border ${isActive ? 'border-emerald-900/60' : 'border-rose-900/50'} p-3 text-xs space-y-1">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-semibold text-white truncate">${escapeHtml(p.periode)}</span>
+              <span class="text-[10px] font-semibold px-1.5 py-0.5 rounded-full shrink-0 ${isActive ? 'bg-emerald-950/70 border border-emerald-800/60 text-emerald-400' : 'bg-rose-950/70 border border-rose-800/60 text-rose-400'}">
+                ${isActive ? 'Aktif' : 'Diarsipkan'}
+              </span>
+            </div>
+            <div class="text-[11px] text-neutral-400 truncate">${escapeHtml(p.jabatan || p.nama || '-')}</div>
+            <div class="text-[11px] text-neutral-500">
+              Kode: <code class="${isActive ? 'text-purple-300 font-semibold' : 'text-neutral-500 line-through'}">${escapeHtml(p.kode || '-')}</code>
+              ${p.nia ? ` &bull; <code class="text-neutral-400">${escapeHtml(p.nia)}</code>` : ''}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function updateProgress() {
+      const total = accounts.length || 6;
+      const done = accounts.filter(a => a.status === 'masuk').length;
+      const pct = Math.round((done / total) * 100);
+      document.getElementById('progressCount').textContent = `${done} / ${total} akun`;
+      document.getElementById('portalProgressBar').style.width = `${pct}%`;
+    }
+
+    function normalizeAccounts(rawList) {
+      const map = {};
+      (rawList || []).forEach(item => {
+        const key = String(item.id || '').toLowerCase();
+        map[key] = item;
+      });
+      return PLATFORM_ORDER.filter(id => map[id]).map(id => {
+        const item = map[id];
+        const meta = PLATFORM_META[id];
+        return {
+          id,
+          platform: item.platform || id,
+          badge: meta.badge,
+          badgeClass: meta.badgeClass,
+          username: item.username || meta.defaultUser,
+          password: item.password || '',
+          totpSecret: item.totpSecret || '',
+          updatedAt: item.updatedAt || '-',
+          revealed: false,
+          status: item.status || 'belum',
+          device: item.device || ''
+        };
+      });
+    }
+
+    function renderAccounts() {
+      const list = document.getElementById('accountList');
+      if (!accounts.length) {
+        list.innerHTML = `
+          <div class="bg-neutral-950 rounded-2xl border border-neutral-800 p-6 text-center text-sm text-neutral-400">
+            Data akun sosmed belum tersedia di tab <code>Akun_Sosmed</code> Google Sheet.
+          </div>
+        `;
+        updateProgress();
+        return;
+      }
+
+      const isAdmin = currentUser && currentUser.role === 'admin';
+
+      list.innerHTML = accounts.map(acc => {
+        let statusBadge = `<span class="text-[11px] font-medium px-2.5 py-0.5 rounded-full bg-neutral-900 text-neutral-400 border border-neutral-800">Belum Diambil</span>`;
+        if (acc.status === 'dilihat') {
+          statusBadge = `<span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-amber-950/70 border border-amber-800/60 text-amber-300">Password Dilihat</span>`;
+        } else if (acc.status === 'masuk') {
+          statusBadge = `<span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-emerald-950/70 border border-emerald-800/60 text-emerald-400">✓ Sudah Berhasil Masuk</span>`;
+        }
+
+        const pwdDisplay = acc.revealed
+          ? `<code class="text-sm font-bold text-white tracking-wide">${escapeHtml(acc.password)}</code>`
+          : `<span class="text-sm text-neutral-500 tracking-widest select-none">••••••••••••</span>`;
+
+        return `
+          <div class="bg-neutral-950 rounded-2xl border border-neutral-800 p-4 sm:p-5 space-y-3">
+            <div class="flex flex-wrap items-start justify-between gap-3">
+              <div class="flex items-center gap-3 min-w-0">
+                <span class="social-logo-wrap w-10 h-10 rounded-xl ${acc.badgeClass} flex items-center justify-center shrink-0 shadow-sm">${SOCIAL_LOGOS[acc.id] || acc.badge}</span>
+                <div class="min-w-0">
+                  <div class="font-bold text-sm sm:text-base text-white">${escapeHtml(acc.platform)}</div>
+                  <div class="text-xs text-neutral-400 truncate">${escapeHtml(acc.username)} &bull; ${escapeHtml(acc.updatedAt)}</div>
+                </div>
+              </div>
+              ${statusBadge}
+            </div>
+
+            <div class="bg-black border border-neutral-800 rounded-xl px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2 min-w-0">
+                <span class="text-[11px] font-medium text-neutral-400 uppercase">Password:</span>
+                ${pwdDisplay}
+              </div>
+              <div class="flex items-center gap-1.5">
+                <button type="button" data-action="reveal" data-id="${acc.id}" class="px-2.5 py-1 rounded-lg bg-neutral-900 border border-neutral-700 text-xs font-semibold text-neutral-200 hover:bg-neutral-800 transition">
+                  ${acc.revealed ? 'Sembunyikan' : 'Lihat Password'}
+                </button>
+                <button type="button" data-action="copy" data-id="${acc.id}" class="px-2.5 py-1 rounded-lg bg-purple-950/60 border border-purple-800/70 text-xs font-semibold text-purple-300 hover:bg-purple-900/60 transition">
+                  Salin
+                </button>
+                ${isAdmin ? `
+                <button type="button" data-action="edit" data-id="${acc.id}" class="px-2.5 py-1 rounded-lg bg-neutral-900 border border-purple-700/70 text-xs font-semibold text-purple-400 hover:bg-purple-950/60 transition">
+                  Ubah
+                </button>` : ''}
+              </div>
+            </div>
+
+            <div class="bg-black border border-purple-900/50 rounded-xl px-3.5 py-2.5 space-y-2">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="flex items-center gap-2.5 min-w-0">
+                  <span class="text-[11px] font-medium text-purple-300 uppercase">Kode OTP (2FA):</span>
+                  <code id="otp-code-${acc.id}" class="text-sm sm:text-base font-bold text-white tracking-widest tabular-nums">${formatOtpDisplay(totpCache[acc.id])}</code>
+                </div>
+                <div class="flex items-center gap-2">
+                  <span id="otp-timer-${acc.id}" class="text-[11px] font-semibold tabular-nums text-purple-300">30d</span>
+                  <button type="button" data-action="copy-otp" data-id="${acc.id}" class="px-2.5 py-1 rounded-lg bg-purple-950/70 border border-purple-700/70 text-xs font-semibold text-purple-200 hover:bg-purple-900/60 transition">
+                    Salin OTP
+                  </button>
+                </div>
+              </div>
+              <div class="w-full h-1 bg-neutral-900 rounded-full overflow-hidden">
+                <div id="otp-bar-${acc.id}" class="h-full bg-purple-500 rounded-full transition-all duration-300" style="width: 100%"></div>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-2 pt-0.5">
+              <div class="text-xs text-neutral-400">
+                ${acc.status === 'masuk' && acc.device ? `Perangkat: <strong class="text-neutral-200">${escapeHtml(acc.device)}</strong>` : 'Sudah login di perangkat Anda?'}
+              </div>
+              <button
+                type="button"
+                data-action="confirm"
+                data-id="${acc.id}"
+                class="px-3.5 py-1.5 rounded-xl text-xs font-semibold transition ${
+                  acc.status === 'masuk'
+                    ? 'bg-emerald-950/60 text-emerald-400 border border-emerald-800/70 hover:bg-emerald-900/60'
+                    : 'bg-emerald-600 text-white hover:bg-emerald-700 shadow-sm'
+                }"
+              >
+                ${acc.status === 'masuk' ? 'Perbarui Konfirmasi' : 'Konfirmasi Sudah Masuk'}
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      list.querySelectorAll('button[data-action]').forEach(btn => {
+        btn.addEventListener('click', () => handleAccountAction(btn.dataset.action, btn.dataset.id));
+      });
+
+      updateProgress();
+      refreshTotpUI();
+    }
+
+    async function logRemoteActivity(aksi, acc, catatan = '') {
+      try {
+        await apiCall('logActivity', {
+          aksi,
+          platform: acc.platform,
+          catatan
+        });
+        if (currentUser && currentUser.role === 'admin') {
+          await refreshAdminData();
+        }
+      } catch (e) {
+        console.warn('Gagal mencatat aktivitas:', e.message);
+      }
+    }
+
+    function handleAccountAction(action, id) {
+      const acc = accounts.find(a => a.id === id);
+      if (!acc) return;
+
+      if (action === 'reveal') {
+        acc.revealed = !acc.revealed;
+        if (acc.revealed) {
+          if (acc.status === 'belum') acc.status = 'dilihat';
+          logRemoteActivity('lihat', acc);
+          showToast(`Password ${acc.platform} ditampilkan.`);
+        }
+        renderAccounts();
+      } else if (action === 'copy') {
+        copyText(acc.password, `Password ${acc.platform} disalin!`);
+        if (acc.status === 'belum') acc.status = 'dilihat';
+        logRemoteActivity('salin', acc);
+        renderAccounts();
+      } else if (action === 'copy-otp') {
+        const code = totpCache[acc.id];
+        if (code && code !== '------') {
+          copyText(code, `Kode OTP ${acc.platform} (${code}) disalin!`);
+          logRemoteActivity('otp', acc, 'Google Authenticator');
+        }
+      } else if (action === 'edit') {
+        if (!currentUser || currentUser.role !== 'admin') return;
+        pendingEditId = id;
+        document.getElementById('editPwdModalDesc').textContent = `Perbarui password & Secret Key Google Authenticator untuk ${acc.platform} (${acc.username}).`;
+        document.getElementById('newPwdInput').value = acc.password;
+        document.getElementById('newTotpInput').value = acc.totpSecret || '';
+        document.getElementById('editPwdError').classList.add('hidden');
+        const modal = document.getElementById('editPwdModal');
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+        document.getElementById('newPwdInput').focus();
+      } else if (action === 'confirm') {
+        pendingConfirmId = id;
+        document.getElementById('confirmModalDesc').textContent = `Konfirmasi bahwa Anda telah berhasil masuk ke akun ${acc.platform} (${acc.username}).`;
+        document.getElementById('deviceNote').value = acc.device || '';
+        const modal = document.getElementById('confirmModal');
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      }
+    }
+
+    async function refreshAdminData() {
+      try {
+        const res = await apiCall('getAdminData');
+        telegramLogs = res.logs || [];
+        pengurusAccessList = res.accessList || [];
+        renderTelegramFeed();
+        renderPengurusAccessList();
+      } catch (e) {
+        console.warn('Gagal memuat data admin:', e.message);
+      }
+    }
+
+    function switchLoginMode(mode) {
+      const isAdminMode = mode === 'admin';
+      document.getElementById('loginForm').classList.toggle('hidden', isAdminMode);
+      document.getElementById('adminLoginForm').classList.toggle('hidden', !isAdminMode);
+
+      document.getElementById('modePengurusBtn').className = isAdminMode
+        ? 'py-2 rounded-lg text-xs font-semibold text-neutral-400 hover:text-white transition'
+        : 'py-2 rounded-lg text-xs font-semibold bg-purple-600 text-white transition';
+      document.getElementById('modeAdminBtn').className = isAdminMode
+        ? 'py-2 rounded-lg text-xs font-semibold bg-purple-600 text-white transition'
+        : 'py-2 rounded-lg text-xs font-semibold text-neutral-400 hover:text-white transition';
+
+      document.getElementById('loginError').classList.add('hidden');
+      document.getElementById('adminLoginError').classList.add('hidden');
+    }
+
+    document.getElementById('modePengurusBtn').addEventListener('click', () => switchLoginMode('pengurus'));
+    document.getElementById('modeAdminBtn').addEventListener('click', () => switchLoginMode('admin'));
+
+    document.getElementById('kodeAkses').addEventListener('input', (e) => {
+      e.target.value = e.target.value.replace(/\D/g, '').slice(0, 6);
+    });
+
+    document.getElementById('adminPin').addEventListener('input', (e) => {
+      e.target.value = e.target.value.replace(/\D/g, '').slice(0, 12);
+    });
+
+    document.getElementById('sendCodeBtn').addEventListener('click', async () => {
+      const kontak = document.getElementById('kontakPengurus').value.trim();
+      const errEl = document.getElementById('loginError');
+      const hintEl = document.getElementById('sendCodeHint');
+      const btn = document.getElementById('sendCodeBtn');
+      if (!kontak) {
+        errEl.textContent = 'Isi Email / WhatsApp terlebih dahulu sebelum meminta kode akses.';
+        errEl.classList.remove('hidden');
+        hintEl.classList.add('hidden');
+        return;
+      }
+      errEl.classList.add('hidden');
+      btn.disabled = true;
+      btn.textContent = 'Mengirim...';
+      try {
+        const res = await apiCall('sendAccessCode', { kontak });
+        hintEl.textContent = res.message || `Kode akses telah dikirim ke ${kontak}.`;
+        hintEl.classList.remove('hidden');
+      } catch (err) {
+        errEl.textContent = err.message;
+        errEl.classList.remove('hidden');
+        hintEl.classList.add('hidden');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Kirim Kode';
+      }
+    });
+
+    document.getElementById('loginForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const nama = document.getElementById('namaPengurus').value.trim();
+      const nia = document.getElementById('niaPengurus').value.trim().toUpperCase();
+      const jabatan = document.getElementById('divisiPengurus').value.trim();
+      const periode = document.getElementById('periodePengurus').value;
+      const kontak = document.getElementById('kontakPengurus').value.trim();
+      const kode = document.getElementById('kodeAkses').value.trim();
+      const errEl = document.getElementById('loginError');
+      const btn = document.getElementById('pengurusSubmitBtn');
+
+      if (!nama || !nia || !jabatan || !kontak || !kode) {
+        errEl.textContent = 'Lengkapi nama lengkap, nomor induk anggota, jabatan, periode, email/WA, dan kode akses.';
+        errEl.classList.remove('hidden');
+        return;
+      }
+      const niaClean = nia.replace(/[^A-Z0-9]/g, '');
+      if (!/^[A-Z0-9.]+$/.test(nia) || niaClean.length !== 13) {
+        errEl.textContent = 'Format NIA harus terdiri dari 13 karakter kombinasi huruf & angka (mis. NIA.SR.07.XVI.077).';
+        errEl.classList.remove('hidden');
+        return;
+      }
+      if (!/^\d{6}$/.test(kode)) {
+        errEl.textContent = 'Kode akses wajib terdiri dari tepat 6 digit angka saja.';
+        errEl.classList.remove('hidden');
+        return;
+      }
+
+      errEl.classList.add('hidden');
+      btn.disabled = true;
+      btn.textContent = 'Memverifikasi...';
+      try {
+        const res = await apiCall('loginPengurus', { nama, nia, jabatan, periode, kontak, kode });
+        sessionToken = res.token;
+        accounts = normalizeAccounts(res.accounts);
+        enterPortal({ nama, nia, jabatan, periode, kontak, role: 'pengurus' });
+      } catch (err) {
+        errEl.textContent = err.message;
+        errEl.classList.remove('hidden');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Masuk ke Portal';
+      }
+    });
+
+    document.getElementById('adminLoginForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const wa = document.getElementById('adminWa').value.trim().replace(/\D/g, '');
+      const pin = document.getElementById('adminPin').value.trim();
+      const errEl = document.getElementById('adminLoginError');
+      const btn = document.getElementById('adminSubmitBtn');
+
+      if (!wa || !pin) {
+        errEl.textContent = 'Masukkan nomor WhatsApp dan PIN 12 digit angka.';
+        errEl.classList.remove('hidden');
+        return;
+      }
+      if (!/^\d{12}$/.test(pin)) {
+        errEl.textContent = 'PIN admin wajib terdiri dari tepat 12 digit angka saja.';
+        errEl.classList.remove('hidden');
+        return;
+      }
+
+      errEl.classList.add('hidden');
+      btn.disabled = true;
+      btn.textContent = 'Memverifikasi...';
+      try {
+        const res = await apiCall('loginAdmin', { wa, pin });
+        sessionToken = res.token;
+        accounts = normalizeAccounts(res.accounts);
+        telegramLogs = res.logs || [];
+        pengurusAccessList = res.accessList || [];
+        enterPortal({ nama: 'Admin', jabatan: 'Admin', periode: '-', kontak: wa, role: 'admin' });
+      } catch (err) {
+        errEl.textContent = err.message;
+        errEl.classList.remove('hidden');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Masuk';
+      }
+    });
+
+    function enterPortal(user) {
+      const isAdmin = user.role === 'admin';
+      currentUser = user;
+      document.getElementById('headerUserBadge').textContent = isAdmin
+        ? `Admin • ${user.kontak}`
+        : `${user.nama} • ${user.periode}`;
+      document.getElementById('headerUserWrap').classList.remove('hidden');
+      document.getElementById('headerUserWrap').classList.add('flex');
+
+      const portalTabs = document.getElementById('portalTabs');
+      const telegramAside = document.getElementById('telegramAside');
+      const accountList = document.getElementById('accountList');
+
+      portalTabs.classList.toggle('hidden', !isAdmin);
+      portalTabs.classList.toggle('flex', isAdmin);
+      telegramAside.classList.toggle('hidden', !isAdmin);
+      accountList.classList.toggle('lg:col-span-2', isAdmin);
+      accountList.classList.toggle('lg:col-span-3', !isAdmin);
+
+      document.getElementById('tabAkun').classList.remove('hidden');
+      document.getElementById('tabOtomatisasi').classList.add('hidden');
+      document.querySelectorAll('.tab-btn').forEach((b, idx) => {
+        b.className = idx === 0
+          ? 'tab-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-purple-600 text-white transition'
+          : 'tab-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-neutral-900 text-neutral-300 border border-neutral-800 hover:bg-neutral-800 transition';
+      });
+
+      document.getElementById('loginView').classList.add('hidden');
+      document.getElementById('portalView').classList.remove('hidden');
+      renderAccounts();
+      startTotpLoop();
+      if (isAdmin) {
+        renderTelegramFeed();
+        renderPengurusAccessList();
+      }
+    }
+
+    document.getElementById('logoutBtn').addEventListener('click', () => {
+      stopTotpLoop();
+      currentUser = null;
+      sessionToken = null;
+      accounts = [];
+      telegramLogs = [];
+      pengurusAccessList = [];
+      document.getElementById('headerUserWrap').classList.add('hidden');
+      document.getElementById('headerUserWrap').classList.remove('flex');
+      document.getElementById('portalView').classList.add('hidden');
+      document.getElementById('loginView').classList.remove('hidden');
+    });
+
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const target = btn.dataset.tab;
+        document.querySelectorAll('.tab-btn').forEach(b => {
+          b.className = 'tab-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-neutral-900 text-neutral-300 border border-neutral-800 hover:bg-neutral-800 transition';
+        });
+        btn.className = 'tab-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-purple-600 text-white transition';
+        document.getElementById('tabAkun').classList.toggle('hidden', target !== 'akun');
+        document.getElementById('tabOtomatisasi').classList.toggle('hidden', target !== 'otomatisasi');
+      });
+    });
+
+    function closeModal() {
+      const modal = document.getElementById('confirmModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      pendingConfirmId = null;
+    }
+
+    document.getElementById('cancelConfirmBtn').addEventListener('click', closeModal);
+    document.getElementById('confirmModal').addEventListener('click', (e) => {
+      if (e.target.id === 'confirmModal') closeModal();
+    });
+
+    document.getElementById('submitConfirmBtn').addEventListener('click', async () => {
+      const acc = accounts.find(a => a.id === pendingConfirmId);
+      const btn = document.getElementById('submitConfirmBtn');
+      if (acc) {
+        const device = document.getElementById('deviceNote').value.trim();
+        btn.disabled = true;
+        try {
+          await apiCall('logActivity', {
+            aksi: 'masuk',
+            platform: acc.platform,
+            catatan: device
+          });
+          acc.status = 'masuk';
+          acc.device = device;
+          showToast(`Konfirmasi masuk ${acc.platform} berhasil dicatat!`);
+          renderAccounts();
+          if (currentUser && currentUser.role === 'admin') await refreshAdminData();
+        } catch (err) {
+          showToast(err.message);
+        } finally {
+          btn.disabled = false;
+        }
+      }
+      closeModal();
+    });
+
+    function closeEditModal() {
+      const modal = document.getElementById('editPwdModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      pendingEditId = null;
+    }
+
+    function generateStrongPassword() {
+      const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789!@#$%&*';
+      let out = '';
+      for (let i = 0; i < 12; i++) {
+        out += chars[Math.floor(Math.random() * chars.length)];
+      }
+      return out;
+    }
+
+    document.getElementById('cancelEditPwdBtn').addEventListener('click', closeEditModal);
+    document.getElementById('editPwdModal').addEventListener('click', (e) => {
+      if (e.target.id === 'editPwdModal') closeEditModal();
+    });
+
+    document.getElementById('genPwdBtn').addEventListener('click', () => {
+      document.getElementById('newPwdInput').value = generateStrongPassword();
+      document.getElementById('editPwdError').classList.add('hidden');
+    });
+
+    document.getElementById('saveEditPwdBtn').addEventListener('click', async () => {
+      const acc = accounts.find(a => a.id === pendingEditId);
+      const newPwd = document.getElementById('newPwdInput').value.trim();
+      const newSecret = document.getElementById('newTotpInput').value.trim().toUpperCase().replace(/\s+/g, '');
+      const errEl = document.getElementById('editPwdError');
+      const btn = document.getElementById('saveEditPwdBtn');
+
+      if (!newPwd || newPwd.length < 6) {
+        errEl.textContent = 'Password baru minimal 6 karakter.';
+        errEl.classList.remove('hidden');
+        return;
+      }
+
+      if (acc) {
+        btn.disabled = true;
+        btn.textContent = 'Menyimpan...';
+        try {
+          const res = await apiCall('updateAccount', {
+            id: acc.id,
+            password: newPwd,
+            totpSecret: newSecret
+          });
+          acc.password = newPwd;
+          if (newSecret) acc.totpSecret = newSecret;
+          acc.updatedAt = res.updatedAt || 'Baru saja';
+          acc.revealed = true;
+          showToast(`Akses ${acc.platform} berhasil disimpan ke Google Sheet!`);
+          renderAccounts();
+          await refreshAdminData();
+          closeEditModal();
+        } catch (err) {
+          errEl.textContent = err.message;
+          errEl.classList.remove('hidden');
+        } finally {
+          btn.disabled = false;
+          btn.textContent = 'Simpan Perubahan';
+        }
+      }
+    });
+
+    document.getElementById('rotateCodeBtn').addEventListener('click', async () => {
+      const btn = document.getElementById('rotateCodeBtn');
+      btn.disabled = true;
+      btn.textContent = 'Memproses...';
+      try {
+        const res = await apiCall('archiveAndRotateCode');
+        showToast(`Diarsipkan! Kode aktif baru: ${res.newCode}`);
+        await refreshAdminData();
+      } catch (err) {
+        showToast(err.message);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Arsipkan & Acak';
+      }
+    });
+  </script>
+</body>
+</html>
