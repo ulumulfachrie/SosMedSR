@@ -539,11 +539,13 @@
       }
     }
 
-    // Muat URL logo tersimpan lokal agar header langsung tampil sebelum login
+    // Muat URL logo tersimpan lokal agar header langsung tampil sebelum login; fallback ke logo.jpg di root repo
     try {
       const cachedLogo = localStorage.getItem('sr_sender_logo_url') || '';
-      if (cachedLogo) applyLogoUI(cachedLogo);
-    } catch (e) {}
+      applyLogoUI(cachedLogo || 'https://ulumulfachrie.github.io/SosMedSR/logo.jpg');
+    } catch (e) {
+      applyLogoUI('https://ulumulfachrie.github.io/SosMedSR/logo.jpg');
+    }
 
     // Google Authenticator (RFC 6238 TOTP 6-digit / 30 detik)
     function base32ToBytes(base32) {
@@ -908,7 +910,7 @@
         connectedTotpEmail = res.connectedTotpEmail || '';
         senderEmail = res.senderEmail || '';
         if (res.senderLogoUrl !== undefined) {
-          applyLogoUI(res.senderLogoUrl);
+          applyLogoUI(res.senderLogoUrl || 'https://ulumulfachrie.github.io/SosMedSR/logo.jpg');
           try { localStorage.setItem('sr_sender_logo_url', res.senderLogoUrl || ''); } catch (e) {}
         }
         renderAdminList();
@@ -1007,6 +1009,8 @@
         if (res.senderLogoUrl) {
           applyLogoUI(res.senderLogoUrl);
           try { localStorage.setItem('sr_sender_logo_url', res.senderLogoUrl); } catch (e) {}
+        } else {
+          applyLogoUI('https://ulumulfachrie.github.io/SosMedSR/logo.jpg');
         }
         enterPortal({ nama, nia, jabatan, periode, email, role: 'pengurus' });
       } catch (err) {
@@ -1044,7 +1048,7 @@
         connectedTotpEmail = res.connectedTotpEmail || '';
         senderEmail = res.senderEmail || '';
         if (res.senderLogoUrl !== undefined) {
-          applyLogoUI(res.senderLogoUrl);
+          applyLogoUI(res.senderLogoUrl || 'https://ulumulfachrie.github.io/SosMedSR/logo.jpg');
           try { localStorage.setItem('sr_sender_logo_url', res.senderLogoUrl || ''); } catch (e) {}
         }
         enterPortal({ nama, jabatan: 'Admin', periode: '-', wa, role: 'admin' });
