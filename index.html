@@ -12,13 +12,33 @@
       color-scheme: dark;
     }
     html, body {
-      background-color: #000000;
+      background-color: #030008;
       background-image:
-        radial-gradient(ellipse 60% 40% at 50% -10%, rgba(147, 51, 234, 0.18), transparent 70%),
-        radial-gradient(ellipse 40% 30% at 90% 100%, rgba(88, 28, 135, 0.14), transparent 70%);
+        radial-gradient(circle at 12% 14%, rgba(192, 132, 252, 0.24) 0%, transparent 38%),
+        radial-gradient(circle at 88% 12%, rgba(168, 85, 247, 0.26) 0%, transparent 40%),
+        radial-gradient(circle at 50% 96%, rgba(139, 92, 246, 0.28) 0%, transparent 45%),
+        radial-gradient(circle at 82% 72%, rgba(217, 70, 239, 0.16) 0%, transparent 35%),
+        linear-gradient(135deg, #000000 0%, #090114 45%, #000000 100%);
       background-attachment: fixed;
       color: #f5f5f5;
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(rgba(168, 85, 247, 0.045) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(168, 85, 247, 0.045) 1px, transparent 1px);
+      background-size: 42px 42px;
+      mask-image: radial-gradient(ellipse 80% 70% at 50% 45%, black 30%, transparent 100%);
+      -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 45%, black 30%, transparent 100%);
+      z-index: 0;
+    }
+    body > * {
+      position: relative;
+      z-index: 1;
     }
     ::-webkit-scrollbar {
       width: 5px;
@@ -42,14 +62,15 @@
       to { opacity: 1; transform: translateY(0); }
     }
     .bento-card {
-      background: rgba(10, 10, 12, 0.92);
-      border: 1px solid rgba(107, 33, 168, 0.35);
-      backdrop-filter: blur(12px);
+      background: linear-gradient(160deg, rgba(15, 5, 28, 0.88) 0%, rgba(6, 2, 12, 0.92) 100%);
+      border: 1px solid rgba(168, 85, 247, 0.42);
+      box-shadow: 0 0 22px -12px rgba(168, 85, 247, 0.45), inset 0 1px 0 rgba(216, 180, 254, 0.08);
+      backdrop-filter: blur(14px);
       transition: border-color 0.2s ease, box-shadow 0.2s ease;
     }
     .bento-card:hover {
-      border-color: rgba(168, 85, 247, 0.55);
-      box-shadow: 0 0 24px -12px rgba(168, 85, 247, 0.45);
+      border-color: rgba(217, 70, 239, 0.65);
+      box-shadow: 0 0 28px -10px rgba(192, 132, 252, 0.58), inset 0 1px 0 rgba(233, 213, 255, 0.14);
     }
     .social-logo-wrap {
       position: relative;
@@ -216,7 +237,7 @@
       <!-- Top Summary Bar -->
       <div class="bento-card rounded-2xl px-4 py-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5 shrink-0">
         <div class="min-w-0">
-          <h1 class="text-sm sm:text-base font-bold text-white truncate">Daftar Akun Sosmed Seni Religius</h1>
+          <h1 class="text-sm sm:text-base font-bold text-white truncate">Daftar Akun SosMed Seni Religius</h1>
           <p class="text-[11px] text-neutral-400 truncate">
             Klik <strong>Lihat Password</strong> untuk akses akun &amp; <strong>Konfirmasi Sudah Masuk</strong> setelah login.
           </p>
@@ -304,15 +325,23 @@
             </div>
           </div>
 
-          <!-- Row 4: Daftar & Arsip Pengurus (internal scroll bila banyak) -->
-          <div class="bento-card rounded-2xl p-3 flex-1 flex flex-col gap-2 min-h-[140px]">
+          <!-- Row 4: Daftar & Arsip Pengurus (menu dropdown) -->
+          <div class="bento-card rounded-2xl p-3 flex flex-col gap-2 shrink-0">
             <div class="flex items-center justify-between gap-2 shrink-0">
               <span class="text-[11px] font-bold text-white">Daftar &amp; Arsip Pengurus</span>
               <button type="button" id="rotateCodeBtn" class="px-2.5 py-1 rounded-lg bg-purple-950/70 border border-purple-700/70 text-[10px] font-semibold text-purple-200 hover:bg-purple-900/60 transition shrink-0">
                 Acak Kode
               </button>
             </div>
-            <div id="pengurusAccessList" class="flex-1 overflow-y-auto space-y-1.5 pr-1 min-h-0"></div>
+            <div class="flex items-center gap-1.5">
+              <select id="pengurusDropdown" class="flex-1 min-w-0 px-2.5 py-2 rounded-lg border border-purple-800/70 bg-black/90 text-white text-[11px] focus:outline-none focus:ring-1 focus:ring-fuchsia-500 truncate">
+                <option value="">Belum ada data pengurus</option>
+              </select>
+              <button type="button" id="archiveSelectedBtn" class="hidden px-2.5 py-2 rounded-lg bg-rose-950/80 border border-rose-700/70 text-[10px] font-semibold text-rose-300 hover:bg-rose-900/70 transition shrink-0">
+                Arsipkan
+              </button>
+            </div>
+            <div id="pengurusSelectedMeta" class="text-[10px] text-neutral-400 truncate min-h-[14px]"></div>
           </div>
         </aside>
       </div>
@@ -414,8 +443,8 @@
     const API_URL = 'https://script.google.com/macros/s/AKfycbzzkHoWTXWEYH1kM87a-eIbwM6Zz8g_A-nmh9XpPWIVw_bNzAUWkzBVaxmrtLrpcgCabg/exec';
 
     const PLATFORM_META = {
-      youtube: { badge: 'YT', badgeClass: 'bg-rose-950/70 border border-rose-800/60 text-rose-400', defaultUser: 'youtube.com/@senireligius' },
-      facebook: { badge: 'FB', badgeClass: 'bg-blue-950/70 border border-blue-800/60 text-blue-400', defaultUser: 'fb.com/sruinmlg' },
+      youtube: { badge: 'YT', badgeClass: 'bg-rose-950/70 border border-rose-800/60 text-rose-400', defaultUser: '@senireligius' },
+      facebook: { badge: 'FB', badgeClass: 'bg-blue-950/70 border border-blue-800/60 text-blue-400', defaultUser: '@sruinmlg' },
       instagram: { badge: 'IG', badgeClass: 'bg-pink-950/70 border border-pink-800/60 text-pink-400', defaultUser: '@senireligius' },
       threads: { badge: 'TH', badgeClass: 'bg-purple-950/70 border border-purple-800/60 text-purple-300', defaultUser: '@senireligius' },
       tiktok: { badge: 'TT', badgeClass: 'bg-neutral-900 border border-neutral-700 text-white', defaultUser: '@senireligius' },
@@ -671,52 +700,65 @@
       }
     }
 
+    function updateSelectedPengurusMeta() {
+      const select = document.getElementById('pengurusDropdown');
+      const meta = document.getElementById('pengurusSelectedMeta');
+      const btn = document.getElementById('archiveSelectedBtn');
+      if (!select || !meta || !btn) return;
+      const idx = parseInt(select.value, 10);
+      const p = Number.isInteger(idx) ? pengurusAccessList[idx] : null;
+      if (!p) {
+        meta.textContent = '';
+        btn.classList.add('hidden');
+        return;
+      }
+      const isActive = p.status === 'aktif';
+      meta.innerHTML = `${escapeHtml(p.jabatan || '-')} &bull; ${escapeHtml(p.nia || p.periode || '-')} &bull; <span class="${isActive ? 'text-emerald-400' : 'text-rose-400'} font-semibold">${isActive ? 'Aktif' : 'Arsip'}</span>`;
+      if (isActive) {
+        btn.dataset.archiveId = p.id || p.kode || '';
+        btn.classList.remove('hidden');
+      } else {
+        btn.classList.add('hidden');
+      }
+    }
+
     function renderPengurusAccessList() {
-      const wrap = document.getElementById('pengurusAccessList');
-      if (!wrap) return;
+      const select = document.getElementById('pengurusDropdown');
+      const meta = document.getElementById('pengurusSelectedMeta');
+      const btn = document.getElementById('archiveSelectedBtn');
+      if (!select || !meta || !btn) return;
+
       if (!pengurusAccessList.length) {
-        wrap.innerHTML = `<div class="text-[11px] text-neutral-500 text-center py-2">Belum ada data pengurus.</div>`;
+        select.innerHTML = `<option value="">Belum ada data pengurus</option>`;
+        meta.textContent = '';
+        btn.classList.add('hidden');
         return;
       }
 
-      wrap.innerHTML = pengurusAccessList.map(p => {
+      select.innerHTML = pengurusAccessList.map((p, idx) => {
         const isActive = p.status === 'aktif';
-        return `
-          <div class="bg-black/90 rounded-xl border ${isActive ? 'border-emerald-900/60' : 'border-rose-900/50'} px-2.5 py-2 flex items-center justify-between gap-2 text-[11px]">
-            <div class="min-w-0">
-              <div class="flex items-center gap-1.5">
-                <span class="font-semibold text-white truncate">${escapeHtml(p.nama || p.periode)}</span>
-                <span class="text-[9px] font-semibold px-1.5 py-0.5 rounded-full shrink-0 ${isActive ? 'bg-emerald-950/80 text-emerald-400' : 'bg-rose-950/80 text-rose-400'}">
-                  ${isActive ? 'Aktif' : 'Arsip'}
-                </span>
-              </div>
-              <div class="text-[10px] text-neutral-400 truncate">
-                ${escapeHtml(p.jabatan || '-')} &bull; <code class="${isActive ? 'text-purple-300' : 'text-neutral-500 line-through'}">${escapeHtml(p.kode || '-')}</code>
-              </div>
-            </div>
-            ${isActive ? `
-              <button type="button" data-archive-id="${escapeHtml(p.id || p.kode)}" class="px-2 py-1 rounded-lg bg-rose-950/70 border border-rose-800/70 text-[10px] font-semibold text-rose-300 hover:bg-rose-900/60 transition shrink-0">
-                Arsipkan
-              </button>` : ''}
-          </div>
-        `;
+        const label = `${p.nama || p.periode || 'Pengurus'} — ${isActive ? 'Aktif' : 'Arsip'}`;
+        return `<option value="${idx}">${escapeHtml(label)}</option>`;
       }).join('');
 
-      wrap.querySelectorAll('button[data-archive-id]').forEach(btn => {
-        btn.addEventListener('click', async () => {
-          btn.disabled = true;
-          btn.textContent = '...';
-          try {
-            await apiCall('archivePengurus', { id: btn.dataset.archiveId });
-            showToast('Pengurus berhasil diarsipkan & akses dicabut.');
-            await refreshAdminData();
-          } catch (err) {
-            showToast(err.message);
-            btn.disabled = false;
-            btn.textContent = 'Arsipkan';
-          }
-        });
-      });
+      select.onchange = updateSelectedPengurusMeta;
+      btn.onclick = async () => {
+        const archiveId = btn.dataset.archiveId;
+        if (!archiveId) return;
+        btn.disabled = true;
+        btn.textContent = '...';
+        try {
+          await apiCall('archivePengurus', { id: archiveId });
+          showToast('Pengurus berhasil diarsipkan & akses dicabut.');
+          await refreshAdminData();
+        } catch (err) {
+          showToast(err.message);
+        } finally {
+          btn.disabled = false;
+          btn.textContent = 'Arsipkan';
+        }
+      };
+      updateSelectedPengurusMeta();
     }
 
     function updateProgress() {
@@ -741,7 +783,15 @@
           platform: item.platform || id,
           badge: meta.badge,
           badgeClass: meta.badgeClass,
-          username: item.username || meta.defaultUser,
+          username: (() => {
+            const raw = String(item.username || item.handle || meta.defaultUser || '').trim();
+            if (id === 'youtube') return raw.replace(/^https?:\/\//i, '').replace(/^youtube\.com\//i, '') || '@senireligius';
+            if (id === 'facebook') {
+              if (/sruinmlg/i.test(raw)) return '@sruinmlg';
+              return raw.replace(/^https?:\/\//i, '').replace(/^fb\.com\//i, '') || '@sruinmlg';
+            }
+            return raw;
+          })(),
           password: item.password || '',
           totpSecret: item.totpSecret || '',
           updatedAt: item.updatedAt || '-',
@@ -816,7 +866,7 @@
                 <div class="flex items-center gap-1.5">
                   <span id="otp-timer-${acc.id}" class="text-[10px] font-semibold tabular-nums text-purple-300">30d</span>
                   <button type="button" data-action="copy-otp" data-id="${acc.id}" class="px-2 py-0.5 rounded-md bg-purple-950/70 border border-purple-700/70 text-[10px] font-semibold text-purple-200 hover:bg-purple-900/60 transition">
-                    OTP
+                    2FA
                   </button>
                 </div>
               </div>
@@ -877,7 +927,7 @@
       } else if (action === 'copy-otp') {
         const code = totpCache[acc.id];
         if (code && code !== '------') {
-          copyText(code, `Kode OTP ${acc.platform} (${code}) disalin!`);
+          copyText(code, `Kode 2FA ${acc.platform} (${code}) disalin!`);
           logRemoteActivity('otp', acc, 'Google Authenticator');
         }
       } else if (action === 'edit') {
