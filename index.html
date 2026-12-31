@@ -99,7 +99,7 @@
     <div class="max-w-[1440px] mx-auto px-4 sm:px-6 py-3 sm:py-3.5 relative flex flex-col sm:flex-row items-center justify-center text-center gap-2">
       <div class="flex items-center justify-center gap-3">
         <div id="headerLogoWrap" class="w-9 h-9 rounded-full border border-purple-700/60 bg-purple-950/60 flex items-center justify-center overflow-hidden shrink-0 shadow-[0_0_16px_-4px_rgba(168,85,247,0.6)]">
-          <img id="headerLogoImg" src="" alt="Logo" class="hidden w-full h-full object-cover" />
+          <img id="headerLogoImg" src="" alt="Logo" referrerpolicy="no-referrer" class="hidden w-full h-full object-cover" />
           <span id="headerLogoFallback" class="text-xs font-bold bg-gradient-to-br from-purple-200 to-purple-500 bg-clip-text text-transparent">SR</span>
         </div>
         <div class="text-left sm:text-center">
@@ -258,7 +258,7 @@
             <div class="bento-card rounded-2xl p-3 flex flex-col justify-between gap-2">
               <div class="flex items-center gap-2 min-w-0">
                 <div class="w-6 h-6 rounded-full border border-purple-700/70 bg-purple-950/70 flex items-center justify-center overflow-hidden shrink-0">
-                  <img id="previewLogoImg" src="" alt="Logo" class="hidden w-full h-full object-cover" />
+                  <img id="previewLogoImg" src="" alt="Logo" referrerpolicy="no-referrer" class="hidden w-full h-full object-cover" />
                   <span id="previewLogoFallback" class="text-[9px] font-bold text-purple-300">SR</span>
                 </div>
                 <div class="text-[11px] font-bold text-white truncate">Foto Profil Email</div>
@@ -384,7 +384,7 @@
       <div class="mt-4 space-y-3">
         <div class="flex justify-center">
           <div class="w-16 h-16 rounded-full border-2 border-purple-700/70 bg-purple-950/60 flex items-center justify-center overflow-hidden">
-            <img id="modalLogoImg" src="" alt="Preview" class="hidden w-full h-full object-cover" />
+            <img id="modalLogoImg" src="" alt="Preview" referrerpolicy="no-referrer" class="hidden w-full h-full object-cover" />
             <span id="modalLogoFallback" class="text-lg font-bold text-purple-300">SR</span>
           </div>
         </div>
@@ -519,13 +519,14 @@
         const fb = document.getElementById(fbId);
         if (!img || !fb) return;
         if (senderLogoUrl) {
-          img.src = senderLogoUrl;
-          img.classList.remove('hidden');
-          fb.classList.add('hidden');
+          img.referrerPolicy = 'no-referrer';
           img.onerror = () => {
             img.classList.add('hidden');
             fb.classList.remove('hidden');
           };
+          img.src = senderLogoUrl;
+          img.classList.remove('hidden');
+          fb.classList.add('hidden');
         } else {
           img.classList.add('hidden');
           fb.classList.remove('hidden');
@@ -1200,11 +1201,24 @@
       const val = e.target.value.trim();
       const img = document.getElementById('modalLogoImg');
       const fb = document.getElementById('modalLogoFallback');
+      const errEl = document.getElementById('logoError');
       if (val && /^https?:\/\//.test(val)) {
+        errEl.classList.add('hidden');
+        img.referrerPolicy = 'no-referrer';
+        img.onerror = () => {
+          img.classList.add('hidden');
+          fb.classList.remove('hidden');
+          errEl.textContent = 'Gambar gagal dimuat. Pastikan link publik dan bisa diakses langsung.';
+          errEl.classList.remove('hidden');
+        };
+        img.onload = () => {
+          errEl.classList.add('hidden');
+        };
         img.src = val;
         img.classList.remove('hidden');
         fb.classList.add('hidden');
       } else {
+        errEl.classList.add('hidden');
         img.classList.add('hidden');
         fb.classList.remove('hidden');
       }
