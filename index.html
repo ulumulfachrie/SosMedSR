@@ -13,22 +13,26 @@
     }
     html, body {
       background-color: #000000;
+      background-image:
+        radial-gradient(ellipse 60% 40% at 50% -10%, rgba(147, 51, 234, 0.18), transparent 70%),
+        radial-gradient(ellipse 40% 30% at 90% 100%, rgba(88, 28, 135, 0.14), transparent 70%);
+      background-attachment: fixed;
       color: #f5f5f5;
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
     }
     ::-webkit-scrollbar {
-      width: 6px;
-      height: 6px;
+      width: 5px;
+      height: 5px;
     }
     ::-webkit-scrollbar-track {
       background: #000000;
     }
     ::-webkit-scrollbar-thumb {
-      background: #262626;
+      background: #3b0764;
       border-radius: 9999px;
     }
     ::-webkit-scrollbar-thumb:hover {
-      background: #404040;
+      background: #6b21a8;
     }
     .fade-in {
       animation: fadeIn 0.25s ease-out;
@@ -36,6 +40,16 @@
     @keyframes fadeIn {
       from { opacity: 0; transform: translateY(6px); }
       to { opacity: 1; transform: translateY(0); }
+    }
+    .bento-card {
+      background: rgba(10, 10, 12, 0.92);
+      border: 1px solid rgba(107, 33, 168, 0.35);
+      backdrop-filter: blur(12px);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .bento-card:hover {
+      border-color: rgba(168, 85, 247, 0.55);
+      box-shadow: 0 0 24px -12px rgba(168, 85, 247, 0.45);
     }
     .social-logo-wrap {
       position: relative;
@@ -78,37 +92,43 @@
     .anim-x { animation: xShimmer 2.6s ease-in-out infinite; }
   </style>
 </head>
-<body class="bg-black text-neutral-100 min-h-screen antialiased">
+<body class="bg-black text-neutral-100 min-h-screen antialiased flex flex-col">
 
   <!-- Header -->
-  <header class="bg-black/95 backdrop-blur border-b border-purple-900/50 sticky top-0 z-20">
-    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-4 sm:py-5 relative flex flex-col items-center justify-center text-center gap-2.5">
-      <div class="flex flex-col items-center max-w-xl">
-        <div class="font-bold text-lg sm:text-2xl tracking-tight bg-gradient-to-r from-white via-purple-200 to-purple-400 bg-clip-text text-transparent">
-          Seni Religius SosMed
+  <header class="bg-black/85 backdrop-blur-md border-b border-purple-900/45 sticky top-0 z-20 shrink-0">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-6 py-3 sm:py-3.5 relative flex flex-col sm:flex-row items-center justify-center text-center gap-2">
+      <div class="flex items-center justify-center gap-3">
+        <div id="headerLogoWrap" class="w-9 h-9 rounded-full border border-purple-700/60 bg-purple-950/60 flex items-center justify-center overflow-hidden shrink-0 shadow-[0_0_16px_-4px_rgba(168,85,247,0.6)]">
+          <img id="headerLogoImg" src="" alt="Logo" class="hidden w-full h-full object-cover" />
+          <span id="headerLogoFallback" class="text-xs font-bold bg-gradient-to-br from-purple-200 to-purple-500 bg-clip-text text-transparent">SR</span>
         </div>
-        <div class="text-[11px] sm:text-xs text-purple-200/70 mt-0.5 tracking-wide">
-          Portal Resmi Kredensial Tahunan SosMed Seni Religius
+        <div class="text-left sm:text-center">
+          <div class="font-bold text-base sm:text-xl tracking-tight bg-gradient-to-r from-white via-purple-200 to-purple-400 bg-clip-text text-transparent leading-tight">
+            Seni Religius SosMed
+          </div>
+          <div class="text-[10px] sm:text-[11px] text-purple-200/70 tracking-wide">
+            Portal Resmi Kredensial Tahunan SosMed Seni Religius
+          </div>
         </div>
       </div>
 
       <div id="headerUserWrap" class="hidden items-center justify-center gap-2 sm:absolute sm:right-6 sm:top-1/2 sm:-translate-y-1/2">
-        <span id="headerUserBadge" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-purple-950/70 border border-purple-800/70 text-purple-200 text-[11px] font-medium max-w-[200px] truncate"></span>
-        <button type="button" id="logoutBtn" class="px-3 py-1 rounded-lg border border-purple-900/70 bg-neutral-950 text-[11px] font-medium text-purple-200 hover:bg-purple-950/60 transition shrink-0">
+        <span id="headerUserBadge" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-purple-950/70 border border-purple-800/70 text-purple-200 text-[11px] font-medium max-w-[190px] truncate"></span>
+        <button type="button" id="logoutBtn" class="px-3 py-1 rounded-lg border border-purple-900/70 bg-neutral-950 text-[11px] font-medium text-purple-200 hover:bg-purple-950/70 transition shrink-0">
           Keluar
         </button>
       </div>
     </div>
   </header>
 
-  <main class="max-w-5xl mx-auto px-4 sm:px-6 py-6 sm:py-8">
+  <main id="mainContainer" class="flex-1 w-full max-w-[1440px] mx-auto px-4 sm:px-6 py-4 sm:py-5 flex flex-col">
 
     <!-- VIEW 1: Gate Login -->
-    <section id="loginView" class="max-w-md mx-auto fade-in">
-      <div class="bg-neutral-950 rounded-2xl border border-purple-900/60 shadow-[0_0_40px_-15px_rgba(168,85,247,0.35)] overflow-hidden">
-        <div class="px-6 py-4 border-b border-neutral-800 bg-black/60">
-          <div class="grid grid-cols-2 gap-1.5 p-1 rounded-xl bg-neutral-900 border border-neutral-800">
-            <button type="button" id="modePengurusBtn" class="py-2 rounded-lg text-xs font-semibold bg-purple-600 text-white transition">
+    <section id="loginView" class="w-full max-w-md mx-auto my-auto py-4 fade-in">
+      <div class="bento-card rounded-2xl shadow-[0_0_50px_-18px_rgba(168,85,247,0.45)] overflow-hidden">
+        <div class="px-5 py-3.5 border-b border-purple-950/80 bg-black/50">
+          <div class="grid grid-cols-2 gap-1.5 p-1 rounded-xl bg-neutral-900/90 border border-neutral-800">
+            <button type="button" id="modePengurusBtn" class="py-2 rounded-lg text-xs font-semibold bg-purple-600 text-white shadow-sm transition">
               Pengurus
             </button>
             <button type="button" id="modeAdminBtn" class="py-2 rounded-lg text-xs font-semibold text-neutral-400 hover:text-white transition">
@@ -117,29 +137,26 @@
           </div>
         </div>
 
-        <!-- Form Pengurus (Email saja untuk verifikasi, tanpa WA) -->
-        <form id="loginForm" class="p-6 space-y-4" novalidate>
+        <!-- Form Pengurus (Email saja untuk verifikasi, NIA tidak dibatasi 13 karakter) -->
+        <form id="loginForm" class="p-5 sm:p-6 space-y-3.5" novalidate>
           <div>
-            <label for="namaPengurus" class="block text-sm font-medium text-neutral-300 mb-1">Nama Lengkap <span class="text-rose-500">*</span></label>
-            <input type="text" id="namaPengurus" placeholder="Nama Lengkap Kamu" class="w-full px-3.5 py-2.5 rounded-xl border border-neutral-800 bg-black text-white placeholder-neutral-600 text-sm focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-purple-500 transition" required />
+            <label for="namaPengurus" class="block text-xs sm:text-sm font-medium text-neutral-300 mb-1">Nama Lengkap <span class="text-rose-500">*</span></label>
+            <input type="text" id="namaPengurus" placeholder="Nama Lengkap Kamu" class="w-full px-3.5 py-2.5 rounded-xl border border-neutral-800 bg-black/90 text-white placeholder-neutral-600 text-sm focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-purple-500 transition" required />
           </div>
 
           <div>
-            <div class="flex items-center justify-between mb-1">
-              <label for="niaPengurus" class="block text-sm font-medium text-neutral-300">Nomor Induk Anggota <span class="text-rose-500">*</span></label>
-              <span class="text-[11px] text-neutral-500">13 karakter huruf/angka</span>
-            </div>
-            <input type="text" id="niaPengurus" maxlength="20" placeholder="NIA.SR.07.XVI.077" class="w-full px-3.5 py-2.5 rounded-xl border border-neutral-800 bg-black text-white placeholder-neutral-600 text-sm uppercase tracking-wide focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-purple-500 transition" required />
+            <label for="niaPengurus" class="block text-xs sm:text-sm font-medium text-neutral-300 mb-1">Nomor Induk Anggota <span class="text-rose-500">*</span></label>
+            <input type="text" id="niaPengurus" placeholder="NIA.SR.07.XVI.077" class="w-full px-3.5 py-2.5 rounded-xl border border-neutral-800 bg-black/90 text-white placeholder-neutral-600 text-sm uppercase tracking-wide focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-purple-500 transition" required />
           </div>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
-              <label for="divisiPengurus" class="block text-sm font-medium text-neutral-300 mb-1">Jabatan <span class="text-rose-500">*</span></label>
-              <input type="text" id="divisiPengurus" placeholder="Kabid 3 / HuMas" class="w-full px-3.5 py-2.5 rounded-xl border border-neutral-800 bg-black text-white placeholder-neutral-600 text-sm focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-purple-500 transition" required />
+              <label for="divisiPengurus" class="block text-xs sm:text-sm font-medium text-neutral-300 mb-1">Jabatan <span class="text-rose-500">*</span></label>
+              <input type="text" id="divisiPengurus" placeholder="Kabid 3 / HuMas" class="w-full px-3.5 py-2.5 rounded-xl border border-neutral-800 bg-black/90 text-white placeholder-neutral-600 text-sm focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-purple-500 transition" required />
             </div>
             <div>
-              <label for="periodePengurus" class="block text-sm font-medium text-neutral-300 mb-1">Periode <span class="text-rose-500">*</span></label>
-              <select id="periodePengurus" class="w-full px-3.5 py-2.5 rounded-xl border border-neutral-800 bg-black text-white text-sm focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-purple-500 transition">
+              <label for="periodePengurus" class="block text-xs sm:text-sm font-medium text-neutral-300 mb-1">Periode <span class="text-rose-500">*</span></label>
+              <select id="periodePengurus" class="w-full px-3.5 py-2.5 rounded-xl border border-neutral-800 bg-black/90 text-white text-sm focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-purple-500 transition">
                 <option value="2026/2027">2026/2027</option>
                 <option value="2027/2028">2027/2028</option>
               </select>
@@ -147,18 +164,18 @@
           </div>
 
           <div>
-            <label for="kontakPengurus" class="block text-sm font-medium text-neutral-300 mb-1">Email <span class="text-rose-500">*</span></label>
-            <input type="email" id="kontakPengurus" placeholder="email@gmail.com" class="w-full px-3.5 py-2.5 rounded-xl border border-neutral-800 bg-black text-white placeholder-neutral-600 text-sm focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-purple-500 transition" required />
+            <label for="kontakPengurus" class="block text-xs sm:text-sm font-medium text-neutral-300 mb-1">Email <span class="text-rose-500">*</span></label>
+            <input type="email" id="kontakPengurus" placeholder="email@gmail.com" class="w-full px-3.5 py-2.5 rounded-xl border border-neutral-800 bg-black/90 text-white placeholder-neutral-600 text-sm focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-purple-500 transition" required />
           </div>
 
           <div>
             <div class="flex items-center justify-between mb-1">
-              <label for="kodeAkses" class="block text-sm font-medium text-neutral-300">Kode Akses <span class="text-rose-500">*</span></label>
+              <label for="kodeAkses" class="block text-xs sm:text-sm font-medium text-neutral-300">Kode Akses <span class="text-rose-500">*</span></label>
               <span class="text-[11px] text-neutral-500">6 digit angka</span>
             </div>
             <div class="flex gap-2">
-              <input type="password" id="kodeAkses" inputmode="numeric" maxlength="6" pattern="\d{6}" placeholder="6 digit kode dari email" class="flex-1 min-w-0 px-3.5 py-2.5 rounded-xl border border-neutral-800 bg-black text-white placeholder-neutral-600 text-sm tracking-widest focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-purple-500 transition" required />
-              <button type="button" id="sendCodeBtn" class="px-3.5 py-2.5 rounded-xl border border-neutral-700 bg-neutral-900 text-neutral-200 text-xs font-semibold hover:bg-neutral-800 transition shrink-0">
+              <input type="password" id="kodeAkses" inputmode="numeric" maxlength="6" pattern="\d{6}" placeholder="6 digit kode dari email" class="flex-1 min-w-0 px-3.5 py-2.5 rounded-xl border border-neutral-800 bg-black/90 text-white placeholder-neutral-600 text-sm tracking-widest focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-purple-500 transition" required />
+              <button type="button" id="sendCodeBtn" class="px-3.5 py-2.5 rounded-xl border border-purple-800/70 bg-purple-950/60 text-purple-200 text-xs font-semibold hover:bg-purple-900/60 transition shrink-0">
                 Kirim Kode
               </button>
             </div>
@@ -167,130 +184,135 @@
 
           <div id="loginError" class="hidden text-xs text-rose-400 bg-rose-950/50 border border-rose-800/70 rounded-xl px-3.5 py-2.5"></div>
 
-          <button type="submit" id="pengurusSubmitBtn" class="w-full px-4 py-2.5 rounded-xl bg-purple-600 text-white text-sm font-semibold hover:bg-purple-700 shadow-sm transition disabled:opacity-60">
+          <button type="submit" id="pengurusSubmitBtn" class="w-full px-4 py-2.5 rounded-xl bg-gradient-to-r from-purple-600 to-fuchsia-600 text-white text-sm font-semibold hover:from-purple-500 hover:to-fuchsia-500 shadow-[0_0_20px_-6px_rgba(168,85,247,0.8)] transition disabled:opacity-60">
             Masuk ke Portal
           </button>
         </form>
 
         <!-- Form Admin (Hanya Nama & Nomor WA) -->
-        <form id="adminLoginForm" class="hidden p-6 space-y-4" novalidate>
+        <form id="adminLoginForm" class="hidden p-5 sm:p-6 space-y-4" novalidate>
           <div>
-            <label for="adminNama" class="block text-sm font-medium text-neutral-300 mb-1">Nama <span class="text-rose-500">*</span></label>
-            <input type="text" id="adminNama" placeholder="Nama Admin" class="w-full px-3.5 py-2.5 rounded-xl border border-neutral-800 bg-black text-white placeholder-neutral-600 text-sm focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-purple-500 transition" required />
+            <label for="adminNama" class="block text-xs sm:text-sm font-medium text-neutral-300 mb-1">Nama <span class="text-rose-500">*</span></label>
+            <input type="text" id="adminNama" placeholder="Nama Admin" class="w-full px-3.5 py-2.5 rounded-xl border border-neutral-800 bg-black/90 text-white placeholder-neutral-600 text-sm focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-purple-500 transition" required />
           </div>
 
           <div>
-            <label for="adminWa" class="block text-sm font-medium text-neutral-300 mb-1">Nomor WhatsApp <span class="text-rose-500">*</span></label>
-            <input type="tel" id="adminWa" inputmode="numeric" placeholder="081234567890" class="w-full px-3.5 py-2.5 rounded-xl border border-neutral-800 bg-black text-white placeholder-neutral-600 text-sm focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-purple-500 transition" required />
+            <label for="adminWa" class="block text-xs sm:text-sm font-medium text-neutral-300 mb-1">Nomor WhatsApp <span class="text-rose-500">*</span></label>
+            <input type="tel" id="adminWa" inputmode="numeric" placeholder="081234567890" class="w-full px-3.5 py-2.5 rounded-xl border border-neutral-800 bg-black/90 text-white placeholder-neutral-600 text-sm focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-purple-500 transition" required />
           </div>
 
           <div id="adminLoginError" class="hidden text-xs text-rose-400 bg-rose-950/50 border border-rose-800/70 rounded-xl px-3.5 py-2.5"></div>
 
-          <button type="submit" id="adminSubmitBtn" class="w-full px-4 py-2.5 rounded-xl bg-purple-600 text-white text-sm font-semibold hover:bg-purple-700 shadow-sm transition disabled:opacity-60">
+          <button type="submit" id="adminSubmitBtn" class="w-full px-4 py-2.5 rounded-xl bg-gradient-to-r from-purple-600 to-fuchsia-600 text-white text-sm font-semibold hover:from-purple-500 hover:to-fuchsia-500 shadow-[0_0_20px_-6px_rgba(168,85,247,0.8)] transition disabled:opacity-60">
             Masuk
           </button>
         </form>
       </div>
     </section>
 
-    <!-- VIEW 2: Main Portal -->
-    <section id="portalView" class="hidden fade-in space-y-5">
+    <!-- VIEW 2: Main Portal (Desktop Admin: pas 1 layar tanpa scroll ke bawah) -->
+    <section id="portalView" class="hidden fade-in flex-1 flex flex-col gap-3 min-h-0">
 
-      <div class="bg-neutral-950 rounded-2xl border border-neutral-800 p-5">
-        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-          <div>
-            <h1 class="text-lg sm:text-xl font-bold text-white">Daftar Akun Sosmed Seni Religius</h1>
-            <p class="text-xs sm:text-sm text-neutral-400 mt-0.5">
-              Klik <strong>Lihat Password</strong> untuk mengambil akses, lalu klik <strong>Konfirmasi Sudah Masuk</strong> setelah login berhasil.
-            </p>
+      <!-- Top Summary Bar -->
+      <div class="bento-card rounded-2xl px-4 py-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5 shrink-0">
+        <div class="min-w-0">
+          <h1 class="text-sm sm:text-base font-bold text-white truncate">Daftar Akun Sosmed Seni Religius</h1>
+          <p class="text-[11px] text-neutral-400 truncate">
+            Klik <strong>Lihat Password</strong> untuk akses akun &amp; <strong>Konfirmasi Sudah Masuk</strong> setelah login.
+          </p>
+        </div>
+        <div class="bg-black/80 border border-purple-900/50 rounded-xl px-3 py-2 flex items-center gap-3 shrink-0">
+          <span class="text-[11px] text-neutral-400 font-medium">Progres</span>
+          <div class="w-28 h-1.5 bg-neutral-800 rounded-full overflow-hidden">
+            <div id="portalProgressBar" class="h-full bg-gradient-to-r from-purple-500 to-emerald-400 rounded-full transition-all duration-300" style="width: 0%"></div>
           </div>
-          <div class="bg-black border border-neutral-800 rounded-xl px-4 py-2.5 shrink-0">
-            <div class="flex items-center justify-between gap-4 text-xs mb-1.5">
-              <span class="text-neutral-400 font-medium">Progres Login</span>
-              <span id="progressCount" class="font-bold text-purple-400">0 / 6 akun</span>
-            </div>
-            <div class="w-40 h-2 bg-neutral-800 rounded-full overflow-hidden">
-              <div id="portalProgressBar" class="h-full bg-emerald-500 rounded-full transition-all duration-300" style="width: 0%"></div>
-            </div>
-          </div>
+          <span id="progressCount" class="text-[11px] font-bold text-purple-300 tabular-nums">0 / 6</span>
         </div>
       </div>
 
-      <!-- Grid: Akun Sosmed + Sidebar Khusus Admin -->
-      <div class="grid grid-cols-1 lg:grid-cols-3 gap-5 items-start">
-        <div id="accountList" class="lg:col-span-3 space-y-3"></div>
+      <!-- Bento Grid: Left Accounts (6 cards) + Right Admin Controls -->
+      <div id="portalGrid" class="flex-1 grid grid-cols-1 lg:grid-cols-12 gap-3 min-h-0">
+        <div id="accountList" class="lg:col-span-12 grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-3 content-start"></div>
 
-        <!-- Admin Sidebar (Tidak pernah terlihat oleh Pengurus) -->
-        <aside id="adminSidebar" class="hidden space-y-4 lg:sticky lg:top-20">
+        <!-- Admin Right Column (Kompak & pas 1 layar desktop) -->
+        <aside id="adminSidebar" class="hidden lg:col-span-4 flex flex-col gap-2.5 min-h-0">
 
-          <!-- 1. Push Notifikasi Telegram -->
-          <div class="bg-neutral-950 border border-sky-900/70 rounded-2xl p-4 space-y-3">
-            <div class="flex items-center justify-between gap-2">
-              <div class="flex items-center gap-2.5 min-w-0">
-                <span class="w-7 h-7 rounded-full bg-sky-500 text-white flex items-center justify-center text-[11px] font-bold shrink-0">TG</span>
-                <div class="min-w-0">
-                  <div class="text-xs font-bold text-white">Push Notifikasi Telegram</div>
-                  <div id="tgPushStatus" class="text-[11px] text-emerald-400">Aktif &bull; Kirim push ke Telegram</div>
+          <!-- Row 1: Push Telegram + Logo/Foto Profil -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2 gap-2.5 shrink-0">
+            <!-- Push Telegram -->
+            <div class="bento-card rounded-2xl p-3 flex flex-col justify-between gap-2">
+              <div class="flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2 min-w-0">
+                  <span class="w-6 h-6 rounded-full bg-sky-500 text-white flex items-center justify-center text-[10px] font-bold shrink-0">TG</span>
+                  <div class="text-[11px] font-bold text-white truncate">Push Telegram</div>
                 </div>
+                <span class="w-2 h-2 rounded-full bg-emerald-400 shrink-0" title="Aktif"></span>
               </div>
-              <button type="button" id="testPushBtn" class="px-2.5 py-1 rounded-lg bg-sky-950/70 border border-sky-800/70 text-[10px] font-semibold text-sky-300 hover:bg-sky-900/60 transition shrink-0">
+              <div id="tgPushStatus" class="text-[10px] text-emerald-400 truncate">Aktif &bull; Kirim push</div>
+              <button type="button" id="testPushBtn" class="w-full py-1.5 rounded-lg bg-sky-950/70 border border-sky-800/70 text-[10px] font-semibold text-sky-300 hover:bg-sky-900/60 transition">
                 Tes Push
               </button>
             </div>
-            <p class="text-[11px] text-neutral-400 leading-relaxed">
-              Setiap aktivitas lihat password, salin OTP, dan konfirmasi masuk dikirim sebagai push notification langsung ke bot Telegram Admin.
-            </p>
+
+            <!-- Foto Profil / Logo Pengirim -->
+            <div class="bento-card rounded-2xl p-3 flex flex-col justify-between gap-2">
+              <div class="flex items-center gap-2 min-w-0">
+                <div class="w-6 h-6 rounded-full border border-purple-700/70 bg-purple-950/70 flex items-center justify-center overflow-hidden shrink-0">
+                  <img id="previewLogoImg" src="" alt="Logo" class="hidden w-full h-full object-cover" />
+                  <span id="previewLogoFallback" class="text-[9px] font-bold text-purple-300">SR</span>
+                </div>
+                <div class="text-[11px] font-bold text-white truncate">Foto Profil Email</div>
+              </div>
+              <div id="logoStatus" class="text-[10px] text-neutral-400 truncate">Belum ada foto</div>
+              <button type="button" id="openLogoModalBtn" class="w-full py-1.5 rounded-lg bg-purple-950/70 border border-purple-700/70 text-[10px] font-semibold text-purple-200 hover:bg-purple-900/60 transition">
+                Ubah Foto
+              </button>
+            </div>
           </div>
 
-          <!-- 2. Tambah Admin Baru -->
-          <div class="bg-neutral-950 border border-purple-900/60 rounded-2xl p-4 space-y-3">
-            <div class="text-xs font-bold text-white">Tambah Admin Baru</div>
-            <form id="addAdminForm" class="space-y-2.5" novalidate>
-              <input type="text" id="newAdminNama" placeholder="Nama admin baru" class="w-full px-3 py-2 rounded-xl border border-neutral-800 bg-black text-white placeholder-neutral-600 text-xs focus:outline-none focus:ring-2 focus:ring-purple-500 transition" required />
-              <input type="tel" id="newAdminWa" inputmode="numeric" placeholder="Nomor WhatsApp admin" class="w-full px-3 py-2 rounded-xl border border-neutral-800 bg-black text-white placeholder-neutral-600 text-xs focus:outline-none focus:ring-2 focus:ring-purple-500 transition" required />
-              <button type="submit" id="addAdminBtn" class="w-full px-3 py-2 rounded-xl bg-purple-600 text-white text-xs font-semibold hover:bg-purple-700 transition">
-                Tambah Admin
+          <!-- Row 2: Tambah Admin Baru -->
+          <div class="bento-card rounded-2xl p-3 space-y-2 shrink-0">
+            <div class="flex items-center justify-between">
+              <span class="text-[11px] font-bold text-white">Tambah Admin Baru</span>
+              <span id="adminCountBadge" class="text-[10px] text-purple-300 font-semibold">0 admin</span>
+            </div>
+            <form id="addAdminForm" class="grid grid-cols-12 gap-1.5" novalidate>
+              <input type="text" id="newAdminNama" placeholder="Nama" class="col-span-5 px-2.5 py-1.5 rounded-lg border border-neutral-800 bg-black text-white placeholder-neutral-600 text-[11px] focus:outline-none focus:ring-1 focus:ring-purple-500" required />
+              <input type="tel" id="newAdminWa" inputmode="numeric" placeholder="No. WA" class="col-span-4 px-2.5 py-1.5 rounded-lg border border-neutral-800 bg-black text-white placeholder-neutral-600 text-[11px] focus:outline-none focus:ring-1 focus:ring-purple-500" required />
+              <button type="submit" id="addAdminBtn" class="col-span-3 py-1.5 rounded-lg bg-purple-600 text-white text-[10px] font-semibold hover:bg-purple-500 transition">
+                Tambah
               </button>
             </form>
-            <div id="adminListWrap" class="space-y-1.5 pt-2 border-t border-neutral-800 max-h-36 overflow-y-auto pr-1"></div>
+            <div id="adminListWrap" class="flex flex-wrap gap-1 max-h-14 overflow-y-auto pr-0.5"></div>
           </div>
 
-          <!-- 3. Koneksi Email Google Authenticator & Domain Cloudflare -->
-          <div class="bg-neutral-950 border border-neutral-800 rounded-2xl p-4 space-y-3">
-            <div class="text-xs font-bold text-white">Google Authenticator &amp; Email Pengirim</div>
-            <div class="space-y-2">
-              <label for="adminTotpEmailSelect" class="block text-[11px] font-medium text-neutral-400">Email Google Authenticator (Admin)</label>
-              <select id="adminTotpEmailSelect" class="w-full px-3 py-2 rounded-xl border border-neutral-800 bg-black text-white text-xs focus:outline-none focus:ring-2 focus:ring-purple-500 transition">
-                <option value="">Memuat daftar email...</option>
+          <!-- Row 3: Google Authenticator & Email Pengirim -->
+          <div class="bento-card rounded-2xl p-3 space-y-2 shrink-0">
+            <div class="text-[11px] font-bold text-white">Google Authenticator &amp; Domain Email</div>
+            <div class="grid grid-cols-12 gap-1.5">
+              <select id="adminTotpEmailSelect" class="col-span-8 px-2 py-1.5 rounded-lg border border-neutral-800 bg-black text-white text-[10px] focus:outline-none focus:ring-1 focus:ring-purple-500 truncate">
+                <option value="">Email Google Admin</option>
               </select>
-              <div class="flex gap-2">
-                <input type="email" id="customTotpEmail" placeholder="Atau ketik email Google lain" class="flex-1 min-w-0 px-3 py-1.5 rounded-xl border border-neutral-800 bg-black text-white placeholder-neutral-600 text-[11px] focus:outline-none focus:ring-2 focus:ring-purple-500 transition" />
-                <button type="button" id="saveTotpEmailBtn" class="px-2.5 py-1.5 rounded-xl bg-purple-950/70 border border-purple-700/70 text-[10px] font-semibold text-purple-200 hover:bg-purple-900/60 transition shrink-0">
-                  Konekkan
-                </button>
-              </div>
-              <p id="totpEmailStatus" class="text-[10px] text-neutral-500"></p>
+              <button type="button" id="saveTotpEmailBtn" class="col-span-4 py-1.5 rounded-lg bg-purple-950/70 border border-purple-700/70 text-[10px] font-semibold text-purple-200 hover:bg-purple-900/60 transition">
+                Konekkan
+              </button>
             </div>
-            <div class="pt-2 border-t border-neutral-800 space-y-1">
-              <div class="text-[11px] font-medium text-neutral-400">Email Pengirim Kode (Cloudflare)</div>
-              <div id="senderDomainEmail" class="text-xs font-mono text-purple-300 bg-black border border-neutral-800 rounded-lg px-2.5 py-1.5 truncate">
-                Diatur di Script Properties (SENDER_EMAIL)
-              </div>
+            <input type="email" id="customTotpEmail" placeholder="Atau ketik email Google lain" class="w-full px-2.5 py-1.5 rounded-lg border border-neutral-800 bg-black text-white placeholder-neutral-600 text-[10px] focus:outline-none focus:ring-1 focus:ring-purple-500" />
+            <div class="flex items-center justify-between gap-2 text-[10px] pt-0.5">
+              <span id="totpEmailStatus" class="text-neutral-500 truncate">Belum terhubung</span>
+              <span id="senderDomainEmail" class="font-mono text-purple-300 truncate max-w-[160px]" title="Email pengirim domain Cloudflare">Cloudflare</span>
             </div>
           </div>
 
-          <!-- 4. Arsipkan Pengurus & Daftar Pengurus -->
-          <div class="bg-neutral-950 border border-purple-900/60 rounded-2xl p-4 space-y-3">
-            <div class="flex items-center justify-between gap-2">
-              <div>
-                <div class="text-xs font-bold text-white">Daftar &amp; Arsip Pengurus</div>
-                <div class="text-[11px] text-neutral-400">Tercatat di Google Sheet</div>
-              </div>
+          <!-- Row 4: Daftar & Arsip Pengurus (internal scroll bila banyak) -->
+          <div class="bento-card rounded-2xl p-3 flex-1 flex flex-col gap-2 min-h-[140px]">
+            <div class="flex items-center justify-between gap-2 shrink-0">
+              <span class="text-[11px] font-bold text-white">Daftar &amp; Arsip Pengurus</span>
               <button type="button" id="rotateCodeBtn" class="px-2.5 py-1 rounded-lg bg-purple-950/70 border border-purple-700/70 text-[10px] font-semibold text-purple-200 hover:bg-purple-900/60 transition shrink-0">
                 Acak Kode
               </button>
             </div>
-            <div id="pengurusAccessList" class="space-y-2 max-h-[260px] overflow-y-auto pr-1"></div>
+            <div id="pengurusAccessList" class="flex-1 overflow-y-auto space-y-1.5 pr-1 min-h-0"></div>
           </div>
         </aside>
       </div>
@@ -298,14 +320,14 @@
   </main>
 
   <!-- Modal Konfirmasi Sudah Masuk -->
-  <div id="confirmModal" class="fixed inset-0 bg-black/80 backdrop-blur-[1px] z-40 hidden items-center justify-center p-4">
-    <div class="bg-neutral-950 rounded-2xl border border-neutral-800 shadow-2xl max-w-md w-full p-5 sm:p-6 fade-in">
+  <div id="confirmModal" class="fixed inset-0 bg-black/80 backdrop-blur-[2px] z-40 hidden items-center justify-center p-4">
+    <div class="bento-card rounded-2xl shadow-2xl max-w-md w-full p-5 sm:p-6 fade-in">
       <h3 class="text-lg font-bold text-white">Konfirmasi Login Berhasil</h3>
       <p id="confirmModalDesc" class="text-sm text-neutral-400 mt-1"></p>
 
       <div class="mt-4">
         <label for="deviceNote" class="block text-xs font-medium text-neutral-300 mb-1">Perangkat yang digunakan (Opsional)</label>
-        <input type="text" id="deviceNote" placeholder="iPhone 13 - HP Divisi Media" class="w-full px-3.5 py-2.5 rounded-xl border border-neutral-800 bg-black text-white placeholder-neutral-600 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 transition" />
+        <input type="text" id="deviceNote" placeholder="iPhone 13 - HP Divisi Media" class="w-full px-3.5 py-2.5 rounded-xl border border-neutral-800 bg-black text-white placeholder-neutral-600 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 transition" />
       </div>
 
       <div class="mt-5 flex items-center justify-end gap-2.5">
@@ -320,8 +342,8 @@
   </div>
 
   <!-- Modal Ubah Password & 2FA (Khusus Admin) -->
-  <div id="editPwdModal" class="fixed inset-0 bg-black/80 backdrop-blur-[1px] z-40 hidden items-center justify-center p-4">
-    <div class="bg-neutral-950 rounded-2xl border border-neutral-800 shadow-2xl max-w-md w-full p-5 sm:p-6 fade-in">
+  <div id="editPwdModal" class="fixed inset-0 bg-black/80 backdrop-blur-[2px] z-40 hidden items-center justify-center p-4">
+    <div class="bento-card rounded-2xl shadow-2xl max-w-md w-full p-5 sm:p-6 fade-in">
       <h3 class="text-lg font-bold text-white">Ubah Password &amp; 2FA</h3>
       <p id="editPwdModalDesc" class="text-sm text-neutral-400 mt-1"></p>
 
@@ -333,14 +355,13 @@
               Buat Acak
             </button>
           </div>
-          <input type="text" id="newPwdInput" placeholder="Masukkan password terbaru" class="w-full px-3.5 py-2.5 rounded-xl border border-neutral-800 bg-black text-white placeholder-neutral-600 text-sm focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-purple-500 transition" />
+          <input type="text" id="newPwdInput" placeholder="Masukkan password terbaru" class="w-full px-3.5 py-2.5 rounded-xl border border-neutral-800 bg-black text-white placeholder-neutral-600 text-sm focus:outline-none focus:ring-2 focus:ring-purple-500 transition" />
         </div>
         <div>
           <label for="newTotpInput" class="block text-xs font-medium text-neutral-300 mb-1">Secret Key Google Authenticator (Base32)</label>
-          <input type="text" id="newTotpInput" placeholder="Secret Base32 dari pengaturan 2FA" class="w-full px-3.5 py-2.5 rounded-xl border border-neutral-800 bg-black text-white placeholder-neutral-600 text-xs uppercase tracking-wider font-mono focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-purple-500 transition" />
+          <input type="text" id="newTotpInput" placeholder="Secret Base32 dari pengaturan 2FA" class="w-full px-3.5 py-2.5 rounded-xl border border-neutral-800 bg-black text-white placeholder-neutral-600 text-xs uppercase tracking-wider font-mono focus:outline-none focus:ring-2 focus:ring-purple-500 transition" />
         </div>
         <div id="editPwdError" class="hidden text-xs text-rose-400 bg-rose-950/50 border border-rose-800/70 rounded-xl px-3 py-2"></div>
-        <p class="text-[11px] text-neutral-500">Perubahan disimpan langsung ke Google Sheet privat dan langsung tampil saat Pengurus membuka portal.</p>
       </div>
 
       <div class="mt-5 flex items-center justify-end gap-2.5">
@@ -354,8 +375,39 @@
     </div>
   </div>
 
+  <!-- Modal Ubah Foto Profil / Logo Pengirim (Khusus Admin) -->
+  <div id="logoModal" class="fixed inset-0 bg-black/80 backdrop-blur-[2px] z-40 hidden items-center justify-center p-4">
+    <div class="bento-card rounded-2xl shadow-2xl max-w-md w-full p-5 sm:p-6 fade-in">
+      <h3 class="text-lg font-bold text-white">Foto Profil &amp; Logo Email</h3>
+      <p class="text-xs text-neutral-400 mt-1">Tampil di header portal dan di dalam email kode verifikasi. Untuk avatar bulat di samping kiri Gmail, gunakan foto profil yang sama pada Akun Google pengirim Anda.</p>
+
+      <div class="mt-4 space-y-3">
+        <div class="flex justify-center">
+          <div class="w-16 h-16 rounded-full border-2 border-purple-700/70 bg-purple-950/60 flex items-center justify-center overflow-hidden">
+            <img id="modalLogoImg" src="" alt="Preview" class="hidden w-full h-full object-cover" />
+            <span id="modalLogoFallback" class="text-lg font-bold text-purple-300">SR</span>
+          </div>
+        </div>
+        <div>
+          <label for="logoUrlInput" class="block text-xs font-medium text-neutral-300 mb-1">URL Gambar Logo (https://...)</label>
+          <input type="url" id="logoUrlInput" placeholder="https://domain-anda.com/logo.png" class="w-full px-3.5 py-2.5 rounded-xl border border-neutral-800 bg-black text-white placeholder-neutral-600 text-xs focus:outline-none focus:ring-2 focus:ring-purple-500 transition" />
+        </div>
+        <div id="logoError" class="hidden text-xs text-rose-400 bg-rose-950/50 border border-rose-800/70 rounded-xl px-3 py-2"></div>
+      </div>
+
+      <div class="mt-5 flex items-center justify-end gap-2.5">
+        <button type="button" id="cancelLogoBtn" class="px-4 py-2 rounded-xl border border-neutral-700 text-sm font-medium text-neutral-300 hover:bg-neutral-900 transition">
+          Batal
+        </button>
+        <button type="button" id="saveLogoBtn" class="px-4 py-2 rounded-xl bg-purple-600 text-white text-sm font-semibold hover:bg-purple-700 transition">
+          Simpan Logo
+        </button>
+      </div>
+    </div>
+  </div>
+
   <!-- Toast -->
-  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 bg-neutral-900 border border-neutral-700 text-white text-xs font-medium px-4 py-2.5 rounded-full shadow-lg opacity-0 pointer-events-none transition-opacity duration-200 z-50"></div>
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 bg-neutral-900 border border-purple-700/60 text-white text-xs font-medium px-4 py-2.5 rounded-full shadow-lg opacity-0 pointer-events-none transition-opacity duration-200 z-50"></div>
 
   <script>
     // Ganti dengan URL Web App Google Apps Script (/exec) setelah deploy backend
@@ -372,12 +424,12 @@
     const PLATFORM_ORDER = ['youtube', 'facebook', 'instagram', 'threads', 'tiktok', 'x'];
 
     const SOCIAL_LOGOS = {
-      youtube: `<svg class="w-5 h-5 anim-youtube" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.5 6.2a3.02 3.02 0 0 0-2.12-2.14C19.5 3.55 12 3.55 12 3.55s-7.5 0-9.38.51A3.02 3.02 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3.02 3.02 0 0 0 2.12 2.14c1.88.51 9.38.51 9.38.51s7.5 0 9.38-.51a3.02 3.02 0 0 0 2.12-2.14A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8ZM9.55 15.57V8.43L15.82 12l-6.27 3.57Z"/></svg>`,
-      facebook: `<svg class="w-5 h-5 anim-facebook" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M24 12.07C24 5.4 18.63 0 12 0S0 5.4 0 12.07c0 6.02 4.39 11.01 10.13 11.93v-8.44H7.08v-3.49h3.05V9.41c0-3.02 1.79-4.69 4.53-4.69 1.31 0 2.69.24 2.69.24v2.97h-1.52c-1.49 0-1.96.93-1.96 1.89v2.26h3.33l-.53 3.49h-2.8V24C19.61 23.08 24 18.09 24 12.07Z"/></svg>`,
-      instagram: `<svg class="w-5 h-5 anim-instagram" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>`,
-      threads: `<svg class="w-5 h-5 anim-threads" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12a7 7 0 1 0-2.6 5.45"/><path d="M16 12a4 4 0 1 1-4-4c2.4 0 4 1.5 4 4v1.2a1.8 1.8 0 0 0 3.6 0V12"/></svg>`,
-      tiktok: `<svg class="w-5 h-5 anim-tiktok" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V9.01a6.27 6.27 0 0 0-.79-.05 6.34 6.34 0 0 0-6.34 6.34 6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.33-6.34V8.69a8.18 8.18 0 0 0 4.78 1.52V6.75a4.85 4.85 0 0 1-1.01-.06Z"/></svg>`,
-      x: `<svg class="w-4 h-4 anim-x" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>`
+      youtube: `<svg class="w-4 h-4 anim-youtube" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.5 6.2a3.02 3.02 0 0 0-2.12-2.14C19.5 3.55 12 3.55 12 3.55s-7.5 0-9.38.51A3.02 3.02 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3.02 3.02 0 0 0 2.12 2.14c1.88.51 9.38.51 9.38.51s7.5 0 9.38-.51a3.02 3.02 0 0 0 2.12-2.14A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8ZM9.55 15.57V8.43L15.82 12l-6.27 3.57Z"/></svg>`,
+      facebook: `<svg class="w-4 h-4 anim-facebook" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M24 12.07C24 5.4 18.63 0 12 0S0 5.4 0 12.07c0 6.02 4.39 11.01 10.13 11.93v-8.44H7.08v-3.49h3.05V9.41c0-3.02 1.79-4.69 4.53-4.69 1.31 0 2.69.24 2.69.24v2.97h-1.52c-1.49 0-1.96.93-1.96 1.89v2.26h3.33l-.53 3.49h-2.8V24C19.61 23.08 24 18.09 24 12.07Z"/></svg>`,
+      instagram: `<svg class="w-4 h-4 anim-instagram" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>`,
+      threads: `<svg class="w-4 h-4 anim-threads" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12a7 7 0 1 0-2.6 5.45"/><path d="M16 12a4 4 0 1 1-4-4c2.4 0 4 1.5 4 4v1.2a1.8 1.8 0 0 0 3.6 0V12"/></svg>`,
+      tiktok: `<svg class="w-4 h-4 anim-tiktok" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V9.01a6.27 6.27 0 0 0-.79-.05 6.34 6.34 0 0 0-6.34 6.34 6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.33-6.34V8.69a8.18 8.18 0 0 0 4.78 1.52V6.75a4.85 4.85 0 0 1-1.01-.06Z"/></svg>`,
+      x: `<svg class="w-3.5 h-3.5 anim-x" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>`
     };
 
     let currentUser = null;
@@ -388,6 +440,7 @@
     let adminEmailOptions = [];
     let connectedTotpEmail = '';
     let senderEmail = '';
+    let senderLogoUrl = '';
     let pendingConfirmId = null;
     let pendingEditId = null;
     const totpCache = {};
@@ -454,6 +507,43 @@
       document.body.removeChild(ta);
     }
 
+    function applyLogoUI(url) {
+      senderLogoUrl = String(url || '').trim();
+      const pairs = [
+        ['headerLogoImg', 'headerLogoFallback'],
+        ['previewLogoImg', 'previewLogoFallback'],
+        ['modalLogoImg', 'modalLogoFallback']
+      ];
+      pairs.forEach(([imgId, fbId]) => {
+        const img = document.getElementById(imgId);
+        const fb = document.getElementById(fbId);
+        if (!img || !fb) return;
+        if (senderLogoUrl) {
+          img.src = senderLogoUrl;
+          img.classList.remove('hidden');
+          fb.classList.add('hidden');
+          img.onerror = () => {
+            img.classList.add('hidden');
+            fb.classList.remove('hidden');
+          };
+        } else {
+          img.classList.add('hidden');
+          fb.classList.remove('hidden');
+        }
+      });
+      const status = document.getElementById('logoStatus');
+      if (status) {
+        status.textContent = senderLogoUrl ? 'Foto aktif' : 'Belum ada foto';
+        status.className = `text-[10px] truncate ${senderLogoUrl ? 'text-emerald-400' : 'text-neutral-400'}`;
+      }
+    }
+
+    // Muat URL logo tersimpan lokal agar header langsung tampil sebelum login
+    try {
+      const cachedLogo = localStorage.getItem('sr_sender_logo_url') || '';
+      if (cachedLogo) applyLogoUI(cachedLogo);
+    } catch (e) {}
+
     // Google Authenticator (RFC 6238 TOTP 6-digit / 30 detik)
     function base32ToBytes(base32) {
       const alphabet = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ234567';
@@ -518,11 +608,11 @@
         if (codeEl) codeEl.textContent = formatOtpDisplay(code);
         if (timerEl) {
           timerEl.textContent = `${remaining}d`;
-          timerEl.className = `text-[11px] font-semibold tabular-nums ${isUrgent ? 'text-rose-400' : 'text-purple-300'}`;
+          timerEl.className = `text-[10px] font-semibold tabular-nums ${isUrgent ? 'text-rose-400' : 'text-purple-300'}`;
         }
         if (barEl) {
           barEl.style.width = `${pct}%`;
-          barEl.className = `h-full rounded-full transition-all duration-300 ${isUrgent ? 'bg-rose-500' : 'bg-purple-500'}`;
+          barEl.className = `h-full rounded-full transition-all duration-300 ${isUrgent ? 'bg-rose-500' : 'bg-gradient-to-r from-purple-500 to-fuchsia-500'}`;
         }
       }
     }
@@ -542,16 +632,19 @@
 
     function renderAdminList() {
       const wrap = document.getElementById('adminListWrap');
+      const badge = document.getElementById('adminCountBadge');
+      if (badge) badge.textContent = `${adminList.length} admin`;
       if (!wrap) return;
       if (!adminList.length) {
-        wrap.innerHTML = `<div class="text-[11px] text-neutral-500 text-center py-1">Belum ada daftar admin tambahan.</div>`;
+        wrap.innerHTML = `<div class="text-[10px] text-neutral-500">Belum ada admin tambahan.</div>`;
         return;
       }
       wrap.innerHTML = adminList.map(adm => `
-        <div class="bg-black border border-neutral-800 rounded-lg px-2.5 py-1.5 flex items-center justify-between gap-2 text-[11px]">
-          <span class="font-medium text-white truncate">${escapeHtml(adm.nama)}</span>
-          <code class="text-purple-300 shrink-0">${escapeHtml(adm.wa)}</code>
-        </div>
+        <span class="inline-flex items-center gap-1 bg-black border border-purple-900/50 rounded-full px-2 py-0.5 text-[10px] text-purple-200">
+          <span class="truncate max-w-[90px]">${escapeHtml(adm.nama)}</span>
+          <span class="text-neutral-500">&bull;</span>
+          <code class="text-neutral-400">${escapeHtml(adm.wa)}</code>
+        </span>
       `).join('');
     }
 
@@ -562,15 +655,13 @@
 
       const opts = [...new Set([...(adminEmailOptions || []), connectedTotpEmail].filter(Boolean))];
       if (!opts.length) {
-        select.innerHTML = `<option value="">Pilih / ketik email Google Admin</option>`;
+        select.innerHTML = `<option value="">Email Google Admin</option>`;
       } else {
         select.innerHTML = opts.map(em => `<option value="${escapeHtml(em)}" ${em === connectedTotpEmail ? 'selected' : ''}>${escapeHtml(em)}</option>`).join('');
       }
 
-      status.textContent = connectedTotpEmail
-        ? `Terhubung: ${connectedTotpEmail}`
-        : 'Belum ada email Google Authenticator dipilih.';
-      status.className = `text-[10px] ${connectedTotpEmail ? 'text-emerald-400' : 'text-neutral-500'}`;
+      status.textContent = connectedTotpEmail ? `Terhubung: ${connectedTotpEmail}` : 'Belum terhubung';
+      status.className = `truncate ${connectedTotpEmail ? 'text-emerald-400' : 'text-neutral-500'}`;
 
       if (senderEmail) {
         senderEl.textContent = senderEmail;
@@ -581,31 +672,29 @@
       const wrap = document.getElementById('pengurusAccessList');
       if (!wrap) return;
       if (!pengurusAccessList.length) {
-        wrap.innerHTML = `<div class="text-xs text-neutral-500 text-center py-2">Belum ada data pengurus.</div>`;
+        wrap.innerHTML = `<div class="text-[11px] text-neutral-500 text-center py-2">Belum ada data pengurus.</div>`;
         return;
       }
 
       wrap.innerHTML = pengurusAccessList.map(p => {
         const isActive = p.status === 'aktif';
         return `
-          <div class="bg-black rounded-xl border ${isActive ? 'border-emerald-900/60' : 'border-rose-900/50'} p-3 text-xs space-y-1.5">
-            <div class="flex items-center justify-between gap-2">
-              <span class="font-semibold text-white truncate">${escapeHtml(p.nama || p.periode)}</span>
-              <span class="text-[10px] font-semibold px-1.5 py-0.5 rounded-full shrink-0 ${isActive ? 'bg-emerald-950/70 border border-emerald-800/60 text-emerald-400' : 'bg-rose-950/70 border border-rose-800/60 text-rose-400'}">
-                ${isActive ? 'Aktif' : 'Diarsipkan'}
-              </span>
-            </div>
-            <div class="text-[11px] text-neutral-400 truncate">${escapeHtml(p.jabatan || '-')} &bull; ${escapeHtml(p.periode || '-')}</div>
-            <div class="text-[11px] text-neutral-500 truncate">
-              Kode: <code class="${isActive ? 'text-purple-300 font-semibold' : 'text-neutral-500 line-through'}">${escapeHtml(p.kode || '-')}</code>
-              ${p.nia ? ` &bull; <code class="text-neutral-400">${escapeHtml(p.nia)}</code>` : ''}
+          <div class="bg-black/90 rounded-xl border ${isActive ? 'border-emerald-900/60' : 'border-rose-900/50'} px-2.5 py-2 flex items-center justify-between gap-2 text-[11px]">
+            <div class="min-w-0">
+              <div class="flex items-center gap-1.5">
+                <span class="font-semibold text-white truncate">${escapeHtml(p.nama || p.periode)}</span>
+                <span class="text-[9px] font-semibold px-1.5 py-0.5 rounded-full shrink-0 ${isActive ? 'bg-emerald-950/80 text-emerald-400' : 'bg-rose-950/80 text-rose-400'}">
+                  ${isActive ? 'Aktif' : 'Arsip'}
+                </span>
+              </div>
+              <div class="text-[10px] text-neutral-400 truncate">
+                ${escapeHtml(p.jabatan || '-')} &bull; <code class="${isActive ? 'text-purple-300' : 'text-neutral-500 line-through'}">${escapeHtml(p.kode || '-')}</code>
+              </div>
             </div>
             ${isActive ? `
-            <div class="pt-1">
-              <button type="button" data-archive-id="${escapeHtml(p.id || p.kode)}" class="w-full px-2.5 py-1.5 rounded-lg bg-rose-950/60 border border-rose-800/70 text-[11px] font-semibold text-rose-300 hover:bg-rose-900/60 transition">
-                Arsipkan Pengurus Ini
-              </button>
-            </div>` : ''}
+              <button type="button" data-archive-id="${escapeHtml(p.id || p.kode)}" class="px-2 py-1 rounded-lg bg-rose-950/70 border border-rose-800/70 text-[10px] font-semibold text-rose-300 hover:bg-rose-900/60 transition shrink-0">
+                Arsipkan
+              </button>` : ''}
           </div>
         `;
       }).join('');
@@ -613,7 +702,7 @@
       wrap.querySelectorAll('button[data-archive-id]').forEach(btn => {
         btn.addEventListener('click', async () => {
           btn.disabled = true;
-          btn.textContent = 'Mengarsipkan...';
+          btn.textContent = '...';
           try {
             await apiCall('archivePengurus', { id: btn.dataset.archiveId });
             showToast('Pengurus berhasil diarsipkan & akses dicabut.');
@@ -621,7 +710,7 @@
           } catch (err) {
             showToast(err.message);
             btn.disabled = false;
-            btn.textContent = 'Arsipkan Pengurus Ini';
+            btn.textContent = 'Arsipkan';
           }
         });
       });
@@ -631,7 +720,7 @@
       const total = accounts.length || 6;
       const done = accounts.filter(a => a.status === 'masuk').length;
       const pct = Math.round((done / total) * 100);
-      document.getElementById('progressCount').textContent = `${done} / ${total} akun`;
+      document.getElementById('progressCount').textContent = `${done} / ${total}`;
       document.getElementById('portalProgressBar').style.width = `${pct}%`;
     }
 
@@ -664,7 +753,7 @@
       const list = document.getElementById('accountList');
       if (!accounts.length) {
         list.innerHTML = `
-          <div class="bg-neutral-950 rounded-2xl border border-neutral-800 p-6 text-center text-sm text-neutral-400">
+          <div class="bento-card rounded-2xl p-6 text-center text-sm text-neutral-400 col-span-full">
             Data akun sosmed belum tersedia di tab <code>Akun_Sosmed</code> Google Sheet.
           </div>
         `;
@@ -675,84 +764,76 @@
       const isAdmin = currentUser && currentUser.role === 'admin';
 
       list.innerHTML = accounts.map(acc => {
-        let statusBadge = `<span class="text-[11px] font-medium px-2.5 py-0.5 rounded-full bg-neutral-900 text-neutral-400 border border-neutral-800">Belum Diambil</span>`;
+        let statusDot = `<span class="text-[10px] font-medium px-2 py-0.5 rounded-full bg-neutral-900 text-neutral-400 border border-neutral-800 shrink-0">Belum</span>`;
         if (acc.status === 'dilihat') {
-          statusBadge = `<span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-amber-950/70 border border-amber-800/60 text-amber-300">Password Dilihat</span>`;
+          statusDot = `<span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-amber-950/70 border border-amber-800/60 text-amber-300 shrink-0">Dilihat</span>`;
         } else if (acc.status === 'masuk') {
-          statusBadge = `<span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-emerald-950/70 border border-emerald-800/60 text-emerald-400">✓ Sudah Berhasil Masuk</span>`;
+          statusDot = `<span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-emerald-950/70 border border-emerald-800/60 text-emerald-400 shrink-0">✓ Masuk</span>`;
         }
 
         const pwdDisplay = acc.revealed
-          ? `<code class="text-sm font-bold text-white tracking-wide">${escapeHtml(acc.password)}</code>`
-          : `<span class="text-sm text-neutral-500 tracking-widest select-none">••••••••••••</span>`;
+          ? `<code class="text-xs font-bold text-white tracking-wide truncate">${escapeHtml(acc.password)}</code>`
+          : `<span class="text-xs text-neutral-500 tracking-widest select-none">••••••••••</span>`;
 
         return `
-          <div class="bg-neutral-950 rounded-2xl border border-neutral-800 p-4 sm:p-5 space-y-3">
-            <div class="flex flex-wrap items-start justify-between gap-3">
-              <div class="flex items-center gap-3 min-w-0">
-                <span class="social-logo-wrap w-10 h-10 rounded-xl ${acc.badgeClass} flex items-center justify-center shrink-0 shadow-sm">${SOCIAL_LOGOS[acc.id] || acc.badge}</span>
+          <div class="bento-card rounded-2xl p-3.5 flex flex-col justify-between gap-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <span class="social-logo-wrap w-9 h-9 rounded-xl ${acc.badgeClass} flex items-center justify-center shrink-0">${SOCIAL_LOGOS[acc.id] || acc.badge}</span>
                 <div class="min-w-0">
-                  <div class="font-bold text-sm sm:text-base text-white">${escapeHtml(acc.platform)}</div>
-                  <div class="text-xs text-neutral-400 truncate">${escapeHtml(acc.username)} &bull; ${escapeHtml(acc.updatedAt)}</div>
+                  <div class="font-bold text-sm text-white leading-tight truncate">${escapeHtml(acc.platform)}</div>
+                  <div class="text-[10px] text-neutral-400 truncate">${escapeHtml(acc.username)}</div>
                 </div>
               </div>
-              ${statusBadge}
+              ${statusDot}
             </div>
 
-            <div class="bg-black border border-neutral-800 rounded-xl px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2">
-              <div class="flex items-center gap-2 min-w-0">
-                <span class="text-[11px] font-medium text-neutral-400 uppercase">Password:</span>
-                ${pwdDisplay}
+            <div class="bg-black/90 border border-neutral-800 rounded-xl px-2.5 py-2 space-y-1.5">
+              <div class="flex items-center justify-between gap-2 min-w-0">
+                <span class="text-[9px] font-semibold text-neutral-500 uppercase shrink-0">PWD</span>
+                <div class="min-w-0 truncate">${pwdDisplay}</div>
               </div>
-              <div class="flex items-center gap-1.5">
-                <button type="button" data-action="reveal" data-id="${acc.id}" class="px-2.5 py-1 rounded-lg bg-neutral-900 border border-neutral-700 text-xs font-semibold text-neutral-200 hover:bg-neutral-800 transition">
-                  ${acc.revealed ? 'Sembunyikan' : 'Lihat Password'}
+              <div class="flex items-center gap-1">
+                <button type="button" data-action="reveal" data-id="${acc.id}" class="flex-1 py-1 rounded-lg bg-neutral-900 border border-neutral-700 text-[10px] font-semibold text-neutral-200 hover:bg-neutral-800 transition">
+                  ${acc.revealed ? 'Tutup' : 'Lihat'}
                 </button>
-                <button type="button" data-action="copy" data-id="${acc.id}" class="px-2.5 py-1 rounded-lg bg-purple-950/60 border border-purple-800/70 text-xs font-semibold text-purple-300 hover:bg-purple-900/60 transition">
+                <button type="button" data-action="copy" data-id="${acc.id}" class="flex-1 py-1 rounded-lg bg-purple-950/60 border border-purple-800/70 text-[10px] font-semibold text-purple-300 hover:bg-purple-900/60 transition">
                   Salin
                 </button>
                 ${isAdmin ? `
-                <button type="button" data-action="edit" data-id="${acc.id}" class="px-2.5 py-1 rounded-lg bg-neutral-900 border border-purple-700/70 text-xs font-semibold text-purple-400 hover:bg-purple-950/60 transition">
+                <button type="button" data-action="edit" data-id="${acc.id}" class="flex-1 py-1 rounded-lg bg-neutral-900 border border-purple-700/70 text-[10px] font-semibold text-purple-400 hover:bg-purple-950/60 transition">
                   Ubah
                 </button>` : ''}
               </div>
             </div>
 
-            <div class="bg-black border border-purple-900/50 rounded-xl px-3.5 py-2.5 space-y-2">
-              <div class="flex flex-wrap items-center justify-between gap-2">
-                <div class="flex items-center gap-2.5 min-w-0">
-                  <span class="text-[11px] font-medium text-purple-300 uppercase">Kode OTP (2FA):</span>
-                  <code id="otp-code-${acc.id}" class="text-sm sm:text-base font-bold text-white tracking-widest tabular-nums">${formatOtpDisplay(totpCache[acc.id])}</code>
-                </div>
-                <div class="flex items-center gap-2">
-                  <span id="otp-timer-${acc.id}" class="text-[11px] font-semibold tabular-nums text-purple-300">30d</span>
-                  <button type="button" data-action="copy-otp" data-id="${acc.id}" class="px-2.5 py-1 rounded-lg bg-purple-950/70 border border-purple-700/70 text-xs font-semibold text-purple-200 hover:bg-purple-900/60 transition">
-                    Salin OTP
+            <div class="bg-black/90 border border-purple-900/45 rounded-xl px-2.5 py-2 space-y-1.5">
+              <div class="flex items-center justify-between gap-2">
+                <code id="otp-code-${acc.id}" class="text-sm font-bold text-white tracking-widest tabular-nums">${formatOtpDisplay(totpCache[acc.id])}</code>
+                <div class="flex items-center gap-1.5">
+                  <span id="otp-timer-${acc.id}" class="text-[10px] font-semibold tabular-nums text-purple-300">30d</span>
+                  <button type="button" data-action="copy-otp" data-id="${acc.id}" class="px-2 py-0.5 rounded-md bg-purple-950/70 border border-purple-700/70 text-[10px] font-semibold text-purple-200 hover:bg-purple-900/60 transition">
+                    OTP
                   </button>
                 </div>
               </div>
               <div class="w-full h-1 bg-neutral-900 rounded-full overflow-hidden">
-                <div id="otp-bar-${acc.id}" class="h-full bg-purple-500 rounded-full transition-all duration-300" style="width: 100%"></div>
+                <div id="otp-bar-${acc.id}" class="h-full bg-gradient-to-r from-purple-500 to-fuchsia-500 rounded-full transition-all duration-300" style="width: 100%"></div>
               </div>
             </div>
 
-            <div class="flex flex-wrap items-center justify-between gap-2 pt-0.5">
-              <div class="text-xs text-neutral-400">
-                ${acc.status === 'masuk' && acc.device ? `Perangkat: <strong class="text-neutral-200">${escapeHtml(acc.device)}</strong>` : 'Sudah login di perangkat Anda?'}
-              </div>
-              <button
-                type="button"
-                data-action="confirm"
-                data-id="${acc.id}"
-                class="px-3.5 py-1.5 rounded-xl text-xs font-semibold transition ${
-                  acc.status === 'masuk'
-                    ? 'bg-emerald-950/60 text-emerald-400 border border-emerald-800/70 hover:bg-emerald-900/60'
-                    : 'bg-emerald-600 text-white hover:bg-emerald-700 shadow-sm'
-                }"
-              >
-                ${acc.status === 'masuk' ? 'Perbarui Konfirmasi' : 'Konfirmasi Sudah Masuk'}
-              </button>
-            </div>
+            <button
+              type="button"
+              data-action="confirm"
+              data-id="${acc.id}"
+              class="w-full py-1.5 rounded-xl text-[11px] font-semibold transition ${
+                acc.status === 'masuk'
+                  ? 'bg-emerald-950/60 text-emerald-400 border border-emerald-800/70 hover:bg-emerald-900/60'
+                  : 'bg-emerald-600/90 text-white hover:bg-emerald-500'
+              }"
+            >
+              ${acc.status === 'masuk' ? 'Perbarui Konfirmasi' : 'Konfirmasi Sudah Masuk'}
+            </button>
           </div>
         `;
       }).join('');
@@ -767,11 +848,7 @@
 
     async function logRemoteActivity(aksi, acc, catatan = '') {
       try {
-        await apiCall('logActivity', {
-          aksi,
-          platform: acc.platform,
-          catatan
-        });
+        await apiCall('logActivity', { aksi, platform: acc.platform, catatan });
       } catch (e) {
         console.warn('Gagal mencatat aktivitas:', e.message);
       }
@@ -829,6 +906,10 @@
         adminEmailOptions = res.emailOptions || [];
         connectedTotpEmail = res.connectedTotpEmail || '';
         senderEmail = res.senderEmail || '';
+        if (res.senderLogoUrl !== undefined) {
+          applyLogoUI(res.senderLogoUrl);
+          try { localStorage.setItem('sr_sender_logo_url', res.senderLogoUrl || ''); } catch (e) {}
+        }
         renderAdminList();
         renderTotpEmailConfig();
         renderPengurusAccessList();
@@ -844,9 +925,9 @@
 
       document.getElementById('modePengurusBtn').className = isAdminMode
         ? 'py-2 rounded-lg text-xs font-semibold text-neutral-400 hover:text-white transition'
-        : 'py-2 rounded-lg text-xs font-semibold bg-purple-600 text-white transition';
+        : 'py-2 rounded-lg text-xs font-semibold bg-purple-600 text-white shadow-sm transition';
       document.getElementById('modeAdminBtn').className = isAdminMode
-        ? 'py-2 rounded-lg text-xs font-semibold bg-purple-600 text-white transition'
+        ? 'py-2 rounded-lg text-xs font-semibold bg-purple-600 text-white shadow-sm transition'
         : 'py-2 rounded-lg text-xs font-semibold text-neutral-400 hover:text-white transition';
 
       document.getElementById('loginError').classList.add('hidden');
@@ -875,8 +956,8 @@
       btn.disabled = true;
       btn.textContent = 'Mengirim...';
       try {
-        const res = await apiCall('sendAccessCode', { email });
-        hintEl.textContent = res.message || `Kode akses telah dikirim ke ${email}.`;
+        await apiCall('sendAccessCode', { email });
+        hintEl.textContent = `Kode akses dikirim ke ${email}`;
         hintEl.classList.remove('hidden');
       } catch (err) {
         errEl.textContent = err.message;
@@ -909,12 +990,6 @@
         errEl.classList.remove('hidden');
         return;
       }
-      const niaClean = nia.replace(/[^A-Z0-9]/g, '');
-      if (!/^[A-Z0-9.]+$/.test(nia) || niaClean.length !== 13) {
-        errEl.textContent = 'Format NIA harus terdiri dari 13 karakter kombinasi huruf & angka (mis. NIA.SR.07.XVI.077).';
-        errEl.classList.remove('hidden');
-        return;
-      }
       if (!/^\d{6}$/.test(kode)) {
         errEl.textContent = 'Kode akses wajib terdiri dari tepat 6 digit angka saja.';
         errEl.classList.remove('hidden');
@@ -928,6 +1003,10 @@
         const res = await apiCall('loginPengurus', { nama, nia, jabatan, periode, email, kode });
         sessionToken = res.token;
         accounts = normalizeAccounts(res.accounts);
+        if (res.senderLogoUrl) {
+          applyLogoUI(res.senderLogoUrl);
+          try { localStorage.setItem('sr_sender_logo_url', res.senderLogoUrl); } catch (e) {}
+        }
         enterPortal({ nama, nia, jabatan, periode, email, role: 'pengurus' });
       } catch (err) {
         errEl.textContent = err.message;
@@ -963,6 +1042,10 @@
         adminEmailOptions = res.emailOptions || [];
         connectedTotpEmail = res.connectedTotpEmail || '';
         senderEmail = res.senderEmail || '';
+        if (res.senderLogoUrl !== undefined) {
+          applyLogoUI(res.senderLogoUrl);
+          try { localStorage.setItem('sr_sender_logo_url', res.senderLogoUrl || ''); } catch (e) {}
+        }
         enterPortal({ nama, jabatan: 'Admin', periode: '-', wa, role: 'admin' });
       } catch (err) {
         errEl.textContent = err.message;
@@ -984,10 +1067,14 @@
 
       const adminSidebar = document.getElementById('adminSidebar');
       const accountList = document.getElementById('accountList');
+      const body = document.body;
 
       adminSidebar.classList.toggle('hidden', !isAdmin);
-      accountList.classList.toggle('lg:col-span-2', isAdmin);
-      accountList.classList.toggle('lg:col-span-3', !isAdmin);
+      accountList.classList.toggle('lg:col-span-8', isAdmin);
+      accountList.classList.toggle('lg:col-span-12', !isAdmin);
+      // Desktop Admin pas 1 layar tanpa scroll halaman
+      body.classList.toggle('lg:h-screen', isAdmin);
+      body.classList.toggle('lg:overflow-hidden', isAdmin);
 
       document.getElementById('loginView').classList.add('hidden');
       document.getElementById('portalView').classList.remove('hidden');
@@ -1007,6 +1094,7 @@
       accounts = [];
       adminList = [];
       pengurusAccessList = [];
+      document.body.classList.remove('lg:h-screen', 'lg:overflow-hidden');
       document.getElementById('headerUserWrap').classList.add('hidden');
       document.getElementById('headerUserWrap').classList.remove('flex');
       document.getElementById('portalView').classList.add('hidden');
@@ -1020,7 +1108,7 @@
       btn.textContent = 'Mengirim...';
       try {
         await apiCall('testTelegramPush');
-        document.getElementById('tgPushStatus').textContent = 'Push terkirim ke Telegram';
+        document.getElementById('tgPushStatus').textContent = 'Push terkirim ✓';
         showToast('Notifikasi push uji coba terkirim ke Telegram!');
       } catch (err) {
         showToast(err.message);
@@ -1040,7 +1128,6 @@
         return;
       }
       btn.disabled = true;
-      btn.textContent = 'Menambahkan...';
       try {
         await apiCall('addAdmin', { nama, wa });
         document.getElementById('newAdminNama').value = '';
@@ -1051,7 +1138,6 @@
         showToast(err.message);
       } finally {
         btn.disabled = false;
-        btn.textContent = 'Tambah Admin';
       }
     });
 
@@ -1065,7 +1151,6 @@
         return;
       }
       btn.disabled = true;
-      btn.textContent = 'Menyimpan...';
       try {
         await apiCall('connectAdminTotpEmail', { email });
         connectedTotpEmail = email;
@@ -1076,17 +1161,16 @@
         showToast(err.message);
       } finally {
         btn.disabled = false;
-        btn.textContent = 'Konekkan';
       }
     });
 
     document.getElementById('rotateCodeBtn').addEventListener('click', async () => {
       const btn = document.getElementById('rotateCodeBtn');
       btn.disabled = true;
-      btn.textContent = 'Memproses...';
+      btn.textContent = '...';
       try {
         const res = await apiCall('archiveAndRotateCode');
-        showToast(`Kode lama diarsipkan! Kode aktif baru: ${res.newCode}`);
+        showToast(`Kode baru: ${res.newCode}`);
         await refreshAdminData();
       } catch (err) {
         showToast(err.message);
@@ -1096,7 +1180,68 @@
       }
     });
 
-    // Modals
+    // Logo modal handlers
+    function closeLogoModal() {
+      const modal = document.getElementById('logoModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    document.getElementById('openLogoModalBtn').addEventListener('click', () => {
+      document.getElementById('logoUrlInput').value = senderLogoUrl || '';
+      document.getElementById('logoError').classList.add('hidden');
+      applyLogoUI(senderLogoUrl);
+      const modal = document.getElementById('logoModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    });
+
+    document.getElementById('logoUrlInput').addEventListener('input', (e) => {
+      const val = e.target.value.trim();
+      const img = document.getElementById('modalLogoImg');
+      const fb = document.getElementById('modalLogoFallback');
+      if (val && /^https?:\/\//.test(val)) {
+        img.src = val;
+        img.classList.remove('hidden');
+        fb.classList.add('hidden');
+      } else {
+        img.classList.add('hidden');
+        fb.classList.remove('hidden');
+      }
+    });
+
+    document.getElementById('cancelLogoBtn').addEventListener('click', closeLogoModal);
+    document.getElementById('logoModal').addEventListener('click', (e) => {
+      if (e.target.id === 'logoModal') closeLogoModal();
+    });
+
+    document.getElementById('saveLogoBtn').addEventListener('click', async () => {
+      const url = document.getElementById('logoUrlInput').value.trim();
+      const errEl = document.getElementById('logoError');
+      const btn = document.getElementById('saveLogoBtn');
+      if (url && !/^https?:\/\//.test(url)) {
+        errEl.textContent = 'Masukkan URL gambar yang valid (diawali https://).';
+        errEl.classList.remove('hidden');
+        return;
+      }
+      btn.disabled = true;
+      btn.textContent = 'Menyimpan...';
+      try {
+        await apiCall('saveSenderLogo', { logoUrl: url });
+        applyLogoUI(url);
+        try { localStorage.setItem('sr_sender_logo_url', url); } catch (e) {}
+        showToast('Foto profil / logo berhasil disimpan!');
+        closeLogoModal();
+      } catch (err) {
+        errEl.textContent = err.message;
+        errEl.classList.remove('hidden');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Simpan Logo';
+      }
+    });
+
+    // Confirm modal
     function closeModal() {
       const modal = document.getElementById('confirmModal');
       modal.classList.add('hidden');
@@ -1130,6 +1275,7 @@
       closeModal();
     });
 
+    // Edit Password & 2FA modal
     function closeEditModal() {
       const modal = document.getElementById('editPwdModal');
       modal.classList.add('hidden');
@@ -1178,7 +1324,7 @@
           if (newSecret) acc.totpSecret = newSecret;
           acc.updatedAt = res.updatedAt || 'Baru saja';
           acc.revealed = true;
-          showToast(`Akses ${acc.platform} berhasil disimpan ke Google Sheet!`);
+          showToast(`Akses ${acc.platform} berhasil disimpan!`);
           renderAccounts();
           closeEditModal();
         } catch (err) {
