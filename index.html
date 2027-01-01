@@ -376,17 +376,21 @@
             <div id="pengurusSelectedMeta" class="text-[10px] text-neutral-400 truncate min-h-[14px]"></div>
           </div>
 
-          <!-- Row 5: Log Password & 2FA | Helpdesk | Bersihkan Data Uji -->
-          <div class="grid grid-cols-3 gap-2 shrink-0">
-            <button type="button" id="openCredLogBtn" class="bento-card rounded-2xl px-2.5 py-2 flex flex-col justify-between gap-0.5 text-left hover:border-purple-400 transition">
+          <!-- Row 5: Log Password & 2FA | Helpdesk | Data Acuan | Bersihkan Data Uji -->
+          <div class="grid grid-cols-4 gap-2 shrink-0">
+            <button type="button" id="openCredLogBtn" class="bento-card rounded-2xl px-2 py-2 flex flex-col justify-between gap-0.5 text-left hover:border-purple-400 transition">
               <div class="text-[10px] font-bold text-white truncate w-full">Log 2FA</div>
               <div id="credLogCountBadge" class="text-[10px] text-purple-300 truncate w-full">0 ubah</div>
             </button>
-            <button type="button" id="openAdminHelpdeskBtn" class="bento-card rounded-2xl px-2.5 py-2 flex flex-col justify-between gap-0.5 text-left hover:border-fuchsia-400 transition">
+            <button type="button" id="openAdminHelpdeskBtn" class="bento-card rounded-2xl px-2 py-2 flex flex-col justify-between gap-0.5 text-left hover:border-fuchsia-400 transition">
               <div class="text-[10px] font-bold text-white truncate w-full">Helpdesk</div>
               <div id="adminHelpdeskBadge" class="text-[10px] text-amber-300 truncate w-full">0 pesan</div>
             </button>
-            <button type="button" id="openClearTestBtn" class="bento-card rounded-2xl px-2.5 py-2 flex flex-col justify-between gap-0.5 text-left border-rose-800/60 hover:border-rose-500 transition">
+            <button type="button" id="openAcuanBtn" class="bento-card rounded-2xl px-2 py-2 flex flex-col justify-between gap-0.5 text-left hover:border-emerald-400 transition">
+              <div class="text-[10px] font-bold text-emerald-300 truncate w-full">Acuan</div>
+              <div id="acuanCountBadge" class="text-[10px] text-neutral-300 truncate w-full">0 data</div>
+            </button>
+            <button type="button" id="openClearTestBtn" class="bento-card rounded-2xl px-2 py-2 flex flex-col justify-between gap-0.5 text-left border-rose-800/60 hover:border-rose-500 transition">
               <div class="text-[10px] font-bold text-rose-300 truncate w-full">Bersihkan</div>
               <div class="text-[10px] text-neutral-400 truncate w-full">Data Uji</div>
             </button>
@@ -540,6 +544,54 @@
   </div>
 
 
+  <!-- Modal Kelola Data Acuan Pengurus (Khusus Admin, sinkron Telegram & Sheet) -->
+  <div id="acuanModal" class="fixed inset-0 bg-black/80 backdrop-blur-[2px] z-40 hidden items-center justify-center p-4">
+    <div class="bento-card rounded-2xl shadow-2xl max-w-2xl w-full p-5 sm:p-6 fade-in space-y-4">
+      <div class="flex items-start justify-between gap-3">
+        <div>
+          <h3 class="text-base sm:text-lg font-bold text-white">Kelola Data Acuan Pengurus</h3>
+          <p class="text-xs text-neutral-400 mt-0.5">Tersinkron langsung ke tab <strong class="text-purple-200">Acuan_Pengurus</strong> dan mengirim notifikasi ke Group Telegram Admin (sama seperti perintah <code class="text-emerald-300">/acuan</code>).</p>
+        </div>
+        <button type="button" id="closeAcuanModalBtn" class="px-2.5 py-1 rounded-lg border border-neutral-700 text-xs text-neutral-300 hover:bg-neutral-900">Tutup</button>
+      </div>
+
+      <!-- Form tambah 1 data -->
+      <div class="bg-black/70 border border-purple-900/50 rounded-xl p-3.5 space-y-2.5">
+        <div class="text-[11px] font-bold text-emerald-300">Tambah / Perbarui Satu Data</div>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+          <input type="text" id="acuanNiaInput" placeholder="NIA" class="px-3 py-2 rounded-lg border border-neutral-800 bg-black text-white placeholder-neutral-600 text-xs uppercase focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+          <input type="text" id="acuanNamaInput" placeholder="Nama Lengkap" class="px-3 py-2 rounded-lg border border-neutral-800 bg-black text-white placeholder-neutral-600 text-xs focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+          <input type="text" id="acuanJabatanInput" placeholder="Jabatan" class="px-3 py-2 rounded-lg border border-neutral-800 bg-black text-white placeholder-neutral-600 text-xs focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+        </div>
+        <div class="flex items-center justify-end">
+          <button type="button" id="addSingleAcuanBtn" class="px-3.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold transition">Tambah &amp; Kirim ke Telegram</button>
+        </div>
+      </div>
+
+      <!-- Form tambah massal -->
+      <details class="bg-black/70 border border-purple-900/50 rounded-xl p-3.5 group">
+        <summary class="text-[11px] font-bold text-purple-300 cursor-pointer select-none">Tambah Banyak Baris Sekaligus (Format: NIA | Nama | Jabatan)</summary>
+        <div class="mt-2.5 space-y-2">
+          <textarea id="acuanBulkInput" rows="3" placeholder="Satu baris satu pengurus: NIA | Nama Lengkap | Jabatan" class="w-full px-3 py-2 rounded-lg border border-neutral-800 bg-black text-white placeholder-neutral-600 text-xs font-mono focus:outline-none focus:ring-2 focus:ring-purple-500"></textarea>
+          <div class="flex items-center justify-end">
+            <button type="button" id="addBulkAcuanBtn" class="px-3.5 py-1.5 rounded-lg bg-purple-600 hover:bg-purple-500 text-white text-xs font-semibold transition">Simpan Massal &amp; Kirim ke Telegram</button>
+          </div>
+        </div>
+      </details>
+
+      <div id="acuanModalError" class="hidden text-xs text-rose-400 bg-rose-950/50 border border-rose-800/70 rounded-xl px-3 py-2"></div>
+
+      <!-- Daftar Data Acuan -->
+      <div class="space-y-2">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-semibold text-neutral-300">Daftar Acuan Tersimpan</span>
+          <span id="acuanModalTotal" class="text-[11px] text-neutral-400">0 data</span>
+        </div>
+        <div id="acuanListContainer" class="max-h-56 overflow-y-auto space-y-1.5 pr-1"></div>
+      </div>
+    </div>
+  </div>
+
   <!-- Modal Konfirmasi Bersihkan Data Uji (Khusus Admin) -->
   <div id="clearTestModal" class="fixed inset-0 bg-black/80 backdrop-blur-[2px] z-40 hidden items-center justify-center p-4">
     <div class="bento-card rounded-2xl shadow-2xl max-w-md w-full p-5 sm:p-6 fade-in space-y-4 border-rose-800/70">
@@ -603,6 +655,7 @@
     let credentialLogs = [];
     let adminHelpdeskTickets = [];
     let myHelpdeskTickets = [];
+    let acuanList = [];
     let telegramBotUrl = '';
     let adminEmailOptions = [];
     let connectedTotpEmail = '';
@@ -1153,6 +1206,7 @@
         senderEmail = res.senderEmail || '';
         credentialLogs = res.credentialLogs || [];
         adminHelpdeskTickets = res.helpdeskTickets || [];
+        acuanList = res.acuanList || [];
         telegramBotUrl = res.telegramBotUrl || '';
         if (res.senderLogoUrl !== undefined) {
           applyLogoUI(res.senderLogoUrl || 'https://ulumulfachrie.github.io/SosMedSR/logo.jpg');
@@ -1160,6 +1214,7 @@
         }
         credentialLogs = res.credentialLogs || [];
         adminHelpdeskTickets = res.helpdeskTickets || [];
+        acuanList = res.acuanList || [];
         telegramBotUrl = res.telegramBotUrl || telegramBotUrl;
         renderAdminList();
         renderTotpEmailConfig();
@@ -1727,6 +1782,9 @@
     });
 
     function renderAdminBadgesAndLogs() {
+      const acuanBadge = document.getElementById('acuanCountBadge');
+      if (acuanBadge) acuanBadge.textContent = `${acuanList.length} data`;
+      renderAcuanList();
       const logBadge = document.getElementById('credLogCountBadge');
       if (logBadge) logBadge.textContent = `${credentialLogs.length} perubahan`;
       const hdOpen = adminHelpdeskTickets.filter(t => t.status === 'menunggu').length;
@@ -1897,6 +1955,118 @@
       }
     });
 
+
+
+    function renderAcuanList() {
+      const badge = document.getElementById('acuanCountBadge');
+      if (badge) badge.textContent = acuanList.length + ' data';
+      const totalEl = document.getElementById('acuanModalTotal');
+      if (totalEl) totalEl.textContent = acuanList.length + ' data';
+      const container = document.getElementById('acuanListContainer');
+      if (!container) return;
+      if (!acuanList.length) {
+        container.innerHTML = '<div class="text-xs text-neutral-500 text-center py-5">Belum ada data acuan pengurus.</div>';
+        return;
+      }
+      container.innerHTML = acuanList.map((item) => (
+        '<div class="bg-black/85 border border-purple-900/50 rounded-xl px-3.5 py-2 flex items-center justify-between gap-3 text-xs">' +
+          '<div class="min-w-0">' +
+            '<div class="font-bold text-white truncate"><span class="text-emerald-300 font-mono">' + escapeHtml(item.nia || '-') + '</span> &bull; ' + escapeHtml(item.nama || '-') + '</div>' +
+            '<div class="text-[10px] text-neutral-400 truncate">' + escapeHtml(item.jabatan || '-') + ' &bull; ' + escapeHtml(item.disetorOleh || '-') + ' &bull; ' + escapeHtml(item.waktu || '-') + '</div>' +
+          '</div>' +
+          '<button type="button" data-del-acuan="' + escapeHtml(item.nia || '') + '" class="shrink-0 px-2.5 py-1 rounded-lg bg-rose-950/80 border border-rose-800/70 text-[10px] font-semibold text-rose-300 hover:bg-rose-900/70 transition">Hapus</button>' +
+        '</div>'
+      )).join('');
+      container.querySelectorAll('[data-del-acuan]').forEach((btn) => {
+        btn.addEventListener('click', async () => {
+          const nia = btn.getAttribute('data-del-acuan');
+          if (!nia) return;
+          btn.disabled = true;
+          btn.textContent = '...';
+          try {
+            const adminName = (currentUser && currentUser.nama) || 'Admin';
+            const res = await apiCall('deleteAcuan', { nia, adminName });
+            acuanList = res.acuanList || [];
+            renderAcuanList();
+            showToast('Data acuan ' + nia + ' dihapus & dinotifikasi ke Telegram.');
+          } catch (err) {
+            showToast(err.message);
+            btn.disabled = false;
+            btn.textContent = 'Hapus';
+          }
+        });
+      });
+    }
+
+    document.getElementById('openAcuanBtn').addEventListener('click', () => {
+      document.getElementById('acuanModalError').classList.add('hidden');
+      renderAcuanList();
+      openModalEl('acuanModal');
+    });
+    document.getElementById('closeAcuanModalBtn').addEventListener('click', () => closeModalEl('acuanModal'));
+    document.getElementById('acuanModal').addEventListener('click', (e) => {
+      if (e.target.id === 'acuanModal') closeModalEl('acuanModal');
+    });
+
+    document.getElementById('addSingleAcuanBtn').addEventListener('click', async () => {
+      const btn = document.getElementById('addSingleAcuanBtn');
+      const errEl = document.getElementById('acuanModalError');
+      const nia = document.getElementById('acuanNiaInput').value.trim().toUpperCase();
+      const nama = document.getElementById('acuanNamaInput').value.trim();
+      const jabatan = document.getElementById('acuanJabatanInput').value.trim();
+      errEl.classList.add('hidden');
+      if (!nia || !nama) {
+        errEl.textContent = 'NIA dan Nama Lengkap wajib diisi.';
+        errEl.classList.remove('hidden');
+        return;
+      }
+      btn.disabled = true;
+      btn.textContent = 'Menyimpan...';
+      try {
+        const adminName = (currentUser && currentUser.nama) || 'Admin';
+        const res = await apiCall('addAcuan', { nia, nama, jabatan, adminName });
+        acuanList = res.acuanList || [];
+        document.getElementById('acuanNiaInput').value = '';
+        document.getElementById('acuanNamaInput').value = '';
+        document.getElementById('acuanJabatanInput').value = '';
+        renderAcuanList();
+        showToast('Data acuan disimpan (+' + (res.added || 0) + ', ubah ' + (res.updated || 0) + ') & terkirim ke Telegram.');
+      } catch (err) {
+        errEl.textContent = err.message;
+        errEl.classList.remove('hidden');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Tambah & Kirim ke Telegram';
+      }
+    });
+
+    document.getElementById('addBulkAcuanBtn').addEventListener('click', async () => {
+      const btn = document.getElementById('addBulkAcuanBtn');
+      const errEl = document.getElementById('acuanModalError');
+      const bulkText = document.getElementById('acuanBulkInput').value.trim();
+      errEl.classList.add('hidden');
+      if (!bulkText) {
+        errEl.textContent = 'Isi minimal satu baris dengan format: NIA | Nama | Jabatan';
+        errEl.classList.remove('hidden');
+        return;
+      }
+      btn.disabled = true;
+      btn.textContent = 'Menyimpan...';
+      try {
+        const adminName = (currentUser && currentUser.nama) || 'Admin';
+        const res = await apiCall('addAcuan', { bulkText, adminName });
+        acuanList = res.acuanList || [];
+        document.getElementById('acuanBulkInput').value = '';
+        renderAcuanList();
+        showToast('Data acuan massal disimpan (+' + (res.added || 0) + ', ubah ' + (res.updated || 0) + ') & terkirim ke Telegram.');
+      } catch (err) {
+        errEl.textContent = err.message;
+        errEl.classList.remove('hidden');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Simpan Massal & Kirim ke Telegram';
+      }
+    });
 
     document.getElementById('openClearTestBtn').addEventListener('click', () => {
       document.getElementById('clearConfirmInput').value = '';
