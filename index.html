@@ -1885,24 +1885,29 @@
           hdList.innerHTML = `<div class="text-xs text-neutral-500 text-center py-6">Belum ada pesan helpdesk dari pengurus.</div>`;
         } else {
           hdList.innerHTML = adminHelpdeskTickets.map(t => {
-            const answered = t.status === 'dijawab';
+            const closed = isTicketClosed(t);
+            const hasReply = !!String(t.balasan || '').trim();
             return `
-              <div class="bg-black/85 border ${answered ? 'border-emerald-900/50' : 'border-amber-800/60'} rounded-xl p-3 text-xs space-y-2">
+              <div class="bg-black/85 border ${closed ? 'border-neutral-800' : (hasReply ? 'border-emerald-900/60' : 'border-amber-800/60')} rounded-xl p-3 text-xs space-y-2">
                 <div class="flex items-center justify-between gap-2">
-                  <span class="font-bold text-white">${escapeHtml(t.id)} &bull; ${escapeHtml(t.nama || 'Pengurus')}</span>
-                  <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full ${answered ? 'bg-emerald-950/80 text-emerald-300' : 'bg-amber-950/80 text-amber-300'}">${answered ? 'Dijawab' : 'Menunggu'}</span>
+                  <span class="font-bold text-white"><span class="font-mono text-purple-300">${escapeHtml(t.id)}</span> &bull; ${escapeHtml(t.nama || 'Pengurus')}</span>
+                  <div class="flex items-center gap-1.5 shrink-0">
+                    <span class="text-[10px] font-bold px-2 py-0.5 rounded-full ${closed ? 'bg-neutral-900 border border-neutral-700 text-neutral-400' : 'bg-emerald-950/80 border border-emerald-700/70 text-emerald-300'}">${closed ? 'Close' : 'Open'}</span>
+                    <button type="button" data-toggle-status="${escapeHtml(t.id)}" data-next-status="${closed ? 'open' : 'close'}" class="text-[10px] font-semibold px-2 py-0.5 rounded-lg border transition ${closed ? 'border-emerald-700/70 bg-emerald-950/50 text-emerald-300 hover:bg-emerald-900/60' : 'border-rose-800/70 bg-rose-950/60 text-rose-300 hover:bg-rose-900/60'}">${closed ? 'Buka Lagi' : 'Close Tiket'}</button>
+                  </div>
                 </div>
                 <div class="text-[10px] text-neutral-400">${escapeHtml(t.waktuID || t.timestamp || '')}</div>
-                <div class="text-neutral-200 bg-neutral-950 rounded-lg px-2.5 py-2 border border-neutral-800">${escapeHtml(t.pesan || '')}</div>
-                ${answered ? `
-                  <div class="text-emerald-300 bg-emerald-950/30 rounded-lg px-2.5 py-2 border border-emerald-900/50">
-                    <span class="text-[10px] font-semibold text-emerald-400 block">Balasan (${escapeHtml(t.dibalasOleh || 'Admin')}):</span>
+                <div class="text-neutral-200 bg-neutral-950 rounded-lg px-2.5 py-2 border border-neutral-800 whitespace-pre-line">${escapeHtml(t.pesan || '')}</div>
+                ${hasReply ? `
+                  <div class="text-emerald-300 bg-emerald-950/30 rounded-lg px-2.5 py-2 border border-emerald-900/50 whitespace-pre-line">
+                    <span class="text-[10px] font-semibold text-emerald-400 block mb-0.5">Balasan Admin (${escapeHtml(t.dibalasOleh || 'Admin')}):</span>
                     ${escapeHtml(t.balasan || '')}
-                  </div>` : `
+                  </div>` : ''}
+                ${!closed ? `
                   <div class="flex gap-1.5">
                     <input type="text" data-reply-input="${escapeHtml(t.id)}" placeholder="Tulis balasan untuk pengurus..." class="flex-1 min-w-0 px-2.5 py-1.5 rounded-lg border border-neutral-800 bg-black text-white text-[11px] focus:outline-none focus:ring-1 focus:ring-purple-500" />
                     <button type="button" data-reply-btn="${escapeHtml(t.id)}" class="px-3 py-1.5 rounded-lg bg-purple-600 text-white text-[11px] font-semibold hover:bg-purple-500 transition shrink-0">Kirim</button>
-                  </div>`}
+                  </div>` : `<div class="text-[10px] text-neutral-500 italic">Tiket sudah ditutup (Close). Klik Buka Lagi jika perlu dilanjutkan.</div>`}
               </div>
             `;
           }).join('');
@@ -1923,6 +1928,24 @@
                 showToast(err.message);
                 btn.disabled = false;
                 btn.textContent = 'Kirim';
+              }
+            });
+          });
+
+          hdList.querySelectorAll('button[data-toggle-status]').forEach(btn => {
+            btn.addEventListener('click', async () => {
+              const id = btn.dataset.toggleStatus;
+              const nextStatus = btn.dataset.nextStatus;
+              btn.disabled = true;
+              btn.textContent = '...';
+              try {
+                await apiCall('toggleHelpdeskStatus', { id, status: nextStatus });
+                showToast(nextStatus === 'close' ? 'Tiket ' + id + ' ditutup (Close).' : 'Tiket ' + id + ' dibuka kembali (Open).');
+                await refreshAdminData();
+              } catch (err) {
+                showToast(err.message);
+                btn.disabled = false;
+                btn.textContent = nextStatus === 'close' ? 'Close Tiket' : 'Buka Lagi';
               }
             });
           });
