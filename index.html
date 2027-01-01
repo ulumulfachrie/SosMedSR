@@ -1994,7 +1994,12 @@
         '<div class="bg-black/85 border border-purple-900/50 rounded-xl p-3.5 text-xs space-y-2.5">' +
           '<div class="flex items-center justify-between gap-2">' +
             '<span class="font-bold font-mono text-purple-300">' + escapeHtml(t.id) + '</span>' +
-            statusBadge +
+            '<div class="flex items-center gap-1.5 shrink-0">' +
+              statusBadge +
+              (!closed
+                ? '<button type="button" id="closeMyTicketBtn" class="text-[10px] font-semibold px-2 py-0.5 rounded-lg border border-rose-800/70 bg-rose-950/60 text-rose-300 hover:bg-rose-900/60 transition">Close Tiket</button>'
+                : '') +
+            '</div>' +
           '</div>' +
           '<div class="text-neutral-200 whitespace-pre-line">' + escapeHtml(t.pesan || '') + '</div>' +
           '<div class="text-[10px] text-neutral-500">' + escapeHtml(t.waktuID || t.timestamp || '') + '</div>' +
@@ -2014,6 +2019,23 @@
               '</div>'
             : '<div class="text-[10px] text-neutral-500 pt-1 border-t border-neutral-800/80">Tiket ini sudah ditutup (Close). Buat pesan baru di atas jika ada kendala lain.</div>') +
         '</div>';
+
+      const closeMyBtn = document.getElementById('closeMyTicketBtn');
+      if (closeMyBtn) {
+        closeMyBtn.addEventListener('click', async () => {
+          closeMyBtn.disabled = true;
+          closeMyBtn.textContent = '...';
+          try {
+            await apiCall('toggleHelpdeskStatus', { id: t.id, status: 'close' });
+            showToast('Tiket ' + t.id + ' ditutup (Close).');
+            await loadMyHelpdesk();
+          } catch (err) {
+            showToast(err.message);
+            closeMyBtn.disabled = false;
+            closeMyBtn.textContent = 'Close Tiket';
+          }
+        });
+      }
 
       const toggleBtn = document.getElementById('toggleReplyMyTicketBtn');
       const replyForm = document.getElementById('myTicketReplyForm');
