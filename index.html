@@ -117,9 +117,9 @@
 
   <!-- Header -->
   <header class="bg-black/85 backdrop-blur-md border-b border-purple-900/45 sticky top-0 z-20 shrink-0">
-    <div class="max-w-[1440px] mx-auto px-4 sm:px-6 py-3 sm:py-3.5 relative flex flex-col sm:flex-row items-center justify-center text-center gap-2">
+    <div class="max-w-[1720px] mx-auto px-4 sm:px-6 py-3 sm:py-3.5 relative flex flex-col sm:flex-row items-center justify-center text-center gap-2">
       <div class="flex items-center justify-center gap-3">
-        <div id="headerLogoWrap" class="w-9 h-9 rounded-full border border-purple-700/60 bg-purple-950/60 flex items-center justify-center overflow-hidden shrink-0 shadow-[0_0_16px_-4px_rgba(168,85,247,0.6)]">
+        <div id="headerLogoWrap" class="w-11 h-11 rounded-full border border-purple-700/60 bg-purple-950/60 flex items-center justify-center overflow-hidden shrink-0 shadow-[0_0_16px_-4px_rgba(168,85,247,0.6)]">
           <img id="headerLogoImg" src="" alt="Logo" referrerpolicy="no-referrer" class="hidden w-full h-full object-cover" />
           <span id="headerLogoFallback" class="text-xs font-bold bg-gradient-to-br from-purple-200 to-purple-500 bg-clip-text text-transparent">SR</span>
         </div>
@@ -145,7 +145,7 @@
     </div>
   </header>
 
-  <main id="mainContainer" class="flex-1 w-full max-w-[1440px] mx-auto px-4 sm:px-6 py-4 sm:py-5 flex flex-col">
+  <main id="mainContainer" class="flex-1 w-full max-w-[1720px] mx-auto px-4 sm:px-6 py-4 sm:py-5 flex flex-col">
 
     <!-- VIEW 1: Gate Login -->
     <section id="loginView" class="w-full max-w-md mx-auto my-auto py-4 fade-in">
@@ -253,36 +253,36 @@
     <section id="portalView" class="hidden fade-in flex-1 flex flex-col gap-3 min-h-0">
 
       <!-- Top Summary Bar -->
-      <div class="bento-card rounded-2xl px-4 py-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5 shrink-0">
+      <div class="bento-card rounded-2xl px-5 py-3.5 sm:py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 shrink-0">
         <div class="min-w-0">
-          <h1 class="text-sm sm:text-base font-bold text-white truncate">Daftar Akun SosMed Seni Religius</h1>
-          <p class="text-[11px] text-neutral-400 truncate">
+          <h1 class="text-base sm:text-xl font-bold text-white truncate">Daftar Akun SosMed Seni Religius</h1>
+          <p class="text-xs sm:text-sm text-neutral-400 truncate">
             Klik <strong>Lihat Password</strong> untuk akses akun &amp; <strong>Konfirmasi Sudah Masuk</strong> setelah login.
           </p>
         </div>
-        <div class="bg-black/80 border border-purple-900/50 rounded-xl px-3 py-2 flex items-center gap-3 shrink-0">
-          <span class="text-[11px] text-neutral-400 font-medium">Progres</span>
-          <div class="w-28 h-1.5 bg-neutral-800 rounded-full overflow-hidden">
+        <div class="bg-black/80 border border-purple-900/50 rounded-xl px-4 py-2.5 flex items-center gap-3.5 shrink-0">
+          <span class="text-xs text-neutral-400 font-medium">Progres</span>
+          <div class="w-32 h-2 bg-neutral-800 rounded-full overflow-hidden">
             <div id="portalProgressBar" class="h-full bg-gradient-to-r from-purple-500 to-emerald-400 rounded-full transition-all duration-300" style="width: 0%"></div>
           </div>
-          <span id="progressCount" class="text-[11px] font-bold text-purple-300 tabular-nums">0 / 6</span>
-          <button type="button" id="openHelpdeskBtn" class="hidden px-2.5 py-1 rounded-lg bg-gradient-to-r from-purple-600 to-fuchsia-600 text-white text-[10px] font-semibold hover:from-purple-500 hover:to-fuchsia-500 transition shrink-0">
+          <span id="progressCount" class="text-xs font-bold text-purple-300 tabular-nums">0 / 6</span>
+          <button type="button" id="openHelpdeskBtn" class="hidden px-3.5 py-1.5 rounded-lg bg-gradient-to-r from-purple-600 to-fuchsia-600 text-white text-xs font-semibold hover:from-purple-500 hover:to-fuchsia-500 transition shrink-0">
             Helpdesk
           </button>
         </div>
       </div>
 
       <!-- Catatan khusus Pengurus -->
-      <p id="pengurusYoutubeNote" class="hidden text-[11px] text-purple-200/90 italic px-1 shrink-0">
+      <p id="pengurusYoutubeNote" class="hidden text-xs sm:text-sm text-purple-200/90 italic px-1 shrink-0">
         YOUTUBE itu sudah mencakup semua ekosistem dari Google
       </p>
 
       <!-- Bento Grid: Left Accounts (6 cards) + Right Admin Controls -->
-      <div id="portalGrid" class="flex-1 grid grid-cols-1 lg:grid-cols-12 gap-3 min-h-0">
-        <div id="accountList" class="lg:col-span-12 grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-3 content-start"></div>
+      <div id="portalGrid" class="flex-1 grid grid-cols-1 lg:grid-cols-12 gap-4 min-h-0">
+        <div id="accountList" class="lg:col-span-12 grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4 content-start"></div>
 
         <!-- Admin Right Column (Kompak & pas 1 layar desktop) -->
-        <aside id="adminSidebar" class="hidden lg:col-span-4 flex flex-col gap-2.5 min-h-0">
+        <aside id="adminSidebar" class="hidden lg:col-span-4 flex flex-col gap-3 min-h-0">
 
           <!-- Row 1: Push Telegram + Logo/Foto Profil -->
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2 gap-2.5 shrink-0">
@@ -396,7 +396,7 @@
         </aside>
       </div>
 
-      <footer id="portalFooter" class="text-center text-[10px] sm:text-[11px] text-neutral-500 pt-1 pb-1 shrink-0">
+      <footer id="portalFooter" class="text-center text-xs text-neutral-400 pt-1 pb-1 shrink-0">
         Website ini dibangun oleh Admin Utama Sosial Media Seni Religius untuk Memudahkan Regenarasi Pengeloaan Setiap Periode Kepengurusan
       </footer>
     </section>
@@ -981,60 +981,60 @@
       const isAdmin = currentUser && currentUser.role === 'admin';
 
       list.innerHTML = accounts.map(acc => {
-        let statusDot = `<span class="text-[10px] font-medium px-2 py-0.5 rounded-full bg-neutral-900 text-neutral-400 border border-neutral-800 shrink-0">Belum</span>`;
+        let statusDot = `<span class="text-xs font-medium px-2.5 py-1 rounded-full bg-neutral-900 text-neutral-400 border border-neutral-800 shrink-0">Belum</span>`;
         if (acc.status === 'dilihat') {
-          statusDot = `<span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-amber-950/70 border border-amber-800/60 text-amber-300 shrink-0">Dilihat</span>`;
+          statusDot = `<span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-amber-950/70 border border-amber-800/60 text-amber-300 shrink-0">Dilihat</span>`;
         } else if (acc.status === 'masuk') {
-          statusDot = `<span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-emerald-950/70 border border-emerald-800/60 text-emerald-400 shrink-0">✓ Masuk</span>`;
+          statusDot = `<span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-emerald-950/70 border border-emerald-800/60 text-emerald-400 shrink-0">✓ Masuk</span>`;
         }
 
         const pwdDisplay = acc.revealed
-          ? `<code class="text-xs font-bold text-white tracking-wide truncate">${escapeHtml(acc.password)}</code>`
-          : `<span class="text-xs text-neutral-500 tracking-widest select-none">••••••••••</span>`;
+          ? `<code class="text-sm sm:text-base font-bold text-white tracking-wide truncate">${escapeHtml(acc.password)}</code>`
+          : `<span class="text-sm sm:text-base text-neutral-500 tracking-widest select-none">••••••••••</span>`;
 
         return `
-          <div class="bento-card rounded-2xl p-3.5 flex flex-col justify-between gap-2.5">
-            <div class="flex items-center justify-between gap-2">
-              <div class="flex items-center gap-2.5 min-w-0">
-                <span class="social-logo-wrap w-9 h-9 rounded-xl ${acc.badgeClass} flex items-center justify-center shrink-0">${SOCIAL_LOGOS[acc.id] || acc.badge}</span>
+          <div class="bento-card rounded-2xl p-4 sm:p-5 flex flex-col justify-between gap-3.5">
+            <div class="flex items-center justify-between gap-3">
+              <div class="flex items-center gap-3 min-w-0">
+                <span class="social-logo-wrap w-11 h-11 rounded-xl ${acc.badgeClass} flex items-center justify-center shrink-0">${SOCIAL_LOGOS[acc.id] || acc.badge}</span>
                 <div class="min-w-0">
-                  <div class="font-bold text-sm text-white leading-tight truncate">${escapeHtml(acc.platform)}</div>
-                  <div class="text-[10px] text-neutral-400 truncate">${escapeHtml(acc.username)}</div>
+                  <div class="font-bold text-base sm:text-lg text-white leading-tight truncate">${escapeHtml(acc.platform)}</div>
+                  <div class="text-xs sm:text-sm text-neutral-400 truncate">${escapeHtml(acc.username)}</div>
                 </div>
               </div>
               ${statusDot}
             </div>
 
-            <div class="bg-black/90 border border-neutral-800 rounded-xl px-2.5 py-2 space-y-1.5">
+            <div class="bg-black/90 border border-neutral-800 rounded-xl px-3.5 py-3 space-y-2.5">
               <div class="flex items-center justify-between gap-2 min-w-0">
-                <span class="text-[9px] font-semibold text-neutral-500 uppercase shrink-0">PWD</span>
+                <span class="text-[11px] font-semibold text-neutral-500 uppercase shrink-0">PWD</span>
                 <div class="min-w-0 truncate">${pwdDisplay}</div>
               </div>
-              <div class="flex items-center gap-1">
-                <button type="button" data-action="reveal" data-id="${acc.id}" class="flex-1 py-1 rounded-lg bg-neutral-900 border border-neutral-700 text-[10px] font-semibold text-neutral-200 hover:bg-neutral-800 transition">
+              <div class="flex items-center gap-2">
+                <button type="button" data-action="reveal" data-id="${acc.id}" class="flex-1 py-2 rounded-lg bg-neutral-900 border border-neutral-700 text-xs sm:text-sm font-semibold text-neutral-200 hover:bg-neutral-800 transition">
                   ${acc.revealed ? 'Tutup' : 'Lihat'}
                 </button>
-                <button type="button" data-action="copy" data-id="${acc.id}" class="flex-1 py-1 rounded-lg bg-purple-950/60 border border-purple-800/70 text-[10px] font-semibold text-purple-300 hover:bg-purple-900/60 transition">
+                <button type="button" data-action="copy" data-id="${acc.id}" class="flex-1 py-2 rounded-lg bg-purple-950/60 border border-purple-800/70 text-xs sm:text-sm font-semibold text-purple-300 hover:bg-purple-900/60 transition">
                   Salin
                 </button>
                 ${isAdmin ? `
-                <button type="button" data-action="edit" data-id="${acc.id}" class="flex-1 py-1 rounded-lg bg-neutral-900 border border-purple-700/70 text-[10px] font-semibold text-purple-400 hover:bg-purple-950/60 transition">
+                <button type="button" data-action="edit" data-id="${acc.id}" class="flex-1 py-2 rounded-lg bg-neutral-900 border border-purple-700/70 text-xs sm:text-sm font-semibold text-purple-400 hover:bg-purple-950/60 transition">
                   Ubah
                 </button>` : ''}
               </div>
             </div>
 
-            <div class="bg-black/90 border border-purple-900/45 rounded-xl px-2.5 py-2 space-y-1.5">
+            <div class="bg-black/90 border border-purple-900/45 rounded-xl px-3.5 py-3 space-y-2">
               <div class="flex items-center justify-between gap-2">
-                <code id="otp-code-${acc.id}" class="text-sm font-bold text-white tracking-widest tabular-nums">${formatOtpDisplay(totpCache[acc.id])}</code>
-                <div class="flex items-center gap-1.5">
-                  <span id="otp-timer-${acc.id}" class="text-[10px] font-semibold tabular-nums text-purple-300">30d</span>
-                  <button type="button" data-action="copy-otp" data-id="${acc.id}" class="px-2 py-0.5 rounded-md bg-purple-950/70 border border-purple-700/70 text-[10px] font-semibold text-purple-200 hover:bg-purple-900/60 transition">
+                <code id="otp-code-${acc.id}" class="text-xl sm:text-2xl font-extrabold text-white tracking-[0.16em] tabular-nums">${formatOtpDisplay(totpCache[acc.id])}</code>
+                <div class="flex items-center gap-2">
+                  <span id="otp-timer-${acc.id}" class="text-xs font-semibold tabular-nums text-purple-300">30d</span>
+                  <button type="button" data-action="copy-otp" data-id="${acc.id}" class="px-3 py-1 rounded-md bg-purple-950/70 border border-purple-700/70 text-xs font-semibold text-purple-200 hover:bg-purple-900/60 transition">
                     2FA
                   </button>
                 </div>
               </div>
-              <div class="w-full h-1 bg-neutral-900 rounded-full overflow-hidden">
+              <div class="w-full h-1.5 bg-neutral-900 rounded-full overflow-hidden">
                 <div id="otp-bar-${acc.id}" class="h-full bg-gradient-to-r from-purple-500 to-fuchsia-500 rounded-full transition-all duration-300" style="width: 100%"></div>
               </div>
             </div>
@@ -1043,7 +1043,7 @@
               type="button"
               data-action="confirm"
               data-id="${acc.id}"
-              class="w-full py-1.5 rounded-xl text-[11px] font-semibold transition ${
+              class="w-full py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition ${
                 acc.status === 'masuk'
                   ? 'bg-emerald-950/60 text-emerald-400 border border-emerald-800/70 hover:bg-emerald-900/60'
                   : 'bg-emerald-600/90 text-white hover:bg-emerald-500'
