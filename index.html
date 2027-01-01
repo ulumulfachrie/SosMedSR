@@ -1104,7 +1104,7 @@
                     <div class="font-bold text-base sm:text-lg text-white leading-tight truncate">${escapeHtml(acc.platform)}</div>
                     <div class="text-xs sm:text-sm text-neutral-400 truncate">${escapeHtml(acc.username)}</div>
                   </div>
-                  ${!isAdmin && String(acc.id || '').toLowerCase() === 'yt' ? `<span class="text-[11px] sm:text-xs text-purple-200/95 italic leading-snug border-l border-purple-700/70 pl-2.5">YOUTUBE = sudah mencakup semua ekosistem dari Google</span>` : ''}
+                  ${!isAdmin && (String(acc.id || '').toLowerCase() === 'youtube' || String(acc.id || '').toLowerCase() === 'yt' || String(acc.platform || '').toUpperCase().includes('YOUTUBE')) ? `<span class="text-[11px] sm:text-xs text-purple-200/95 italic leading-snug border-l border-purple-700/70 pl-2.5">YOUTUBE = sudah mencakup semua ekosistem dari Google</span>` : ''}
                 </div>
               </div>
               ${statusDot}
