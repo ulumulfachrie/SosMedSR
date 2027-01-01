@@ -145,7 +145,7 @@
     </div>
   </header>
 
-  <main id="mainContainer" class="flex-1 w-full max-w-[1720px] mx-auto px-4 sm:px-6 py-4 sm:py-5 flex flex-col">
+  <main id="mainContainer" class="flex-1 w-full max-w-[1720px] mx-auto px-4 sm:px-6 py-3 flex flex-col min-h-0">
 
     <!-- VIEW 1: Gate Login -->
     <section id="loginView" class="w-full max-w-md mx-auto my-auto py-4 fade-in">
@@ -279,7 +279,7 @@
 
       <!-- Bento Grid: Left Accounts (6 cards) + Right Admin Controls -->
       <div id="portalGrid" class="flex-1 grid grid-cols-1 lg:grid-cols-12 gap-4 min-h-0">
-        <div id="accountList" class="lg:col-span-12 grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4 content-start"></div>
+        <div id="accountList" class="lg:col-span-12 grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-3.5 lg:gap-4 content-stretch auto-rows-fr min-h-0"></div>
 
         <!-- Admin Right Column (Kompak & pas 1 layar desktop) -->
         <aside id="adminSidebar" class="hidden lg:col-span-4 flex flex-col gap-3 min-h-0">
@@ -396,7 +396,7 @@
         </aside>
       </div>
 
-      <footer id="portalFooter" class="text-center text-xs text-neutral-400 pt-1 pb-1 shrink-0">
+      <footer id="portalFooter" class="text-center text-xs sm:text-sm text-white italic font-bold pt-1 pb-0.5 shrink-0">
         Website ini dibangun oleh Admin Utama Sosial Media Seni Religius untuk Memudahkan Regenarasi Pengeloaan Setiap Periode Kepengurusan
       </footer>
     </section>
@@ -993,7 +993,7 @@
           : `<span class="text-sm sm:text-base text-neutral-500 tracking-widest select-none">••••••••••</span>`;
 
         return `
-          <div class="bento-card rounded-2xl p-4 sm:p-5 flex flex-col justify-between gap-3.5">
+          <div class="bento-card rounded-2xl p-3.5 sm:p-4 flex flex-col justify-between gap-2.5 min-h-0">
             <div class="flex items-center justify-between gap-3">
               <div class="flex items-center gap-3 min-w-0">
                 <span class="social-logo-wrap w-11 h-11 rounded-xl ${acc.badgeClass} flex items-center justify-center shrink-0">${SOCIAL_LOGOS[acc.id] || acc.badge}</span>
@@ -1390,9 +1390,8 @@
       accountList.classList.toggle('lg:col-span-12', !isAdmin);
       document.getElementById('openHelpdeskBtn').classList.toggle('hidden', isAdmin);
       document.getElementById('pengurusYoutubeNote').classList.toggle('hidden', isAdmin);
-      // Desktop Admin pas 1 layar tanpa scroll halaman
-      body.classList.toggle('lg:h-screen', isAdmin);
-      body.classList.toggle('lg:overflow-hidden', isAdmin);
+      // Desktop Pengurus & Admin pas 1 layar tanpa scroll halaman
+      body.classList.add('lg:h-screen', 'lg:overflow-hidden');
 
       document.getElementById('loginView').classList.add('hidden');
       document.getElementById('portalView').classList.remove('hidden');
