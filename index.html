@@ -514,7 +514,7 @@
       }
       const data = await res.json();
       if (!data.ok) {
-        throw new Error(data.message || 'Permintaan ditolak oleh server.');
+        throw new Error(data.error || data.message || 'Permintaan ditolak oleh server.');
       }
       return data;
     }
@@ -844,8 +844,10 @@
 
     function normalizeAccounts(rawList) {
       const map = {};
+      const alias = { yt: 'youtube', fb: 'facebook', ig: 'instagram', th: 'threads', tt: 'tiktok', x: 'x' };
       (rawList || []).forEach(item => {
-        const key = String(item.id || '').toLowerCase();
+        const rawKey = String(item.id || '').toLowerCase();
+        const key = alias[rawKey] || rawKey;
         map[key] = item;
       });
       return PLATFORM_ORDER.filter(id => map[id]).map(id => {
@@ -1524,6 +1526,11 @@
       const acc = accounts.find(a => a.id === pendingEditId);
       const newPwd = document.getElementById('newPwdInput').value.trim();
       const newSecret = document.getElementById('newTotpInput').value.trim().toUpperCase().replace(/\s+/g, '');
+      if (newSecret && /^\d{6}$/.test(newSecret)) {
+        errEl.textContent = 'Itu kode 6 digit yang berganti-ganti, bukan Secret Key. Masukkan Secret Key Base32 (huruf A–Z dan angka 2–7, minimal 16 karakter).';
+        errEl.classList.remove('hidden');
+        return;
+      }
       const errEl = document.getElementById('editPwdError');
       const btn = document.getElementById('saveEditPwdBtn');
 
