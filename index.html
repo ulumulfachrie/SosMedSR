@@ -376,21 +376,19 @@
             <div id="pengurusSelectedMeta" class="text-[10px] text-neutral-400 truncate min-h-[14px]"></div>
           </div>
 
-          <!-- Row 5: Log Ganti Password & 2FA + Helpdesk Admin -->
-          <div class="grid grid-cols-2 gap-2.5 shrink-0">
-            <button type="button" id="openCredLogBtn" class="bento-card rounded-2xl px-3 py-2.5 flex items-center justify-between gap-2 text-left hover:border-purple-400 transition">
-              <div class="min-w-0">
-                <div class="text-[11px] font-bold text-white truncate">Log Password &amp; 2FA</div>
-                <div id="credLogCountBadge" class="text-[10px] text-purple-300 truncate">0 perubahan</div>
-              </div>
-              <span class="text-purple-300 text-xs shrink-0">&rarr;</span>
+          <!-- Row 5: Log Password & 2FA | Helpdesk | Bersihkan Data Uji -->
+          <div class="grid grid-cols-3 gap-2 shrink-0">
+            <button type="button" id="openCredLogBtn" class="bento-card rounded-2xl px-2.5 py-2 flex flex-col justify-between gap-0.5 text-left hover:border-purple-400 transition">
+              <div class="text-[10px] font-bold text-white truncate w-full">Log 2FA</div>
+              <div id="credLogCountBadge" class="text-[10px] text-purple-300 truncate w-full">0 ubah</div>
             </button>
-            <button type="button" id="openAdminHelpdeskBtn" class="bento-card rounded-2xl px-3 py-2.5 flex items-center justify-between gap-2 text-left hover:border-fuchsia-400 transition">
-              <div class="min-w-0">
-                <div class="text-[11px] font-bold text-white truncate">Helpdesk</div>
-                <div id="adminHelpdeskBadge" class="text-[10px] text-amber-300 truncate">0 pesan</div>
-              </div>
-              <span class="text-fuchsia-300 text-xs shrink-0">&rarr;</span>
+            <button type="button" id="openAdminHelpdeskBtn" class="bento-card rounded-2xl px-2.5 py-2 flex flex-col justify-between gap-0.5 text-left hover:border-fuchsia-400 transition">
+              <div class="text-[10px] font-bold text-white truncate w-full">Helpdesk</div>
+              <div id="adminHelpdeskBadge" class="text-[10px] text-amber-300 truncate w-full">0 pesan</div>
+            </button>
+            <button type="button" id="openClearTestBtn" class="bento-card rounded-2xl px-2.5 py-2 flex flex-col justify-between gap-0.5 text-left border-rose-800/60 hover:border-rose-500 transition">
+              <div class="text-[10px] font-bold text-rose-300 truncate w-full">Bersihkan</div>
+              <div class="text-[10px] text-neutral-400 truncate w-full">Data Uji</div>
             </button>
           </div>
         </aside>
@@ -538,6 +536,36 @@
         <button type="button" id="closeAdminHelpdeskBtn" class="px-3 py-1.5 rounded-lg border border-neutral-700 text-xs font-semibold text-neutral-300 hover:bg-neutral-900">Tutup</button>
       </div>
       <div id="adminHelpdeskList" class="flex-1 overflow-y-auto space-y-2.5 pr-1 min-h-[140px]"></div>
+    </div>
+  </div>
+
+
+  <!-- Modal Konfirmasi Bersihkan Data Uji (Khusus Admin) -->
+  <div id="clearTestModal" class="fixed inset-0 bg-black/80 backdrop-blur-[2px] z-40 hidden items-center justify-center p-4">
+    <div class="bento-card rounded-2xl shadow-2xl max-w-md w-full p-5 sm:p-6 fade-in space-y-4 border-rose-800/70">
+      <div>
+        <h3 class="text-base sm:text-lg font-bold text-rose-300">Bersihkan Data Hasil Testing</h3>
+        <p class="text-xs text-neutral-300 mt-1">
+          Aksi ini akan mengosongkan seluruh baris data (header tetap aman) di tab:
+          <strong>Pengurus_Aktif</strong>, <strong>Arsip_Pengurus</strong>, <strong>Log_Aktivitas</strong>, dan <strong>Helpdesk_Tiket</strong>.
+        </p>
+        <p class="text-xs text-emerald-300 mt-2">
+          Tab <strong>Akun_Sosmed</strong> (Password &amp; 2FA) dan <strong>Daftar_Admin</strong> <strong>TIDAK akan disentuh</strong>.
+        </p>
+      </div>
+      <label class="flex items-center gap-2 text-xs text-neutral-300 cursor-pointer">
+        <input type="checkbox" id="clearIncludeAcuan" class="rounded border-neutral-700 bg-black text-rose-500 focus:ring-rose-500" />
+        <span>Ikut kosongkan tab <strong>Acuan_Pengurus</strong></span>
+      </label>
+      <div>
+        <label for="clearConfirmInput" class="block text-xs text-neutral-400 mb-1">Ketik <strong class="text-white">HAPUS</strong> untuk konfirmasi:</label>
+        <input type="text" id="clearConfirmInput" placeholder="HAPUS" class="w-full px-3 py-2 rounded-xl border border-neutral-800 bg-black text-white placeholder-neutral-600 text-xs uppercase tracking-widest focus:outline-none focus:ring-2 focus:ring-rose-500" />
+      </div>
+      <div id="clearTestError" class="hidden text-xs text-rose-400 bg-rose-950/50 border border-rose-800/70 rounded-xl px-3 py-2"></div>
+      <div class="flex items-center justify-end gap-2">
+        <button type="button" id="cancelClearTestBtn" class="px-4 py-2 rounded-xl border border-neutral-700 text-xs font-semibold text-neutral-300 hover:bg-neutral-900">Batal</button>
+        <button type="button" id="confirmClearTestBtn" disabled class="px-4 py-2 rounded-xl bg-rose-600 text-white text-xs font-semibold hover:bg-rose-500 disabled:opacity-40 disabled:cursor-not-allowed transition">Hapus Data Uji</button>
+      </div>
     </div>
   </div>
 
@@ -1866,6 +1894,42 @@
       } finally {
         btn.disabled = false;
         btn.textContent = 'Kirim';
+      }
+    });
+
+
+    document.getElementById('openClearTestBtn').addEventListener('click', () => {
+      document.getElementById('clearConfirmInput').value = '';
+      document.getElementById('clearIncludeAcuan').checked = false;
+      document.getElementById('clearTestError').classList.add('hidden');
+      document.getElementById('confirmClearTestBtn').disabled = true;
+      openModalEl('clearTestModal');
+    });
+    document.getElementById('cancelClearTestBtn').addEventListener('click', () => closeModalEl('clearTestModal'));
+    document.getElementById('clearTestModal').addEventListener('click', (e) => {
+      if (e.target.id === 'clearTestModal') closeModalEl('clearTestModal');
+    });
+    document.getElementById('clearConfirmInput').addEventListener('input', (e) => {
+      document.getElementById('confirmClearTestBtn').disabled = e.target.value.trim().toUpperCase() !== 'HAPUS';
+    });
+    document.getElementById('confirmClearTestBtn').addEventListener('click', async () => {
+      const btn = document.getElementById('confirmClearTestBtn');
+      const errEl = document.getElementById('clearTestError');
+      const includeAcuan = document.getElementById('clearIncludeAcuan').checked;
+      errEl.classList.add('hidden');
+      btn.disabled = true;
+      btn.textContent = 'Membersihkan...';
+      try {
+        const res = await apiCall('clearTestData', { includeAcuan });
+        showToast(`Data uji berhasil dibersihkan (${res.clearedTabs || 4} tab).`);
+        closeModalEl('clearTestModal');
+        await refreshAdminData();
+      } catch (err) {
+        errEl.textContent = err.message;
+        errEl.classList.remove('hidden');
+      } finally {
+        btn.textContent = 'Hapus Data Uji';
+        btn.disabled = document.getElementById('clearConfirmInput').value.trim().toUpperCase() !== 'HAPUS';
       }
     });
 
