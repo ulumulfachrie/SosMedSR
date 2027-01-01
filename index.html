@@ -254,9 +254,15 @@
 
       <!-- Top Summary Bar -->
       <div class="bento-card rounded-2xl px-5 py-3.5 sm:py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 shrink-0">
-        <div class="min-w-0">
-          <h1 class="text-base sm:text-xl font-bold text-white truncate">Daftar Akun SosMed Seni Religius</h1>
-          <p class="text-xs sm:text-sm text-neutral-400 truncate">
+        <div class="min-w-0 flex-1">
+          <div class="flex flex-wrap items-center gap-x-3 gap-y-1.5 min-w-0">
+            <h1 class="text-base sm:text-xl font-bold text-white shrink-0">Daftar Akun SosMed Seni Religius</h1>
+            <div id="bannerToast" role="status" aria-live="polite" class="hidden inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-purple-950/95 border border-purple-400/90 text-white text-xs sm:text-sm font-semibold shadow-[0_0_18px_rgba(168,85,247,0.5)] max-w-full truncate">
+              <span class="w-2 h-2 rounded-full bg-emerald-400 shrink-0"></span>
+              <span id="bannerToastText" class="truncate"></span>
+            </div>
+          </div>
+          <p class="text-xs sm:text-sm text-neutral-400 truncate mt-0.5">
             Klik <strong>Lihat Password</strong> untuk akses akun &amp; <strong>Konfirmasi Sudah Masuk</strong> setelah login.
           </p>
         </div>
@@ -271,11 +277,6 @@
           </button>
         </div>
       </div>
-
-      <!-- Catatan khusus Pengurus -->
-      <p id="pengurusYoutubeNote" class="hidden text-xs sm:text-sm text-purple-200/90 italic px-1 shrink-0">
-        YOUTUBE itu sudah mencakup semua ekosistem dari Google
-      </p>
 
       <!-- Bento Grid: Left Accounts (6 cards) + Right Admin Controls -->
       <div id="portalGrid" class="flex-1 grid grid-cols-1 lg:grid-cols-12 gap-4 min-h-0">
@@ -696,11 +697,31 @@
         .replace(/>/g, '&gt;');
     }
 
+    let toastTimer = null;
     function showToast(msg) {
+      const portalView = document.getElementById('portalView');
+      const bannerToast = document.getElementById('bannerToast');
+      const bannerToastText = document.getElementById('bannerToastText');
       const toast = document.getElementById('toast');
-      toast.textContent = msg;
-      toast.classList.remove('opacity-0');
-      setTimeout(() => toast.classList.add('opacity-0'), 2400);
+      const inPortal = portalView && !portalView.classList.contains('hidden');
+
+      if (toastTimer) clearTimeout(toastTimer);
+
+      if (inPortal && bannerToast && bannerToastText) {
+        toast.classList.add('opacity-0');
+        bannerToastText.textContent = msg;
+        bannerToast.classList.remove('hidden');
+        toastTimer = setTimeout(() => {
+          bannerToast.classList.add('hidden');
+        }, 3200);
+      } else {
+        if (bannerToast) bannerToast.classList.add('hidden');
+        toast.textContent = msg;
+        toast.classList.remove('opacity-0');
+        toastTimer = setTimeout(() => {
+          toast.classList.add('opacity-0');
+        }, 2800);
+      }
     }
 
     function copyText(text, okMsg) {
@@ -1078,9 +1099,12 @@
             <div class="flex items-center justify-between gap-3">
               <div class="flex items-center gap-3 min-w-0">
                 <span class="social-logo-wrap w-11 h-11 rounded-xl ${acc.badgeClass} flex items-center justify-center shrink-0">${SOCIAL_LOGOS[acc.id] || acc.badge}</span>
-                <div class="min-w-0">
-                  <div class="font-bold text-base sm:text-lg text-white leading-tight truncate">${escapeHtml(acc.platform)}</div>
-                  <div class="text-xs sm:text-sm text-neutral-400 truncate">${escapeHtml(acc.username)}</div>
+                <div class="flex items-center gap-2.5 min-w-0">
+                  <div class="min-w-0 shrink-0">
+                    <div class="font-bold text-base sm:text-lg text-white leading-tight truncate">${escapeHtml(acc.platform)}</div>
+                    <div class="text-xs sm:text-sm text-neutral-400 truncate">${escapeHtml(acc.username)}</div>
+                  </div>
+                  ${!isAdmin && String(acc.id || '').toLowerCase() === 'yt' ? `<span class="text-[11px] sm:text-xs text-purple-200/95 italic leading-snug border-l border-purple-700/70 pl-2.5">YOUTUBE = sudah mencakup semua ekosistem dari Google</span>` : ''}
                 </div>
               </div>
               ${statusDot}
@@ -1472,7 +1496,6 @@
       accountList.classList.toggle('lg:col-span-8', isAdmin);
       accountList.classList.toggle('lg:col-span-12', !isAdmin);
       document.getElementById('openHelpdeskBtn').classList.toggle('hidden', isAdmin);
-      document.getElementById('pengurusYoutubeNote').classList.toggle('hidden', isAdmin);
       // Desktop Pengurus & Admin pas 1 layar tanpa scroll halaman
       body.classList.add('lg:h-screen', 'lg:overflow-hidden');
 
