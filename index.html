@@ -163,7 +163,17 @@
 
         <!-- Form Pengurus (Email saja untuk verifikasi, NIA tidak dibatasi 13 karakter) -->
         <form id="loginForm" class="p-5 sm:p-6 space-y-3.5" novalidate>
-          <div>
+          <!-- Sub-toggle Pengurus: Daftar Baru | Login -->
+          <div class="grid grid-cols-2 gap-1.5 bg-black/80 border border-purple-900/60 p-1 rounded-xl">
+            <button type="button" id="pengurusSubDaftarBtn" class="py-1.5 rounded-lg text-xs font-semibold bg-purple-600 text-white shadow transition">
+              Daftar Baru
+            </button>
+            <button type="button" id="pengurusSubLoginBtn" class="py-1.5 rounded-lg text-xs font-semibold text-neutral-400 hover:text-white transition">
+              Login
+            </button>
+          </div>
+
+          <div id="pengurusRegisterFieldsNama">
             <label for="namaPengurus" class="block text-xs sm:text-sm font-medium text-neutral-300 mb-1">Nama Lengkap <span class="text-rose-500">*</span></label>
             <input type="text" id="namaPengurus" placeholder="Nama Lengkap Kamu" class="w-full px-3.5 py-2.5 rounded-xl border border-neutral-800 bg-black/90 text-white placeholder-neutral-600 text-sm focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-purple-500 transition" required />
           </div>
@@ -173,7 +183,7 @@
             <input type="text" id="niaPengurus" placeholder="NIA.SR.07.XVI.077" class="w-full px-3.5 py-2.5 rounded-xl border border-neutral-800 bg-black/90 text-white placeholder-neutral-600 text-sm uppercase tracking-wide focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-purple-500 transition" required />
           </div>
 
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div id="pengurusRegisterFieldsJabatan" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
               <label for="divisiPengurus" class="block text-xs sm:text-sm font-medium text-neutral-300 mb-1">Jabatan <span class="text-rose-500">*</span></label>
               <input type="text" id="divisiPengurus" placeholder="Kabid 3 / HuMas" class="w-full px-3.5 py-2.5 rounded-xl border border-neutral-800 bg-black/90 text-white placeholder-neutral-600 text-sm focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-purple-500 transition" required />
@@ -209,7 +219,7 @@
           <div id="loginError" class="hidden text-xs text-rose-400 bg-rose-950/50 border border-rose-800/70 rounded-xl px-3.5 py-2.5"></div>
 
           <button type="submit" id="pengurusSubmitBtn" class="w-full px-4 py-2.5 rounded-xl bg-gradient-to-r from-purple-600 to-fuchsia-600 text-white text-sm font-semibold hover:from-purple-500 hover:to-fuchsia-500 shadow-[0_0_20px_-6px_rgba(168,85,247,0.8)] transition disabled:opacity-60">
-            Masuk ke Portal
+            Daftar &amp; Ajukan Akses
           </button>
         </form>
 
@@ -562,7 +572,7 @@
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
           <input type="text" id="acuanNiaInput" placeholder="NIA" class="px-3 py-2 rounded-lg border border-neutral-800 bg-black text-white placeholder-neutral-600 text-xs uppercase focus:outline-none focus:ring-2 focus:ring-emerald-500" />
           <input type="text" id="acuanNamaInput" placeholder="Nama Lengkap" class="px-3 py-2 rounded-lg border border-neutral-800 bg-black text-white placeholder-neutral-600 text-xs focus:outline-none focus:ring-2 focus:ring-emerald-500" />
-          <input type="text" id="acuanJabatanInput" placeholder="Jabatan" class="px-3 py-2 rounded-lg border border-neutral-800 bg-black text-white placeholder-neutral-600 text-xs focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+          <input type="email" id="acuanEmailInput" placeholder="Email Pengurus" class="px-3 py-2 rounded-lg border border-neutral-800 bg-black text-white placeholder-neutral-600 text-xs focus:outline-none focus:ring-2 focus:ring-emerald-500" />
         </div>
         <div class="flex items-center justify-end">
           <button type="button" id="addSingleAcuanBtn" class="px-3.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold transition">Tambah &amp; Kirim ke Telegram</button>
@@ -571,9 +581,9 @@
 
       <!-- Form tambah massal -->
       <details class="bg-black/70 border border-purple-900/50 rounded-xl p-3.5 group">
-        <summary class="text-[11px] font-bold text-purple-300 cursor-pointer select-none">Tambah Banyak Baris Sekaligus (Format: NIA | Nama | Jabatan)</summary>
+        <summary class="text-[11px] font-bold text-purple-300 cursor-pointer select-none">Tambah Banyak Baris Sekaligus (Format: NIA | Nama | Email)</summary>
         <div class="mt-2.5 space-y-2">
-          <textarea id="acuanBulkInput" rows="3" placeholder="Satu baris satu pengurus: NIA | Nama Lengkap | Jabatan" class="w-full px-3 py-2 rounded-lg border border-neutral-800 bg-black text-white placeholder-neutral-600 text-xs font-mono focus:outline-none focus:ring-2 focus:ring-purple-500"></textarea>
+          <textarea id="acuanBulkInput" rows="3" placeholder="Satu baris satu pengurus: NIA | Nama Lengkap | Email" class="w-full px-3 py-2 rounded-lg border border-neutral-800 bg-black text-white placeholder-neutral-600 text-xs font-mono focus:outline-none focus:ring-2 focus:ring-purple-500"></textarea>
           <div class="flex items-center justify-end">
             <button type="button" id="addBulkAcuanBtn" class="px-3.5 py-1.5 rounded-lg bg-purple-600 hover:bg-purple-500 text-white text-xs font-semibold transition">Simpan Massal &amp; Kirim ke Telegram</button>
           </div>
@@ -1276,6 +1286,25 @@
       e.target.value = e.target.value.replace(/\D/g, '').slice(0, 6);
     });
 
+    let pengurusAuthMode = 'daftar'; // 'daftar' | 'login'
+    function setPengurusAuthMode(mode) {
+      pengurusAuthMode = mode === 'login' ? 'login' : 'daftar';
+      const isLogin = pengurusAuthMode === 'login';
+      document.getElementById('pengurusRegisterFieldsNama').classList.toggle('hidden', isLogin);
+      document.getElementById('pengurusRegisterFieldsJabatan').classList.toggle('hidden', isLogin);
+      document.getElementById('pengurusSubDaftarBtn').className = isLogin
+        ? 'py-1.5 rounded-lg text-xs font-semibold text-neutral-400 hover:text-white transition'
+        : 'py-1.5 rounded-lg text-xs font-semibold bg-purple-600 text-white shadow transition';
+      document.getElementById('pengurusSubLoginBtn').className = isLogin
+        ? 'py-1.5 rounded-lg text-xs font-semibold bg-purple-600 text-white shadow transition'
+        : 'py-1.5 rounded-lg text-xs font-semibold text-neutral-400 hover:text-white transition';
+      document.getElementById('pengurusSubmitBtn').textContent = isLogin ? 'Login ke Portal' : 'Daftar & Ajukan Akses';
+      document.getElementById('loginError').classList.add('hidden');
+      document.getElementById('sendCodeHint').classList.add('hidden');
+    }
+    document.getElementById('pengurusSubDaftarBtn').addEventListener('click', () => setPengurusAuthMode('daftar'));
+    document.getElementById('pengurusSubLoginBtn').addEventListener('click', () => setPengurusAuthMode('login'));
+
     document.getElementById('sendCodeBtn').addEventListener('click', async () => {
       const email = document.getElementById('kontakPengurus').value.trim();
       const errEl = document.getElementById('loginError');
@@ -1291,7 +1320,7 @@
       btn.disabled = true;
       btn.textContent = 'Mengirim...';
       try {
-        await apiCall('sendAccessCode', { email });
+        await apiCall('sendAccessCode', { email, mode: pengurusAuthMode });
         hintEl.textContent = `Kode akses dikirim ke ${email}`;
         hintEl.classList.remove('hidden');
       } catch (err) {
@@ -1384,8 +1413,15 @@
       const kode = document.getElementById('kodeAkses').value.trim();
       const errEl = document.getElementById('loginError');
       const btn = document.getElementById('pengurusSubmitBtn');
+      const isExistingLogin = pengurusAuthMode === 'login';
 
-      if (!nama || !nia || !jabatan || !email || !kode) {
+      if (isExistingLogin) {
+        if (!nia || !email || !kode) {
+          errEl.textContent = 'Lengkapi nomor induk anggota (NIA), email terdaftar, dan kode akses 6 digit.';
+          errEl.classList.remove('hidden');
+          return;
+        }
+      } else if (!nama || !nia || !jabatan || !email || !kode) {
         errEl.textContent = 'Lengkapi nama lengkap, nomor induk anggota, jabatan, periode, email, dan kode akses.';
         errEl.classList.remove('hidden');
         return;
@@ -1405,9 +1441,11 @@
       btn.disabled = true;
       btn.textContent = 'Memverifikasi...';
       try {
-        const res = await apiCall('loginPengurus', { nama, nia, jabatan, periode, email, kode });
+        const res = isExistingLogin
+          ? await apiCall('loginPengurusExisting', { email, nia, kode })
+          : await apiCall('loginPengurus', { nama, nia, jabatan, periode, email, kode });
         if (res.pending && res.requestId) {
-          startApprovalWaiting(res.requestId, { nama, nia, jabatan, periode, email }, !!res.matchedAcuan);
+          startApprovalWaiting(res.requestId, { nama: nama || email, nia, jabatan, periode, email }, !!res.matchedAcuan);
           return;
         }
         sessionToken = res.token;
@@ -1418,13 +1456,16 @@
         } else {
           applyLogoUI('https://ulumulfachrie.github.io/SosMedSR/logo.jpg');
         }
-        enterPortal({ nama, nia, jabatan, periode, email, role: 'pengurus' });
+        const userObj = res.user
+          ? { ...res.user, role: 'pengurus' }
+          : { nama, nia, jabatan, periode, email, role: 'pengurus' };
+        enterPortal(userObj);
       } catch (err) {
         errEl.textContent = err.message;
         errEl.classList.remove('hidden');
       } finally {
         btn.disabled = false;
-        btn.textContent = 'Masuk ke Portal';
+        btn.textContent = isExistingLogin ? 'Login ke Portal' : 'Daftar & Ajukan Akses';
       }
     });
 
@@ -1995,7 +2036,7 @@
         '<div class="bg-black/85 border border-purple-900/50 rounded-xl px-3.5 py-2 flex items-center justify-between gap-3 text-xs">' +
           '<div class="min-w-0">' +
             '<div class="font-bold text-white truncate"><span class="text-emerald-300 font-mono">' + escapeHtml(item.nia || '-') + '</span> &bull; ' + escapeHtml(item.nama || '-') + '</div>' +
-            '<div class="text-[10px] text-neutral-400 truncate">' + escapeHtml(item.jabatan || '-') + ' &bull; ' + escapeHtml(item.disetorOleh || '-') + ' &bull; ' + escapeHtml(item.waktu || '-') + '</div>' +
+            '<div class="text-[10px] text-neutral-400 truncate">' + escapeHtml(item.email || item.jabatan || '-') + ' &bull; ' + escapeHtml(item.disetorOleh || '-') + ' &bull; ' + escapeHtml(item.waktu || '-') + '</div>' +
           '</div>' +
           '<button type="button" data-del-acuan="' + escapeHtml(item.nia || '') + '" class="shrink-0 px-2.5 py-1 rounded-lg bg-rose-950/80 border border-rose-800/70 text-[10px] font-semibold text-rose-300 hover:bg-rose-900/70 transition">Hapus</button>' +
         '</div>'
@@ -2036,10 +2077,10 @@
       const errEl = document.getElementById('acuanModalError');
       const nia = document.getElementById('acuanNiaInput').value.trim().toUpperCase();
       const nama = document.getElementById('acuanNamaInput').value.trim();
-      const jabatan = document.getElementById('acuanJabatanInput').value.trim();
+      const email = document.getElementById('acuanEmailInput').value.trim().toLowerCase();
       errEl.classList.add('hidden');
-      if (!nia || !nama) {
-        errEl.textContent = 'NIA dan Nama Lengkap wajib diisi.';
+      if (!nia || !nama || !email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        errEl.textContent = 'NIA, Nama Lengkap, dan Email valid wajib diisi.';
         errEl.classList.remove('hidden');
         return;
       }
@@ -2047,11 +2088,11 @@
       btn.textContent = 'Menyimpan...';
       try {
         const adminName = (currentUser && currentUser.nama) || 'Admin';
-        const res = await apiCall('addAcuan', { nia, nama, jabatan, adminName });
+        const res = await apiCall('addAcuan', { nia, nama, email, adminName });
         acuanList = res.acuanList || [];
         document.getElementById('acuanNiaInput').value = '';
         document.getElementById('acuanNamaInput').value = '';
-        document.getElementById('acuanJabatanInput').value = '';
+        document.getElementById('acuanEmailInput').value = '';
         renderAcuanList();
         showToast('Data acuan disimpan (+' + (res.added || 0) + ', ubah ' + (res.updated || 0) + ') & terkirim ke Telegram.');
       } catch (err) {
@@ -2069,7 +2110,7 @@
       const bulkText = document.getElementById('acuanBulkInput').value.trim();
       errEl.classList.add('hidden');
       if (!bulkText) {
-        errEl.textContent = 'Isi minimal satu baris dengan format: NIA | Nama | Jabatan';
+        errEl.textContent = 'Isi minimal satu baris dengan format: NIA | Nama | Email';
         errEl.classList.remove('hidden');
         return;
       }
