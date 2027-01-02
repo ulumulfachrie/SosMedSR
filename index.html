@@ -822,14 +822,139 @@
       return API_URL && /^https:\/\/script\.google\.com\/macros\/s\//.test(API_URL);
     }
 
+    const CLIENT_META_ACTIONS = new Set([
+      'googleAuthCheck', 'googleRegisterPengurus', 'requestPengurusLogin',
+      'loginPengurusExisting', 'loginAdmin', 'logout', 'logActivity'
+    ]);
+    let cachedClientNet = null;
+
+    function detectBrowserAndDeviceSync_() {
+      const ua = navigator.userAgent || '';
+      let browser = 'Browser Tidak Dikenal';
+      const ver = (re) => { const m = ua.match(re); return m && m[1] ? ' ' + m[1].split('.')[0] : ''; };
+      if (/EdgA?\//.test(ua)) browser = 'Edge' + ver(/EdgA?\/([0-9.]+)/);
+      else if (/OPR\//.test(ua)) browser = 'Opera' + ver(/OPR\/([0-9.]+)/);
+      else if (/SamsungBrowser\//.test(ua)) browser = 'Samsung Internet' + ver(/SamsungBrowser\/([0-9.]+)/);
+      else if (/Vivaldi\//.test(ua)) browser = 'Vivaldi' + ver(/Vivaldi\/([0-9.]+)/);
+      else if (/MiuiBrowser\//.test(ua)) browser = 'Mi Browser' + ver(/MiuiBrowser\/([0-9.]+)/);
+      else if (/UCBrowser\//.test(ua)) browser = 'UC Browser' + ver(/UCBrowser\/([0-9.]+)/);
+      else if (/DuckDuckGo\//.test(ua)) browser = 'DuckDuckGo' + ver(/DuckDuckGo\/([0-9.]+)/);
+      else if (/Firefox\//.test(ua)) browser = 'Firefox' + ver(/Firefox\/([0-9.]+)/);
+      else if (/FxiOS\//.test(ua)) browser = 'Firefox iOS' + ver(/FxiOS\/([0-9.]+)/);
+      else if (/CriOS\//.test(ua)) browser = 'Chrome iOS' + ver(/CriOS\/([0-9.]+)/);
+      else if (/\bwv\)|Android.*Version\/[0-9.]+/.test(ua) && /Chrome\//.test(ua)) browser = 'Android WebView';
+      else if (/Chrome\//.test(ua) && !/Chromium\//.test(ua)) browser = 'Chrome' + ver(/Chrome\/([0-9.]+)/);
+      else if (/Safari\//.test(ua) && !/Chrome\//.test(ua)) browser = 'Safari' + ver(/Version\/([0-9.]+)/);
+
+      let device = 'Perangkat Lain';
+      const andVer = (ua.match(/Android\s+([0-9.]+)/i) || [])[1];
+      const iosVer = (ua.match(/OS\s+([0-9_]+)\s+like Mac OS X/i) || [])[1];
+      if (/iPhone/i.test(ua)) device = 'iPhone' + (iosVer ? ' (iOS ' + iosVer.replace(/_/g, '.') + ')' : ' (iOS)');
+      else if (/iPad/i.test(ua) || (/Macintosh/i.test(ua) && navigator.maxTouchPoints > 1)) device = 'iPad (iPadOS)';
+      else if (/Android/i.test(ua)) {
+        const modelMatch = ua.match(/Android\s+[0-9.]+;\s*([^;)]+)/i);
+        const rawModel = modelMatch && modelMatch[1] ? modelMatch[1].replace(/Build\/.*/i, '').trim() : '';
+        const model = rawModel && rawModel.toUpperCase() !== 'K' ? ' • ' + rawModel : '';
+        device = (/Mobile/i.test(ua) ? 'HP Android' : 'Tablet Android') + model + (andVer ? ' (Android ' + andVer + ')' : '');
+      }
+      else if (/Windows NT 10/i.test(ua)) device = 'PC/Laptop Windows 10/11';
+      else if (/Windows/i.test(ua)) device = 'PC Windows';
+      else if (/CrOS/i.test(ua)) device = 'Chromebook';
+      else if (/Mac OS X|Macintosh/i.test(ua)) device = 'Mac (macOS)';
+      else if (/Linux/i.test(ua)) device = 'PC/Laptop Linux';
+      return { browser, device };
+    }
+
+    async function detectBrowserAndDeviceAccurate_() {
+      const base = detectBrowserAndDeviceSync_();
+      try {
+        if (navigator.brave && typeof navigator.brave.isBrave === 'function') {
+          if (await navigator.brave.isBrave()) {
+            base.browser = base.browser.replace(/^Chrome/, 'Brave');
+          }
+        }
+      } catch (_) {}
+      try {
+        const uad = navigator.userAgentData;
+        if (uad && typeof uad.getHighEntropyValues === 'function') {
+          const h = await uad.getHighEntropyValues(['model', 'platformVersion']);
+          if (h && h.model && /Android/i.test(base.device) && !base.device.includes('•')) {
+            const pVer = h.platformVersion ? h.platformVersion.split('.')[0] : '';
+            base.device = base.device.replace(/\s*\(Android[^)]*\)/i, '');
+            base.device = base.device + ' • ' + h.model + (pVer ? ' (Android ' + pVer + ')' : '');
+          } else if (h && h.platformVersion && /Windows 10\/11/.test(base.device)) {
+            const major = parseInt(h.platformVersion.split('.')[0], 10);
+            if (!isNaN(major)) base.device = major >= 13 ? 'PC/Laptop Windows 11' : 'PC/Laptop Windows 10';
+          }
+        }
+      } catch (_) {}
+      return base;
+    }
+
+    async function fetchClientNet_(timeoutMs = 2200) {
+      if (cachedClientNet) return cachedClientNet;
+      const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+      const timer = ctrl ? setTimeout(() => ctrl.abort(), timeoutMs) : null;
+      const sig = ctrl ? ctrl.signal : undefined;
+      try {
+        const r = await fetch('https://ipwho.is/', { signal: sig, cache: 'no-store' });
+        if (r.ok) {
+          const j = await r.json();
+          if (j && j.success !== false && j.ip) {
+            const loc = [j.city, j.region, j.country].filter(Boolean).join(', ') || '-';
+            const isp = (j.connection && (j.connection.isp || j.connection.org)) || '-';
+            cachedClientNet = { ip: String(j.ip).trim(), lokasi: loc, isp: String(isp).trim() };
+            return cachedClientNet;
+          }
+        }
+      } catch (_) {}
+      try {
+        const r2 = await fetch('https://ipapi.co/json/', { signal: sig, cache: 'no-store' });
+        if (r2.ok) {
+          const j2 = await r2.json();
+          if (j2 && j2.ip) {
+            const loc = [j2.city, j2.region, j2.country_name].filter(Boolean).join(', ') || '-';
+            cachedClientNet = { ip: String(j2.ip).trim(), lokasi: loc, isp: String(j2.org || '-').trim() };
+            return cachedClientNet;
+          }
+        }
+      } catch (_) {}
+      try {
+        const r3 = await fetch('https://api.ipify.org?format=json', { signal: sig, cache: 'no-store' });
+        if (r3.ok) {
+          const j3 = await r3.json();
+          if (j3 && j3.ip) {
+            cachedClientNet = { ip: String(j3.ip).trim(), lokasi: '-', isp: '-' };
+            return cachedClientNet;
+          }
+        }
+      } catch (_) {}
+      finally {
+        if (timer) clearTimeout(timer);
+      }
+      return { ip: '-', lokasi: '-', isp: '-' };
+    }
+
+    async function getClientMeta_(timeoutMs = 2200) {
+      const [info, net] = await Promise.all([
+        detectBrowserAndDeviceAccurate_(),
+        fetchClientNet_(timeoutMs)
+      ]);
+      return { browser: info.browser, device: info.device, ip: net.ip, lokasi: net.lokasi, isp: net.isp };
+    }
+
     async function apiCall(action, payload = {}) {
       if (!isApiConfigured()) {
         throw new Error('API_URL belum diatur. Isi variabel API_URL dengan URL Web App Google Apps Script (/exec).');
       }
+      let extraMeta = {};
+      if (CLIENT_META_ACTIONS.has(action) && !payload.clientMeta) {
+        extraMeta.clientMeta = await getClientMeta_(1800);
+      }
       const res = await fetch(API_URL, {
         method: 'POST',
         headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-        body: JSON.stringify({ action, token: sessionToken, ...payload })
+        body: JSON.stringify({ action, token: sessionToken, ...extraMeta, ...payload })
       });
       if (!res.ok) {
         throw new Error(`Koneksi server gagal (HTTP ${res.status}).`);
@@ -1768,6 +1893,7 @@
               role: (leavingUser && leavingUser.role) || 'pengurus',
               email: (leavingUser && leavingUser.email) || '',
               nia: (leavingUser && leavingUser.nia) || '',
+              clientMeta: { ...detectBrowserAndDeviceSync_(), ...(cachedClientNet || { ip: '-', lokasi: '-', isp: '-' }) },
             }),
           }).catch(() => {});
         } catch (e) {}
