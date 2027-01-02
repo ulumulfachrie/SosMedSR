@@ -122,6 +122,7 @@
     .anim-tiktok { animation: ttBeat 2.1s ease-in-out infinite; }
     .anim-x { animation: xShimmer 2.6s ease-in-out infinite; }
   </style>
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
 </head>
 <body class="bg-black text-neutral-100 min-h-screen antialiased flex flex-col">
 
@@ -186,8 +187,84 @@
           </div>
         </div>
 
+        <!-- Opsi B: Tombol Utama Daftar / Masuk dengan Google (Khusus Pengurus) -->
+        <div id="pengurusGoogleHome" class="p-5 sm:p-6 space-y-3">
+          <!-- Wadah tombol resmi Google Identity Services -->
+          <div id="googleBtnWrap" class="flex flex-col items-center gap-2">
+            <button type="button" id="googleSignInCustomBtn" class="w-full py-2.5 px-4 rounded-xl bg-neutral-950 hover:bg-neutral-900 border border-purple-600/80 shadow-[0_0_20px_-8px_rgba(168,85,247,0.7)] text-white text-sm font-semibold flex items-center justify-center gap-2.5 transition">
+              <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+                <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17Z"/>
+                <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24Z"/>
+                <path fill="#FBBC05" d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14Z"/>
+                <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96Z"/>
+              </svg>
+              <span>Daftar / Masuk dengan Google</span>
+            </button>
+            <div id="googleOfficialBtnSlot" class="hidden w-full flex justify-center"></div>
+          </div>
+
+          <div id="googleAuthError" class="hidden text-xs text-rose-400 bg-rose-950/50 border border-rose-800/70 rounded-xl px-3.5 py-2.5"></div>
+
+          <button type="button" id="showManualAuthBtn" class="w-full py-2.5 px-4 rounded-xl border border-purple-800/70 bg-black/70 hover:bg-purple-950/40 text-purple-200 text-xs sm:text-sm font-semibold transition">
+            Daftar / Masuk Manual
+          </button>
+        </div>
+
+        <!-- Langkah 2 Opsi B: Lengkapi Data Pengurus setelah Verifikasi Google -->
+        <form id="googleCompleteForm" class="hidden p-5 sm:p-6 space-y-3.5" novalidate>
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <div class="text-sm font-bold text-white">Lengkapi Data Pengurus</div>
+              <p class="text-[11px] text-neutral-400">Email Anda sudah terverifikasi oleh Google.</p>
+            </div>
+            <button type="button" id="backFromGoogleCompleteBtn" class="text-[11px] font-semibold text-purple-300 hover:text-purple-200 shrink-0">&larr; Kembali</button>
+          </div>
+
+          <div class="bg-emerald-950/25 border border-emerald-800/70 rounded-xl px-3.5 py-2.5 space-y-1">
+            <div class="flex items-center justify-between">
+              <span class="text-[10px] font-semibold text-emerald-300 uppercase tracking-wide">Email</span>
+              <span class="text-[10px] font-semibold text-emerald-400">&#x2713; Terverifikasi via Google</span>
+            </div>
+            <div id="googleVerifiedEmailText" class="text-sm font-semibold text-white truncate"></div>
+          </div>
+
+          <div>
+            <label for="gNamaPengurus" class="block text-xs sm:text-sm font-medium text-neutral-300 mb-1">Nama Lengkap <span class="text-rose-500">*</span></label>
+            <input type="text" id="gNamaPengurus" placeholder="Nama Lengkap Kamu" class="w-full px-3.5 py-2.5 rounded-xl border border-neutral-800 bg-black/90 text-white placeholder-neutral-600 text-sm focus:outline-none focus:ring-2 focus:ring-purple-500 transition" required />
+          </div>
+
+          <div>
+            <label for="gNiaPengurus" class="block text-xs sm:text-sm font-medium text-neutral-300 mb-1">Nomor Induk Anggota <span class="text-rose-500">*</span></label>
+            <input type="text" id="gNiaPengurus" placeholder="NIA.SR.07.XVI.077" class="w-full px-3.5 py-2.5 rounded-xl border border-neutral-800 bg-black/90 text-white placeholder-neutral-600 text-sm uppercase tracking-wide focus:outline-none focus:ring-2 focus:ring-purple-500 transition" required />
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label for="gJabatanPengurus" class="block text-xs sm:text-sm font-medium text-neutral-300 mb-1">Jabatan <span class="text-rose-500">*</span></label>
+              <input type="text" id="gJabatanPengurus" placeholder="Kabid 3 / HuMas" class="w-full px-3.5 py-2.5 rounded-xl border border-neutral-800 bg-black/90 text-white placeholder-neutral-600 text-sm focus:outline-none focus:ring-2 focus:ring-purple-500 transition" required />
+            </div>
+            <div>
+              <label for="gPeriodePengurus" class="block text-xs sm:text-sm font-medium text-neutral-300 mb-1">Periode <span class="text-rose-500">*</span></label>
+              <select id="gPeriodePengurus" class="w-full px-3.5 py-2.5 rounded-xl border border-neutral-800 bg-black/90 text-white text-sm focus:outline-none focus:ring-2 focus:ring-purple-500 transition">
+                <option value="2026/2027">2026/2027</option>
+                <option value="2027/2028">2027/2028</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="googleCompleteError" class="hidden text-xs text-rose-400 bg-rose-950/50 border border-rose-800/70 rounded-xl px-3.5 py-2.5"></div>
+
+          <button type="submit" id="googleCompleteSubmitBtn" class="w-full px-4 py-2.5 rounded-xl bg-gradient-to-r from-purple-600 to-fuchsia-600 text-white text-sm font-semibold hover:from-purple-500 hover:to-fuchsia-500 shadow-[0_0_20px_-6px_rgba(168,85,247,0.8)] transition disabled:opacity-60">
+            Daftar &amp; Ajukan Akses
+          </button>
+        </form>
+
         <!-- Form Pengurus (Email saja untuk verifikasi, NIA tidak dibatasi 13 karakter) -->
-        <form id="loginForm" class="p-5 sm:p-6 space-y-3.5" novalidate>
+        <form id="loginForm" class="hidden p-5 sm:p-6 space-y-3.5" novalidate>
+          <div class="flex items-center justify-between">
+            <span class="text-[11px] font-semibold text-neutral-400">Masuk / Daftar Manual</span>
+            <button type="button" id="backToGoogleHomeBtn" class="text-[11px] font-semibold text-purple-300 hover:text-purple-200 transition">&larr; Kembali ke Google</button>
+          </div>
           <!-- Sub-toggle Pengurus: Daftar Baru | Login -->
           <div class="grid grid-cols-2 gap-1.5 bg-black/80 border border-purple-900/60 p-1 rounded-xl">
             <button type="button" id="pengurusSubDaftarBtn" class="py-1.5 rounded-lg text-xs font-semibold bg-purple-600 text-white shadow transition">
@@ -665,6 +742,8 @@
   <script>
     // Ganti dengan URL Web App Google Apps Script (/exec) setelah deploy backend
     const API_URL = 'https://script.google.com/macros/s/AKfycbzzkHoWTXWEYH1kM87a-eIbwM6Zz8g_A-nmh9XpPWIVw_bNzAUWkzBVaxmrtLrpcgCabg/exec';
+    // Tempel OAuth 2.0 Client ID (Web application) dari Google Cloud Console di bawah ini:
+    const GOOGLE_CLIENT_ID = '260906778863-vb2cfg9ni3guq4v09n4kl4aur8aolh1a.apps.googleusercontent.com';
 
     const PLATFORM_META = {
       youtube: { badge: 'YT', badgeClass: 'bg-rose-950/70 border border-rose-800/60 text-rose-400', defaultUser: '@senireligius' },
@@ -1294,11 +1373,22 @@
       const pendCard = document.getElementById('pendingApprovalCard');
       if (pendCard) pendCard.classList.add('hidden');
       const isAdminMode = mode === 'admin';
+      const gh = document.getElementById('pengurusGoogleHome');
+      const gc = document.getElementById('googleCompleteForm');
       const lf = document.getElementById('loginForm');
       const af = document.getElementById('adminLoginForm');
-      lf.classList.toggle('hidden', isAdminMode);
-      af.classList.toggle('hidden', !isAdminMode);
-      const activeForm = isAdminMode ? af : lf;
+      if (isAdminMode) {
+        if (gh) gh.classList.add('hidden');
+        if (gc) gc.classList.add('hidden');
+        lf.classList.add('hidden');
+        af.classList.remove('hidden');
+      } else {
+        af.classList.add('hidden');
+        if (gc) gc.classList.add('hidden');
+        lf.classList.add('hidden');
+        if (gh) gh.classList.remove('hidden');
+      }
+      const activeForm = isAdminMode ? af : (gh || lf);
       activeForm.classList.remove('tab-zoom-in');
       void activeForm.offsetWidth;
       activeForm.classList.add('tab-zoom-in');
@@ -2382,6 +2472,172 @@
       }
     });
 
+
+    // ==================== GOOGLE SIGN-IN (OPSI B - KHUSUS PENGURUS) ====================
+    let pendingGoogleIdToken = '';
+    let gisInitialized = false;
+
+    function showPengurusPanel(panelId) {
+      ['pengurusGoogleHome', 'googleCompleteForm', 'loginForm'].forEach((id) => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        const show = id === panelId;
+        el.classList.toggle('hidden', !show);
+        if (show) {
+          el.classList.remove('tab-zoom-in');
+          void el.offsetWidth;
+          el.classList.add('tab-zoom-in');
+        }
+      });
+    }
+
+    document.getElementById('showManualAuthBtn').addEventListener('click', () => showPengurusPanel('loginForm'));
+    document.getElementById('backToGoogleHomeBtn').addEventListener('click', () => showPengurusPanel('pengurusGoogleHome'));
+    document.getElementById('backFromGoogleCompleteBtn').addEventListener('click', () => {
+      pendingGoogleIdToken = '';
+      showPengurusPanel('pengurusGoogleHome');
+    });
+
+    async function handleGoogleCredentialResponse(response) {
+      const errEl = document.getElementById('googleAuthError');
+      const customBtn = document.getElementById('googleSignInCustomBtn');
+      errEl.classList.add('hidden');
+      const idToken = response && response.credential ? String(response.credential) : '';
+      if (!idToken) {
+        errEl.textContent = 'Gagal membaca token akun Google. Coba lagi.';
+        errEl.classList.remove('hidden');
+        return;
+      }
+
+      if (customBtn) { customBtn.disabled = true; }
+      try {
+        const res = await apiCall('googleAuthCheck', { idToken });
+        if (res.status === 'aktif' && res.token) {
+          sessionToken = res.token;
+          accounts = normalizeAccounts(res.accounts);
+          if (res.senderLogoUrl) {
+            applyLogoUI(res.senderLogoUrl);
+            try { localStorage.setItem('sr_sender_logo_url', res.senderLogoUrl); } catch (e) {}
+          } else {
+            applyLogoUI('https://ulumulfachrie.github.io/SosMedSR/logo.jpg');
+          }
+          enterPortal({ ...(res.user || {}), role: 'pengurus' });
+          return;
+        }
+        if (res.status === 'menunggu' && res.requestId) {
+          startApprovalWaiting(res.requestId, {
+            nama: res.nama || res.email,
+            nia: res.nia || '',
+            jabatan: res.jabatan || '',
+            periode: res.periode || '',
+            email: res.email || ''
+          }, !!res.matchedAcuan);
+          return;
+        }
+        // status === 'new' -> buka Langkah 2 Lengkapi Data Pengurus
+        pendingGoogleIdToken = idToken;
+        document.getElementById('googleVerifiedEmailText').textContent = res.email || '';
+        document.getElementById('gNamaPengurus').value = res.name || '';
+        document.getElementById('googleCompleteError').classList.add('hidden');
+        showPengurusPanel('googleCompleteForm');
+      } catch (err) {
+        errEl.textContent = err.message;
+        errEl.classList.remove('hidden');
+      } finally {
+        if (customBtn) { customBtn.disabled = false; }
+      }
+    }
+
+    function initGoogleSignIn() {
+      if (!GOOGLE_CLIENT_ID || !window.google || !google.accounts || !google.accounts.id || gisInitialized) return;
+      google.accounts.id.initialize({
+        client_id: GOOGLE_CLIENT_ID,
+        callback: handleGoogleCredentialResponse,
+        auto_select: false,
+      });
+      const slot = document.getElementById('googleOfficialBtnSlot');
+      const customBtn = document.getElementById('googleSignInCustomBtn');
+      if (slot && customBtn) {
+        slot.innerHTML = '';
+        google.accounts.id.renderButton(slot, {
+          theme: 'filled_black',
+          size: 'large',
+          shape: 'pill',
+          text: 'continue_with',
+          locale: 'id',
+          width: 320
+        });
+        slot.classList.remove('hidden');
+        customBtn.classList.add('hidden');
+      }
+      gisInitialized = true;
+    }
+
+    window.addEventListener('load', () => {
+      initGoogleSignIn();
+      setTimeout(initGoogleSignIn, 800);
+      setTimeout(initGoogleSignIn, 2000);
+    });
+
+    document.getElementById('googleSignInCustomBtn').addEventListener('click', () => {
+      const errEl = document.getElementById('googleAuthError');
+      errEl.classList.add('hidden');
+      if (!GOOGLE_CLIENT_ID) {
+        errEl.textContent = 'OAuth Client ID Google belum diisi di index.html. Sementara gunakan Daftar / Login Manual.';
+        errEl.classList.remove('hidden');
+        return;
+      }
+      initGoogleSignIn();
+      if (window.google && google.accounts && google.accounts.id) {
+        google.accounts.id.prompt();
+      } else {
+        errEl.textContent = 'Layanan Google belum selesai dimuat. Coba refresh halaman atau gunakan Daftar / Login Manual.';
+        errEl.classList.remove('hidden');
+      }
+    });
+
+    document.getElementById('googleCompleteForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const errEl = document.getElementById('googleCompleteError');
+      const btn = document.getElementById('googleCompleteSubmitBtn');
+      const nama = document.getElementById('gNamaPengurus').value.trim();
+      const nia = document.getElementById('gNiaPengurus').value.trim().toUpperCase();
+      const jabatan = document.getElementById('gJabatanPengurus').value.trim();
+      const periode = document.getElementById('gPeriodePengurus').value;
+      const email = document.getElementById('googleVerifiedEmailText').textContent.trim();
+
+      errEl.classList.add('hidden');
+      if (!pendingGoogleIdToken) {
+        errEl.textContent = 'Sesi verifikasi Google kedaluwarsa. Klik Kembali lalu masuk ulang dengan Google.';
+        errEl.classList.remove('hidden');
+        return;
+      }
+      if (!nama || !nia || !jabatan) {
+        errEl.textContent = 'Lengkapi Nama Lengkap, Nomor Induk Anggota, dan Jabatan.';
+        errEl.classList.remove('hidden');
+        return;
+      }
+
+      btn.disabled = true;
+      btn.textContent = 'Mengajukan...';
+      try {
+        const res = await apiCall('googleRegisterPengurus', {
+          idToken: pendingGoogleIdToken,
+          nama, nia, jabatan, periode
+        });
+        pendingGoogleIdToken = '';
+        if (res.pending && res.requestId) {
+          startApprovalWaiting(res.requestId, { nama, nia, jabatan, periode, email }, !!res.matchedAcuan);
+          return;
+        }
+      } catch (err) {
+        errEl.textContent = err.message;
+        errEl.classList.remove('hidden');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Daftar & Ajukan Akses';
+      }
+    });
   </script>
 </body>
 </html>
