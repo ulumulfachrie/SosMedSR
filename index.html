@@ -189,9 +189,9 @@
 
         <!-- Opsi B: Tombol Utama Daftar / Masuk dengan Google (Khusus Pengurus) -->
         <div id="pengurusGoogleHome" class="p-5 sm:p-6 space-y-3">
-          <!-- Wadah tombol resmi Google Identity Services -->
-          <div id="googleBtnWrap" class="flex flex-col items-center gap-2">
-            <button type="button" id="googleSignInCustomBtn" class="w-full py-2.5 px-4 rounded-xl bg-neutral-950 hover:bg-neutral-900 border border-purple-600/80 shadow-[0_0_20px_-8px_rgba(168,85,247,0.7)] text-white text-sm font-semibold flex items-center justify-center gap-2.5 transition">
+          <!-- Tombol custom AMOLED "Daftar / Masuk dengan Google" + overlay klik Google Identity Services (tanpa kotak putih) -->
+          <div id="googleBtnWrap" class="relative w-full overflow-hidden rounded-xl group">
+            <button type="button" id="googleSignInCustomBtn" class="w-full py-2.5 px-4 rounded-xl bg-neutral-950 group-hover:bg-neutral-900 border border-purple-600/80 shadow-[0_0_20px_-8px_rgba(168,85,247,0.7)] text-white text-sm font-semibold flex items-center justify-center gap-2.5 transition">
               <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
                 <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17Z"/>
                 <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24Z"/>
@@ -200,7 +200,7 @@
               </svg>
               <span>Daftar / Masuk dengan Google</span>
             </button>
-            <div id="googleOfficialBtnSlot" class="hidden w-full flex justify-center"></div>
+            <div id="googleOfficialBtnSlot" class="hidden absolute inset-0 opacity-[0.001] flex items-center justify-center overflow-hidden cursor-pointer z-10"></div>
           </div>
 
           <div id="googleAuthError" class="hidden text-xs text-rose-400 bg-rose-950/50 border border-rose-800/70 rounded-xl px-3.5 py-2.5"></div>
@@ -2559,16 +2559,17 @@
       const customBtn = document.getElementById('googleSignInCustomBtn');
       if (slot && customBtn) {
         slot.innerHTML = '';
+        const wrapWidth = Math.max(customBtn.offsetWidth || 360, 320);
         google.accounts.id.renderButton(slot, {
           theme: 'filled_black',
           size: 'large',
-          shape: 'pill',
+          shape: 'rectangular',
           text: 'continue_with',
           locale: 'id',
-          width: 320
+          width: Math.min(wrapWidth, 400)
         });
         slot.classList.remove('hidden');
-        customBtn.classList.add('hidden');
+        customBtn.classList.remove('hidden');
       }
       gisInitialized = true;
     }
